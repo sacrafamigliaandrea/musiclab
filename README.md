@@ -6,7 +6,7 @@ Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore
 
 ## Crea il tuo videoclip
 
-1. Guarda le anteprime delle 42 clip. Premi **Usa clip** oppure carica una foto o un video dal dispositivo.
+1. Guarda le anteprime delle 55 clip. Premi **Usa clip** oppure carica una foto o un video dal dispositivo.
 2. Scegli un genere e premi **Prova base**. Questa azione sostituisce le tracce musicali. Per comporre da zero scegli **Componi con la griglia** e attiva le caselle degli strumenti. Puoi cambiare i suoni dalla libreria.
 3. Apri **Effetti e testo** per aggiungere titolo e sottotitolo, filtri ed effetti. Scegli le proporzioni, poi premi **Applica alla scena**.
 4. Guarda il risultato e premi **Esporta** per scaricare il videoclip in MP4 o la sola musica in MP3. La musica sostituisce l’audio delle clip.
@@ -16,6 +16,12 @@ Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore
 Per aggiungere altre scene, premi **Aggiungi clip**. Puoi mescolare foto, filmati e animazioni. Trascina le miniature per riordinarle. Imposta il passaggio da una scena alla successiva e la durata in battiti.
 
 Per lavorare offline usa la versione HTML autonoma oppure estrai lo ZIP del repository e apri index.html mantenendo la sottocartella clips. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile.
+
+## Storia e geografia
+
+Seleziona **Storia** o **Geografia** nella galleria. Le 13 nuove schede propongono una domanda di osservazione. Guarda la scena, rispondi con una breve didascalia e scegli un ritmo che segua il movimento. Per esempio, confronta il treno a vapore del 1896 con la ferrovia di New York del 1899, oppure accompagna le onde della Sardegna e il torrente in Arizona.
+
+La sequenza satellitare del Sahara è stata rallentata per facilitare l’osservazione. I filmati storici conservano le proporzioni originali con eventuali bande laterali.
 
 ## Timeline e ritmo
 
@@ -48,7 +54,7 @@ Le librerie sono sostituibili nei blocchi lame, muxer e aac di index.html. Gli u
 
 ## Fonti dei filmati reali
 
-26 filmati, inclusi i time-lapse da immagini satellitari e spaziali. Una stessa clip può comparire in più categorie.
+39 filmati, inclusi i time-lapse da immagini satellitari e spaziali. Una stessa clip può comparire in più categorie.
 
 Estratti da Wikimedia Commons, senza audio, ritagliati e ricodificati in H.264 a 768 × 432, 24 fps. Le miniature provengono dai rispettivi estratti. Le indicazioni di licenza sono quelle delle schede originali, raggiungibili dai link qui sotto e dalle schede dell’app.
 
@@ -80,3 +86,16 @@ Estratti da Wikimedia Commons, senza audio, ritagliati e ricodificati in H.264 a
 | [Le giraffe da vicino](https://commons.wikimedia.org/wiki/File:Rothschild%27s_giraffes_at_Olomouc_Zoo,_30_August_2026.webm) | Animali | 4 s | Dmitry Novoklimov | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Dal bruco alla crisalide](https://commons.wikimedia.org/wiki/File:Monarch_Caterpillar_Changing_to_Chrysalis.webm) | Scienze | 16 s | USFWS · R. Hagerty e B. Billings | Pubblico dominio |
 | [Le uova della rana dell’Oregon](https://commons.wikimedia.org/wiki/File:Up_Close_With_the_Oregon_Spotted_Frog.webm) | Scienze | 10 s | US Fish and Wildlife Service | Pubblico dominio |
+| [Milano nel 1896](https://commons.wikimedia.org/wiki/File:Visual_tour_of_Italy-_Milan,_Venice_and_visit_with_Pope_Leo_XIII,_Summer_1896.webm) | Storia | 10 s | C. Moisson, I. Pacchioni e W. K. Dickson | Pubblico dominio |
+| [Grand Canyon, Stati Uniti](https://commons.wikimedia.org/wiki/File:Grand_Canyon_Aerial_over_Rim_and_Canyon2010_08_19_(4908273030).webm) | Geografia | 12 s | Grand Canyon NPS | Pubblico dominio |
+| [Uno scavo in Giordania](https://commons.wikimedia.org/wiki/File:Archeologists_Uncover_Clues_on_Beginnings_of_Agriculture.webm) | Storia | 8 s | VOA · George Putic | Pubblico dominio |
+| [Parigi e la Torre Eiffel](https://commons.wikimedia.org/wiki/File:Sunset_on_Eiffel_Tower_in_Paris_-_Vimeo.webm) | Geografia | 12 s | Mythomen | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [New York in treno nel 1899](https://commons.wikimedia.org/wiki/File:104th_Street_curve,_New_York,_elevated_railway_(1899).webm) | Storia | 12 s | J. H. White · Thomas A. Edison, Inc. | Pubblico dominio |
+| [Le onde a Badesi, Sardegna](https://commons.wikimedia.org/wiki/File:Vagues_%C3%A0_Badesi_-_Gallura_-_2016.webm) | Geografia | 10 s | Benoît Prieur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Lucy, un australopiteco al museo](https://commons.wikimedia.org/wiki/File:Looking_Back_at_Lucy%EF%BC%9A_Ancient_Bones_Still_Carry_Powerful_Message.webm) | Storia | 3 s | Voice of America | Pubblico dominio |
+| [Dal Sahara all’Atlantico](https://commons.wikimedia.org/wiki/File:Dust_plume_ejects_off_Sahara_Desert_into_Atlantic_(CIRA_2020-06-17).webm) | Geografia | 8 s | CSU/CIRA e NOAA · GOES | Pubblico dominio |
+| [Rovine romane ad Amman](https://commons.wikimedia.org/wiki/File:Roman_ruins_of_Amman,_1914-1918.webm) | Storia | 10 s | Bundesarchiv | Pubblico dominio |
+| [La locomotiva a vapore del 1896](https://commons.wikimedia.org/wiki/File:Empire_State_Express_(1896).webm) | Storia | 9 s | William K. L. Dickson | Pubblico dominio |
+| [Il vulcano Kanlaon, Filippine](https://commons.wikimedia.org/wiki/File:An_explosive_eruption_occurred_at_Kanlaon_Volcano_on_April_8,_2025_(full_view).webm) | Geografia | 12 s | PHIVOLCS-DOST | Pubblico dominio |
+| [Un torrente in Arizona](https://commons.wikimedia.org/wiki/File:Grand_Canyon-_Bright_Angel_Creek_-_Cottonwood_Campground_-_Plunge_Pool_(5965814592).webm) | Geografia | 7 s | Grand Canyon NPS | Pubblico dominio |
+| [I cactus del Grand Canyon](https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park-_B-roll_Video_-_Large_Cacti_(8678742660).webm) | Geografia | 9 s | Grand Canyon NPS | Pubblico dominio |
