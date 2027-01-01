@@ -6,6 +6,19 @@ Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore
 
 Crea colonne sonore per sei scene animate. Ogni missione propone tre obiettivi musicali. Quando sono tutti verdi, avvia la prova finale e ascolta il brano fino alla fine.
 
+## Scuola
+
+Scegli **Scuola** dalla copertina oppure dalla galleria e seleziona Primaria o Secondaria di I grado. Le 16 scene propongono 32 attività di matematica, scienze, geografia, tecnologia, italiano e arte e immagine. Le attività usano 12 riprese della galleria e 4 nuove animazioni didattiche.
+
+1. Filtra per materia e avvia la clip senza audio. Chiedi alla classe di rispondere a voce o sul quaderno.
+2. Apri **Confronta la risposta** per leggere una possibile spiegazione. Le domande aperte si discutono in classe.
+3. Premi **+** e **Aggiungi alla timeline**. Nella scheda della scena trovi la consegna musicale. La scheda è una guida per il lavoro e resta fuori dal filmato esportato.
+4. Scegli i suoni, guarda il video con la base e spiega quale cambiamento musicale coincide con un evento visivo.
+
+**Esempio per scienze.** Seleziona solo *Il viaggio dell’acqua* e mantieni i 16 secondi originali. Imposta 60 BPM con il pulsante della scheda. Dedica una battuta a ogni fase. Prova il piano per l’evaporazione e la batteria per la precipitazione. Un compagno può individuare a occhi chiusi quando comincia a piovere?
+
+**Esempio per matematica.** Seleziona *Le parti di un intero* e imposta 80 BPM. Nella clip di 12 secondi ogni battuta corrisponde a un quarto. Fai spiegare alla classe perché due quarti coprono metà del cerchio. Per il confronto tra frazioni, lascia attivo un suono per le prime due battute e un altro per le due successive.
+
 ## Inizia a giocare
 
 Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per far entrare o uscire uno strumento. Ogni colonna corrisponde a una battuta. Premi ▶ per ascoltare. **La chiusura o la ricarica della pagina azzera tracce, montaggio e progressi.** Prima di uscire usa Progetto → Salva progetto per scaricare una copia. Le missioni ripartono dalle basi didattiche e lo studio libero si apre con le tracce vuote.

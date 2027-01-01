@@ -74,11 +74,18 @@ body:has(#home:not([hidden])){overflow:hidden}.intro{max-width:740px}.intro h1{f
 .source{display:block;color:#b1bbd3;text-decoration:none;padding:0 14px 12px;font-size:11.5px}.source:hover{text-decoration:underline;color:white}.sceneCard{display:flex;flex-direction:column}.sceneCard .cardfoot{flex:1}
 .mTabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:#212139}.mTabs button[aria-pressed=true]{background:#7750ed;color:white}#categories{margin:0 0 16px;flex-wrap:wrap;gap:6px}#galleryHead{margin-bottom:12px}
 @media(max-width:630px){.mTabs button{font-size:13px}#galleryClose{font-size:12px}#categories button{padding:7px 9px}}
+#schoolFilters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 16px}#schoolFilters button{border:1px solid #494566;padding:9px 14px}#schoolFilters button[aria-pressed=true]{background:#baff59;color:#11152b}#schoolFilters span{color:#c8c9dd;font-size:13px}
+.subject{color:#c8abff;font-size:12px;letter-spacing:.3px;font-weight:650;margin:5px 0}
+#activity{margin-top:8px;padding:10px 14px;background:#242440;border-radius:12px;font-size:13px;line-height:1.45}#activity p{margin:5px 0}#activity .flex button{padding:3px;color:#c6bbff}
+#activity summary,.sceneCard summary{cursor:pointer;color:#a9efdd;font-weight:600;font-size:13px;margin:9px 0 3px}
+#shelf:has(.subject) .cardfoot{align-items:flex-start}#shelf:has(.subject) p{line-height:1.45;font-size:14px}#shelf:has(.subject) .watchArt canvas{image-rendering:auto}
+#shelf:has(.subject) .cardfoot b,#activity b{color:#c1fc7e}#localPreview{max-height:430px}
+@media(max-width:680px){#galleryHead .mTabs{max-width:100%}#galleryHead .mTabs button{padding:7px;font-size:12px}.intro .choices{gap:7px}.intro .choices button{padding:12px 9px}.school{margin-top:10px}}
 </style><section id="home"><div class="intro"><div class="frequency"><span></span><span></span><span></span><span></span><span></span></div>
 <h1>MusicLab <em>PRO</em></h1>
 <p>Crea il ritmo, dai musica alle scene.<br>Supera 6 missioni o monta il tuo videoclip.</p>
 <div class="choices"><button id="gameStart" onclick="launch(Math.min(won,5))"><i data-i="Gamepad2"></i><span id="goText">Inizia a giocare</span></button>
-<button onclick="launch(-1)" id="videoStart"><i data-i="Video"></i>Crea videoclip</button></div>
+<button onclick="schoolMode=false;galleryFilter='Tutte';launch(-1)" id="videoStart"><i data-i="Video"></i>Crea videoclip</button><button onclick="schoolLaunch()" id="eduHome"><i data-i="LibraryBig"></i>Scuola</button></div>
 <button class="homehelp" onclick="how()"><i data-i="CircleHelp"></i>Come funziona?</button><div class="school">Un’app del Laboratorio di Informatica della<strong>Scuola Sacra Famiglia</strong><span>Animatore digitale · Andrea Cerioli</span></div></div></section>
 
 <header><div class="logo flex" onclick="home()" title="Copertina" tabindex="0" role="button" onkeydown="if(event.key==='Enter')home()"><div class="mark flex"><i></i><i></i><i></i><i></i><i></i></div>MusicLab <em>PRO</em></div><div id="modes"></div><button id="title" onclick="rename()"></button><button class="push" onclick="help()" title="Guida"><i data-i="CircleHelp"></i><span class="label">Guida</span></button><button class="outline" onclick="project()" title="Progetto"><i data-i="Save"></i><span class="label">Progetto</span></button><button class="primary" onclick="exportMenu()"><i data-i="Download"></i>Esporta</button></header>
@@ -89,8 +96,8 @@ body:has(#home:not([hidden])){overflow:hidden}.intro{max-width:740px}.intro h1{f
 <input autocomplete="off" type="file" id="clip" multiple accept="video/*,image/jpeg,image/png,image/webp,image/avif" hidden>
 <video id="video" muted hidden playsinline></video>
 <div class="flex chapter"><h2>Il tuo videoclip</h2><button id="showGallery" class="primary" onclick="galleryOpen($('gallery').hidden)"><i data-i="Video"></i>Galleria clip</button><button class="outline" onclick="$('clip').click()"><i data-i="Plus"></i>Aggiungi foto e video</button></div>
-<section id="gallery" hidden><div id="galleryHead" class="flex"><strong>Scegli le scene da sonorizzare</strong><div class="mTabs"><button id="realTab" onclick="switchShelf(true)">Filmati reali</button><button id="animTab" onclick="switchShelf(false)">Animazioni</button></div><button class="push" id="galleryClose" onclick="galleryOpen(false)">Torna al montaggio</button></div>
-<div id="categories"></div><div id="shelf"></div><div class="flex" id="pickbar"><span id="selection" aria-live="polite"></span><button class="push" id="clearGallery" onclick="chosen=[];selection()">Azzera</button><button class="primary" id="commitGallery" onclick="addGallery()">Aggiungi alla timeline</button></div></section>
+<section id="gallery" hidden><div id="galleryHead" class="flex"><strong>Scegli le scene da sonorizzare</strong><div class="mTabs"><button id="schoolTab" onclick="schoolMode=true;galleryFilter='Tutte';renderGallery()">Scuola</button><button id="realTab" onclick="switchShelf(true)">Filmati reali</button><button id="animTab" onclick="switchShelf(false)">Animazioni</button></div><button class="push" id="galleryClose" onclick="galleryOpen(false)">Torna al montaggio</button></div>
+<div id="schoolFilters" hidden></div><div id="categories"></div><div id="shelf"></div><div class="flex" id="pickbar"><span id="selection" aria-live="polite"></span><button class="push" id="clearGallery" onclick="chosen=[];chosenGrade={};selection()">Azzera</button><button class="primary" id="commitGallery" onclick="addGallery()">Aggiungi alla timeline</button></div></section>
 <div id="droparea" class="panel">
 <button id="empty" onclick="$('clip').click()"><i data-i="Video"></i><strong>Trascina qui le foto e i video</strong><span>Oppure scegli più file dal dispositivo. Puoi cambiare l’ordine in seguito.</span></button>
 <button id="restore" hidden onclick="this.hidden=true;backCut()">Annulla rimozione</button><div id="cut" hidden>
@@ -99,7 +106,7 @@ body:has(#home:not([hidden])){overflow:hidden}.intro{max-width:740px}.intro h1{f
 <div class="flex transport"><button id="run" onclick="play()" aria-label="Riproduci o metti in pausa"></button><button onclick="stop()" title="Ferma"><i data-i="Square"></i></button><input id="scrubber" type="range" min="0" max="10000" value="0" aria-label="Posizione nel videoclip"><small id="counter"></small></div></div>
 <div id="inspector">
 <div class="flex"><b id="num"></b><button class="push" title="Sposta prima" id="before" onclick="moveItem(selected,selected-1)"><i data-i="ChevronLeft"></i></button><button id="after" title="Sposta dopo" onclick="moveItem(selected,selected+1)"><i data-i="ChevronRight"></i></button><button title="Rimuovi dalla sequenza" onclick="removeItem()"><i data-i="Trash2"></i></button></div>
-<div id="filename"></div>
+<div id="filename"></div><div id="activity" hidden></div>
 <label>Durata in secondi<input id="length" type="number" step="0.5" min="0.5" onchange="resizeItem(this.value)"></label>
 <div class="passages"><label>Passaggio<select id="transition" onchange="setTransition(this.value)"><option>Taglio netto</option><option>Dissolvenza</option><option>Scorrimento</option><option>Tendina</option><option>Passaggio al nero</option></select></label><label>Durata<select id="fade" onchange="setFade()"><option value="0.5">½ battito</option><option value="1">1 battito</option><option value="2">2 battiti</option><option value="4">4 battiti</option></select></label></div>
 <div class="flex"><button id="testCut" onclick="tryCut()">Prova passaggio</button><button id="every" class="push" onclick="applyAll()">Applica a tutti</button></div>
@@ -613,13 +620,13 @@ const modal=$('modal')
 function box(t,html){modal.innerHTML='<div class="flex"><h2>'+t+'</h2>'+btn('X','Chiudi','modal.close()','push')+'</div>'+html;if(!modal.open)modal.showModal()}
 function rename(){box('Nome della base','<form id="rename"><input maxlength="55" required id="newName" aria-label="Nome"><button class="primary">Conferma</button></form>');$('newName').value=song.title;$('newName').select();$('rename').onsubmit=e=>{e.preventDefault();change(()=>song.title=$('newName').value.trim()||'La mia base');modal.close()}}
 function clearGrid(){change(()=>song.rows.forEach(r=>r.cells.fill(0)));toast('Griglia vuota · Usa Annulla per ripristinare')}
-function help(){if(level>=0)return box('Come si gioca','<p>Premi ▶ per vedere la scena con la tua musica. Ogni colonna della griglia è una battuta. Tocca una casella per far suonare lo strumento in quel momento.</p><p>Completa i tre obiettivi e premi <b>Prova finale con il video</b>. Ascolta fino alla fine per guadagnare 100 XP e sbloccare la missione successiva.</p><p>Puoi sostituire i suoni dalla libreria. Le cuffie isolano uno strumento. Passa allo studio libero per usare un tuo video e leggere le licenze.</p><p>Ricaricando o chiudendo la pagina riparti dal livello 1. Salva il progetto prima di uscire.</p>');box('Musica e videoclip','<p>Nella galleria scegli Filmati reali o Animazioni. I filmati sono estratti muti da Wikimedia Commons. Il link sotto ogni filmato indica autore e licenza. Premi ▶ per vedere una clip, poi + per sceglierla. I numeri indicano l’ordine di inserimento. Premi Aggiungi alla timeline. Puoi anche caricare foto e video personali. Nella timeline ogni linea lunga inizia una battuta di quattro battiti. Trascina il bordo destro di una scena per agganciarla alla griglia. Scegli Libero per regolazioni precise. Allinea al ritmo modifica tutte le durate, anche quelle dei video, senza superare la durata originale. Puoi annullare la modifica. Se cambi BPM, usa di nuovo Allinea al ritmo. Seleziona una miniatura per impostare la durata o accorciare un video dal suo inizio. Le frecce cambiano l’ordine. Il passaggio scelto appare all’inizio della scena successiva. Le proporzioni e la risoluzione valgono per tutto il montaggio, gli effetti e i testi per la singola scena.</p><p>Salva il progetto prima di chiudere. Scegli Esporta per creare il videoclip MP4 con la tua musica.</p><p><b>1. Premi ▶ o la barra spaziatrice</b> per ascoltare. I numeri indicano le battute. Tocca un numero per partire da lì.</p><p><b>2. Tocca la griglia.</b> Un riquadro colorato suona, uno vuoto resta in silenzio. Prova a far entrare il basso dopo la batteria.</p><p><b>3. Scegli i suoni.</b> Scegli un genere e ascolta un disco, poi premi + per sostituire il loop su tutta la traccia. Se è vuota, si riempirà. Puoi mescolare generi diversi allo stesso tempo musicale. “Usa base completa” sostituisce le sei tracce e imposta la velocità indicata. Premi Annulla per recuperare la base precedente. In Classici trovi i primi 18 loop. Le cuffie isolano uno strumento, l’altoparlante lo silenzia.</p><p><b>4. Cambia velocità</b> con − e + accanto a BPM (battiti al minuto). Le frecce curve annullano o ripetono le modifiche.</p><p>Salva da <b>Progetto</b> prima di chiudere. Scegli <b>Esporta MP3</b> per ottenere il brano.</p><details><summary>Suoni e licenze</summary>Percussioni CC0 da <a href="https://github.com/Boochi44/free-drum-samples" target="_blank" rel="noopener">Free Drum Samples, 01 Hard Trap, 02 Bounce e 03 Soulful Vintage</a>. Altri strumenti sintetizzati localmente. Icone Lucide. MP4 con <a href="https://github.com/Vanilagy/mediabunny/tree/v1.47.0">Mediabunny e @mediabunny/aac-encoder 1.47.0</a> (MPL 2.0, codifica AAC alternativa tramite FFmpeg). MP3 con <a href="https://github.com/zhuker/lamejs/tree/1.2.1">lamejs 1.2.1</a> di Alex Zhukov, LGPL 3.0. Il codice del codificatore è sostituibile nel blocco lame del file HTML. <a href="https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz">Sorgente completo</a>.<pre id="lic"></pre></details>');$('lic').textContent=$('licenses').textContent}
+function help(){if(level>=0)return box('Come si gioca','<p>Premi ▶ per vedere la scena con la tua musica. Ogni colonna della griglia è una battuta. Tocca una casella per far suonare lo strumento in quel momento.</p><p>Completa i tre obiettivi e premi <b>Prova finale con il video</b>. Ascolta fino alla fine per guadagnare 100 XP e sbloccare la missione successiva.</p><p>Puoi sostituire i suoni dalla libreria. Le cuffie isolano uno strumento. Passa allo studio libero per usare un tuo video e leggere le licenze.</p><p>Ricaricando o chiudendo la pagina riparti dal livello 1. Salva il progetto prima di uscire.</p>');box('Musica e videoclip','<p>Apri Scuola e scegli il grado e la materia. Osserva la scena, rispondi e controlla la tua spiegazione. Premi + e Aggiungi alla timeline per svolgere la consegna musicale. Nella galleria trovi anche Filmati reali e Animazioni. I filmati sono estratti muti da Wikimedia Commons. Il link sotto ogni filmato indica autore e licenza. Premi ▶ per vedere una clip, poi + per sceglierla. I numeri indicano l’ordine di inserimento. Premi Aggiungi alla timeline. Puoi anche caricare foto e video personali. Nella timeline ogni linea lunga inizia una battuta di quattro battiti. Trascina il bordo destro di una scena per agganciarla alla griglia. Scegli Libero per regolazioni precise. Allinea al ritmo modifica tutte le durate, anche quelle dei video, senza superare la durata originale. Puoi annullare la modifica. Se cambi BPM, usa di nuovo Allinea al ritmo. Seleziona una miniatura per impostare la durata o accorciare un video dal suo inizio. Le frecce cambiano l’ordine. Il passaggio scelto appare all’inizio della scena successiva. Le proporzioni e la risoluzione valgono per tutto il montaggio, gli effetti e i testi per la singola scena.</p><p>Salva il progetto prima di chiudere. Scegli Esporta per creare il videoclip MP4 con la tua musica.</p><p><b>1. Premi ▶ o la barra spaziatrice</b> per ascoltare. I numeri indicano le battute. Tocca un numero per partire da lì.</p><p><b>2. Tocca la griglia.</b> Un riquadro colorato suona, uno vuoto resta in silenzio. Prova a far entrare il basso dopo la batteria.</p><p><b>3. Scegli i suoni.</b> Scegli un genere e ascolta un disco, poi premi + per sostituire il loop su tutta la traccia. Se è vuota, si riempirà. Puoi mescolare generi diversi allo stesso tempo musicale. “Usa base completa” sostituisce le sei tracce e imposta la velocità indicata. Premi Annulla per recuperare la base precedente. In Classici trovi i primi 18 loop. Le cuffie isolano uno strumento, l’altoparlante lo silenzia.</p><p><b>4. Cambia velocità</b> con − e + accanto a BPM (battiti al minuto). Le frecce curve annullano o ripetono le modifiche.</p><p>Salva da <b>Progetto</b> prima di chiudere. Scegli <b>Esporta MP3</b> per ottenere il brano.</p><details><summary>Suoni e licenze</summary>Percussioni CC0 da <a href="https://github.com/Boochi44/free-drum-samples" target="_blank" rel="noopener">Free Drum Samples, 01 Hard Trap, 02 Bounce e 03 Soulful Vintage</a>. Altri strumenti sintetizzati localmente. Icone Lucide. MP4 con <a href="https://github.com/Vanilagy/mediabunny/tree/v1.47.0">Mediabunny e @mediabunny/aac-encoder 1.47.0</a> (MPL 2.0, codifica AAC alternativa tramite FFmpeg). MP3 con <a href="https://github.com/zhuker/lamejs/tree/1.2.1">lamejs 1.2.1</a> di Alex Zhukov, LGPL 3.0. Il codice del codificatore è sostituibile nel blocco lame del file HTML. <a href="https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz">Sorgente completo</a>.<pre id="lic"></pre></details>');$('lic').textContent=$('licenses').textContent}
 function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=song.title.replace(/[^\p{L}\p{N} _-]/gu,'_')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function project(){
 box('Il tuo progetto','<p>'+(inFilm()?'Salva musica, montaggio e file originali in un unico file .musiclab. Chi lo riceve può recuperare anche i video interi con il loro audio. Per condividere solo il risultato usa Esporta.':'Scarica la musica e le impostazioni in JSON. Puoi riaprire un file .musiclab per riprendere un montaggio.')+'</p><button class="primary" id="save">'+icon('Download')+' Salva progetto</button> <button class="outline" onclick="$(\'file\').click()">'+icon('FolderOpen')+' Apri progetto</button><br><button onclick="stop();change(()=>song=starter(level));modal.close()">Ripristina base</button>')
 $('save').onclick=()=>{
 if(inFilm()){
-let meta=new TextEncoder().encode(JSON.stringify({version:1,song,items:reel.map(({file,len,trans,fade,visual,art})=>({art,name:file.name,size:file.size,type:file.type,len,trans,fade,visual}))}))
+let meta=new TextEncoder().encode(JSON.stringify({version:1,song,items:reel.map(({file,len,trans,fade,visual,art,activity,year})=>({art,activity,year,name:file.name,size:file.size,type:file.type,len,trans,fade,visual}))}))
 let head=new DataView(new ArrayBuffer(4));head.setUint32(0,meta.length)
 save(new Blob([head,meta,...reel.map(x=>x.file)],{type:'application/octet-stream'}),'musiclab')
 }else save(new Blob([clone()],{type:'application/json'}),'json')
@@ -640,13 +647,14 @@ let items=[],progress=$('openProgress')
 for(let r of model.items){
 let item
 if(r.art!=null){
-if(!Number.isInteger(r.art)||!collection[r.art]||r.art>=animatedCount||r.size!==0||!Number.isFinite(r.len)||![0,1,2,3,4].includes(r.trans))throw Error()
+if(!Number.isInteger(r.art)||!collection[r.art]||filmed(r.art)||r.size!==0||!Number.isFinite(r.len)||![0,1,2,3,4].includes(r.trans))throw Error()
 item=galleryItem(r.art)
 }else{
 if(!Number.isSafeInteger(r.size)||r.size<1||off+r.size>f.size||!Number.isFinite(r.len)||![0,1,2,3,4].includes(r.trans)||typeof r.name!='string'||!(/^(video\/[a-z0-9.+-]+|image\/(png|jpeg|webp|avif))$/i.test(r.type)))throw Error()
 item=await makeScene(new File([f.slice(off,off+r.size)],r.name,{type:r.type}));off+=r.size
 }
 if(!modal.open||!progress.isConnected)return
+if(Number.isInteger(r.activity)&&lessons[r.activity]&&[0,1].includes(r.year)){item.activity=r.activity;item.year=r.year}
 item.len=Math.min(item.max,Math.max(.04,r.len));item.trans=r.trans;item.fade=[.5,1,2,4].includes(r.fade)?r.fade:1;item.visual=settings(r.visual||{})
 if(item.video&&item.len<item.max)await lastFrame(item)
 items.push(item);progress.value++}
@@ -1028,7 +1036,7 @@ $('cut').hidden=!reel.length;$('empty').hidden=true
 if(level<0&&!reel.length)galleryOpen(true)
 if(!reel.length)return
 $('restore').hidden=true;let a=current()
-$('num').textContent='Scena '+(selected+1)+' di '+reel.length;$('filename').textContent=a.file.name
+$('num').textContent='Scena '+(selected+1)+' di '+reel.length;$('filename').textContent=a.file.name;showLesson(a)
 $('count').textContent='Sequenza · '+seconds(totalTime())
 $('length').value=+a.len.toFixed(3);$('length').max=a.max;$('length').min=Math.min(.1,a.max);$('length').step='any'
 $('before').disabled=selected===0;$('after').disabled=selected===reel.length-1
@@ -1184,7 +1192,7 @@ const collection=[
 ['Regata sul lago','Natura','Segui le onde con un ritmo regolare.',10],
 ['Tunnel al neon','Azione','Scegli un basso pulsante per la corsa.',8],
 ['Orbita di Saturno','Spazio','Fai entrare le tastiere al passaggio del satellite.',12]]
-function frameArt(canvas,id,p){
+function frameArt(canvas,id,p){if(id>=schoolStart)return explainFrame(canvas,id,p);
 let g=canvas.getContext('2d')
 if(id<6){renderScene(p*levels[id][2],true,id,g,levels[id][2]);return}
 const t=p*collection[id][3],sin=Math.sin,cos=Math.cos,rand=n=>Math.abs(sin(n*65.235)*54863)%1,
@@ -1252,14 +1260,140 @@ for(let i=0;i<2;i++){let x=30+264*p+i*92,y=132-23*i+sin(t*2+i)*2,s=1-i*.4
 g.save();g.translate(x,y);g.scale(s,s);poly(dark,-34,0,37,0,24,10,-22,10);rect(-3,-63,3,64,dark);poly(ivory,-6,-58,-31,-7,-6,-7);poly(i?pink:sun,2,-52,2,-6,32,-6);g.restore()}}
 }
 function galleryItem(id){
-let [name,,,len]=collection[id],el=document.createElement('canvas');el.width=400;el.height=160;frameArt(el,id,.32)
-return {art:id,el,file:new File([],name,{type:'application/x-musiclab'}),video:false,w:400,h:160,max:600,len,trans:1,visual:{},thumb:el.toDataURL('image/jpeg',.84)}}
+let [name,,,len]=collection[id],el=document.createElement('canvas');el.width=id>=schoolStart?960:400;el.height=id>=schoolStart?540:160;frameArt(el,id,.32)
+return {art:id,el,file:new File([],name,{type:'application/x-musiclab'}),video:false,w:el.width,h:el.height,max:600,len,trans:1,visual:{},thumb:el.toDataURL('image/jpeg',.84)}}
 function sceneFrame(item,t){
 if(item.art!=null)frameArt(item.el,item.art,Math.min(.99999,t/item.len))
 return item.el}
 const animatedCount=collection.length
 collection.push(...[["Il fuoco del K\u012blauea", "Paesaggi", "Fai crescere il ritmo insieme alla lava.", 8, "lava", "USGS \u00b7 H. Winslow e M. Patrick", "Public domain", "https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm"], ["Luce negli abissi", "Acqua", "Segui i tentacoli con note lunghe e leggere.", 8, "medusa", "NOAA Ocean Exploration", "Public domain", "https://commons.wikimedia.org/wiki/File:Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm"], ["Orsi nella prateria", "Animali", "Dai un suono grave a ogni passo.", 8, "orsi", "US Fish and Wildlife Service", "Public domain", "https://commons.wikimedia.org/wiki/File:Brown_Bear_(Ursus_arctos).webm"], ["Il treno in arrivo", "In movimento", "Imita le ruote sui binari con un ritmo regolare.", 8, "treno", "Thibaut120094", "CC0", "https://commons.wikimedia.org/wiki/File:Arriv%C3%A9e_en_gare_du_L%C3%A9man_Express_pour_Coppet_(2019-12-16).webm"], ["Sopra il Monte Hood", "Paesaggi", "Accompagna il volo con accordi ampi.", 6, "monte", "Pastelitodepapa", "CC0", "https://commons.wikimedia.org/wiki/File:Mt_Hood_Aerial_View.webm"], ["Nuoto nel lago", "Acqua", "Trova il tempo delle zampe della tartaruga.", 8, "tartaruga", "Beno\u00eet Prieur", "CC0", "https://commons.wikimedia.org/wiki/File:Turtle_swimming_Lake_Eola_(Orlando)_May_2023.webm"], ["Volpi nella notte", "Animali", "Alterna brevi note e pause a ogni movimento.", 8, "volpi", "USFWS \u00b7 Kari Cieszkiewicz", "Public domain", "https://commons.wikimedia.org/wiki/File:Fox_Squad_on_the_National_Elk_Refuge.webm"], ["Decollo di Antares", "In movimento", "Aggiungi il basso quando il razzo si solleva.", 10, "antares", "NASA", "Public domain", "https://commons.wikimedia.org/wiki/File:Cygnus_capsule_lifted_off_atop_an_Antares_rocket.webm"], ["Cielo in tempesta", "Paesaggi", "Aumenta la tensione con suoni sempre pi\u00f9 fitti.", 8, "nuvole", "Rubbish computer", "Public domain", "https://commons.wikimedia.org/wiki/File:Arcus_passing_overhead_28_July_2021_Galley_Common.webm"], ["Danza subacquea", "Acqua", "Disegna una melodia circolare sopra un basso lento.", 8, "corolla", "NOAA", "Public domain", "https://commons.wikimedia.org/wiki/File:Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm"], ["Un riposo tra i ghiacci", "Animali", "Crea una ninna nanna con pochi strumenti.", 6, "polare", "Syced", "CC0", "https://commons.wikimedia.org/wiki/File:Polar_bear_at_Asahiyama_Zoo.webm"], ["Lancio nella notte", "In movimento", "Passa dal silenzio al pieno ritmo al decollo.", 10, "glenn", "US Space Force \u00b7 Robert Mason", "Public domain", "https://commons.wikimedia.org/wiki/File:New_Glenn_launches_from_Space_Launch_Complex_36_(949823).webm"]])
-let realMode=true,chosen=[],galleryFilter='Tutte',demoId=-1,animationId
+const schoolStart=collection.length
+collection.push(['Le parti di un intero','Matematica','',12],['Ali allo specchio','Arte e immagine','',10],['Un giro in quattro tappe','Matematica','',12],['Il viaggio dell’acqua','Scienze','',16])
+const filmed=id=>id>=animatedCount&&id<schoolStart
+const grades=['Primaria','Secondaria di I grado']
+let grade=0
+const lessons={
+24:['Matematica','Frazioni',[
+['Il cerchio è diviso in quattro parti uguali. Quante devi colorarne per averne metà?','Batti le mani a ogni nuova parte. Fai entrare il basso quando arrivi a metà.','Due parti su quattro coprono metà cerchio. Prova a disegnarlo.'],
+['Confronta 2/4 e 1/2. Perché indicano la stessa quantità?','A 80 BPM una battuta dura 3 secondi. Costruisci quattro battute e cambia strumento a ogni nuova parte colorata.','Dividendo numeratore e denominatore per 2 ottieni 1/2. La superficie colorata resta uguale.']]],
+25:['Arte e immagine','Simmetria',[
+['Immagina di piegare il foglio lungo la linea. Quali macchie si sovrappongono?','Scegli un ritmo per l’ala sinistra e ripetilo quando compare quella destra.','Si incontrano le macchie dello stesso colore alla stessa distanza dalla linea.'],
+['Individua due punti corrispondenti. Come sono disposti rispetto all’asse verticale?','Crea una sequenza di quattro battute a specchio, per esempio piano, basso, basso, piano.','Il segmento che unisce i punti è perpendicolare all’asse. L’asse lo divide in due parti uguali.']]],
+26:['Matematica','Angoli',[
+['Quante volte la freccia compie un quarto di giro prima di tornare in alto?','Conta i quattro arrivi. Accompagna ogni quarto di giro con la stessa batteria.','Quattro quarti formano un giro completo. A metà la freccia punta in basso.'],
+['Quanti gradi misura una rotazione di tre quarti di giro? Come lo ricavi?','Imposta 80 BPM e fai durare ogni quarto una battuta. Distingui la quarta battuta con una nuova traccia.','360° diviso 4 dà 90°. Tre rotazioni da 90° danno 270°.']]],
+27:['Scienze','Ciclo dell’acqua',[
+['Segui le frecce. Dove torna la pioggia dopo essere caduta sulla montagna?','Fai salire il suono con il vapore. Aggiungi percussioni leggere quando piove.','Nel disegno l’acqua scorre verso il mare. Una parte può anche entrare nel terreno.'],
+['In quali due passaggi cambia lo stato fisico dell’acqua?','A 60 BPM dedica una battuta a ogni fase. Scegli timbri diversi per evaporazione e condensazione.','Nell’evaporazione il liquido diventa vapore. Nella condensazione il vapore forma goccioline. Le frecce rendono visibile il percorso, il vapore è invisibile.']]],
+12:['Scienze','Vulcani',[
+['Guarda il getto rosso. In che direzione si muove la lava dopo essere salita?','Imita lo slancio con un suono forte e la ricaduta con uno più delicato.','La lava viene lanciata verso l’alto e ricade. Cerca il punto da cui parte.'],
+['Quale termine usi per la roccia fusa sotto la superficie e quale per quella che fuoriesce?','Costruisci un crescendo aggiungendo una traccia alla volta, poi spiega la tua scelta.','Nel sottosuolo si parla di magma. In superficie la roccia fusa è chiamata lava.']]],
+13:['Scienze','Animali marini',[
+['Quali parti della medusa sembrano fili? Come si muovono?','Usa un suono lungo per il corpo e note brevi per i tentacoli.','I filamenti sono tentacoli. Osserva come cambiano posizione rispetto al corpo.'],
+['Descrivi due dettagli visibili. Il video basta per stabilire le dimensioni reali della medusa?','Alterna due timbri per descrivere corpo e tentacoli. Quale dei due emerge di più?','Manca un riferimento di misura alla stessa distanza dalla camera. Le dimensioni sullo schermo da sole non bastano.']]],
+14:['Italiano','Descrizione',[
+['Come racconteresti il movimento dell’orso a chi non può vedere il video?','Scegli due verbi e accompagnali con due strumenti diversi.','Puoi usare verbi come camminare e abbassare il muso. Cerca un dettaglio per ciascuno.'],
+['Confronta “abbassa il muso” e “sta cercando cibo”. Quale frase descrive un gesto e quale propone una spiegazione?','Crea prima una base calma e poi una tesa. Racconta come cambia la tua interpretazione.','La prima descrive ciò che vedi. La seconda è un’ipotesi sul motivo del gesto.']]],
+15:['Tecnologia','Trasporti',[
+['Il treno occupa sempre più spazio sullo schermo. Si avvicina o si allontana?','Fai diventare la musica più ricca quando il treno si avvicina.','Il treno si avvicina alla camera. Confronta la grandezza del muso all’inizio e alla fine.'],
+['Per calcolare la velocità media del treno quali misure dovresti conoscere?','Ripeti un ritmo regolare e varia il numero di strumenti. Hai cambiato anche i BPM?','Servono la distanza reale percorsa e il tempo impiegato. La velocità media è il loro rapporto.']]],
+16:['Geografia','Paesaggio montano',[
+['Dove si trova la cima? Segui con un dito il profilo dei versanti.','Usa un suono acuto per la vetta e uno grave per la valle.','La cima è il punto più alto. I versanti sono i fianchi della montagna.'],
+['Che cosa mostra questa ripresa aerea che sarebbe difficile vedere dal fondovalle?','Sovrapponi due tracce per distinguere il primo piano dallo sfondo.','La vista dall’alto mostra insieme più versanti e rilievi lontani. Dal fondovalle alcuni possono restare nascosti.']]],
+17:['Scienze','Movimento in acqua',[
+['Come usa le zampe la tartaruga? Osserva le increspature intorno al corpo.','Batti il tempo mentre nuota. Scegli una percussione che segua il movimento.','Le zampe spostano l’acqua. Confronta un momento di spinta e uno di scivolamento.'],
+['Come può la tartaruga avanzare spingendo l’acqua indietro?','Alterna una battuta con percussioni e una senza per distinguere spinta e scivolamento.','La tartaruga esercita una forza sull’acqua e l’acqua esercita sulla tartaruga una forza in verso opposto.']]],
+18:['Italiano','Racconto',[
+['Quale titolo daresti alla scena? Inventa che cosa succede subito dopo.','Aggiungi il titolo con Effetti e testi e scegli una musica per il tuo finale.','Un titolo può suggerire un’emozione. Chiedi a un compagno quale storia ha immaginato.'],
+['Riscrivi la scena prima come cronaca, poi dal punto di vista di un cucciolo. Cosa cambia?','Monta due volte la scena e cambia la musica nella seconda versione.','La cronaca riferisce azioni osservabili. Il narratore interno può esprimere pensieri ed emozioni immaginati.']]],
+19:['Tecnologia','Propulsione',[
+['Quale segnale ti fa capire che il razzo si è staccato dal suolo?','Scegli una percussione e falla partire quando inizia la salita.','Guarda lo spazio che si apre fra la base del razzo e la rampa.'],
+['In quale direzione vengono espulsi i gas rispetto alla salita del razzo?','Segna sulla timeline il distacco dalla rampa. Fai entrare una nuova traccia sulla battuta più vicina.','I gas vengono espulsi verso il basso. La spinta sul razzo è diretta in verso opposto.']]],
+20:['Geografia','Tempo e clima',[
+['Come cambia la forma delle nuvole? Scegli due parole per descrivere il cielo.','Prova una base lenta e una veloce. Quale si adatta al movimento che osservi?','Confronta i contorni e le zone più scure. Le parole che scegli devono riferirsi a qualcosa che vedi.'],
+['Questa ripresa permette di descrivere il clima del luogo? Quali dati mancano?','Componi due versioni con gli stessi strumenti e BPM diversi. Spiega quale sembra più minacciosa.','Il filmato documenta un breve episodio meteorologico. Per descrivere il clima servono osservazioni su molti anni.']]],
+21:['Arte e immagine','Linee e forme',[
+['Segui con il dito una linea che parte dalla medusa. Quali altre forme riconosci?','Scegli un suono che si ripete ogni volta che ritrovi la stessa forma.','Puoi riconoscere una forma centrale e linee che si allontanano come raggi.'],
+['Come guidano lo sguardo le linee dei tentacoli e il contrasto di colore?','Rendi il centro con un tema ricorrente e i raggi con brevi interventi di altri strumenti.','Le linee creano una struttura radiale. Spiega dove hai guardato prima e quale contrasto ti ha attirato.']]],
+22:['Geografia','Ambienti e habitat',[
+['L’orso è in uno zoo in Giappone. Che cosa vedi intorno a lui?','Scegli pochi suoni per suggerire il riposo e lascia una pausa.','Puoi descrivere il terreno e il pelo. Il luogo della ripresa è diverso dall’ambiente naturale dell’orso polare.'],
+['Perché una ripresa allo zoo non basta a descrivere l’habitat naturale di questa specie?','Confronta la clip con quella degli orsi nella prateria. Distingui le scene con due timbri.','Lo spazio è allestito dall’uomo. Per studiare l’habitat della specie occorre osservare anche gli ambienti artici.']]],
+23:['Tecnologia','Osservazione e misura',[
+['Quale parte del lancio si vede meglio nel buio?','Fai entrare un nuovo strumento quando la luce si alza.','La luce dello scarico risalta sul cielo buio. Cerca il suo riflesso.'],
+['Confronta questo lancio con Antares. Quali dettagli si distinguono meglio di giorno?','Monta entrambi i lanci. Mantieni il ritmo e cambia il timbro al passaggio dalla notte al giorno.','Di giorno puoi distinguere meglio i contorni del veicolo e della rampa. Il diverso contrasto influenza ciò che riesci a osservare.']]]
+}
+function explainFrame(canvas,id,p){
+let g=canvas.getContext('2d'),w=canvas.width,h=canvas.height,pi=Math.PI,cyan='#6ff5e7',lime='#bcff60',white='#ffffff',violet='#a48cff',gold='#ffd46b',ink='#171635'
+g.save();g.scale(w/640,h/360)
+let rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},text=(s,x,y,sz,c=white)=>{g.fillStyle=c;g.font='800 '+sz+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)},circle=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,2*pi);g.fill()},path=(a,c,l=0)=>{g.beginPath();a.forEach(([x,y])=>g.lineTo(x,y));if(l){g.strokeStyle=c;g.lineWidth=l;g.stroke()}else{g.fillStyle=c;g.fill()}},segment=(x,y,u,v,c,l)=>path([[x,y],[u,v]],c,l)
+let q=Math.min(3,Math.floor(p*4)),f=p*4-q,ease=t=>.5-.5*Math.cos(Math.min(1,Math.max(0,t))*pi)
+let sky=g.createLinearGradient(0,0,640,360);sky.addColorStop(0,'#26235c');sky.addColorStop(1,'#101228');rect(0,0,640,360,sky)
+for(let i=0;i<640;i+=24)for(let j=0;j<360;j+=24)circle(i,j,1,'#ffffff14')
+if(id==24){
+let x=179,y=183
+for(let n=0;n<4;n++){
+let s=n*pi/2-pi/2+.021
+g.beginPath();g.moveTo(x,y);g.arc(x,y,126,s,s+pi/2-.042);g.closePath();g.fillStyle=n<=q?[cyan,lime,gold,'#ff9ea9'][n]:'#514f7c';g.fill()
+text('¼',x+Math.cos(s+pi/4)*75,y+Math.sin(s+pi/4)*75,34,n<=q?ink:white)}
+text((q+1)+'/4',456,142,76,[cyan,lime,gold,'#ff9ea9'][q]);text(['Un quarto','Metà','Tre quarti','Un intero'][q],456,221,30)
+for(let i=0;i<4;i++)rect(348+i*55,264,48,9,i<q+1?lime:'#50477a')
+}else if(id==25){
+let r=ease((p-.35)/.32)
+g.setLineDash([6,7]);segment(320,15,320,345,white,2);g.setLineDash([])
+for(let k of [-1,1]){
+g.save();g.translate(320,178);g.scale(k*(k<0?1:r),1)
+g.beginPath();g.moveTo(0,5);g.bezierCurveTo(220,-245,278,-36,117,6);g.bezierCurveTo(223,141,56,178,0,5);g.fillStyle=k<0?cyan:cyan;g.fill()
+for(let [x,y,a,c] of [[128,-53,43,'#6751db'],[83,49,32,'#6751db'],[136,-58,22,gold],[87,51,13,lime],[59,-25,9,white]])circle(x,y,a,c)
+g.restore()}
+if(p>.68){g.setLineDash([6,5]);segment(184,120,456,120,white,3);g.setLineDash([])}
+rect(313,132,14,100,ink);circle(320,132,13,ink)
+text('Asse di simmetria',320,333,22,lime)
+}else if(id==26){
+let x=195,y=182,angle=(q+ease(f*1.65))*pi/2
+circle(x,y,125,'#484580')
+g.fillStyle='#7555de';g.beginPath();g.moveTo(x,y);g.arc(x,y,125,-pi/2,angle-pi/2);g.fill()
+for(let i=0;i<24;i++){let t=i*pi/12;circle(x+Math.sin(t)*115,y-Math.cos(t)*115,i%6?2:6,white)}
+segment(x,y,x,y-135,cyan,3)
+g.save();g.translate(x,y);g.rotate(angle);segment(0,0,0,-94,lime,8);path([[-14,-88],[0,-112],[14,-88]],lime);g.restore();circle(x,y,10,white)
+text(Math.round(angle*180/pi)+'°',463,154,70,lime);text(f<.6?'Rotazione':['Un quarto','Mezzo giro','Tre quarti','Giro completo'][q],463,224,28)
+}else{
+rect(0,0,640,360,'#1267a3');circle(86,78,38,gold)
+for(let j=0;j<12;j++){let a=j*pi/6+p*.53;segment(86+45*Math.cos(a),78+45*Math.sin(a),86+56*Math.cos(a),78+56*Math.sin(a),gold,4)}
+
+path([[195,290],[389,111],[474,181],[509,148],[640,278],[640,360],[180,360]],'#23786b')
+path([[340,157],[389,111],[434,148],[398,141],[391,161],[375,144]],white)
+path([[0,264],[265,264],[340,301],[390,360],[0,360]],'#103885')
+path([[487,205],[418,245],[426,258],[299,290]],cyan,13)
+function cloud(x,y){for(let [a,b,r] of [[-45,0,26],[0,-14,38],[42,0,28],[0,0,29]])circle(x+a,y+b,r,white)}
+g.save();g.globalAlpha=q===0?.12:q===1?.12+.88*ease(f):1;cloud(310,80);cloud(490,76);g.restore()
+let routes=[[[136,255],[136,161],[206,98]],[[202,73],[293,73],[421,73]],[[499,102],[499,148],[499,196]],[[473,218],[412,251],[294,291]]]
+for(let i=0;i<4;i++){
+let a=routes[i],c=q==i?gold:'#b4eaff';if(i==1)continue
+path(a,c,q==i?5:3)
+let [x,y]=a[2],[u,v]=a[1];g.save();g.translate(x,y);g.rotate(Math.atan2(y-v,x-u));path([[0,0],[-13,-7],[-13,7]],c);g.restore()}
+if(q==2)for(let j=0;j<10;j++){let x=442+j*10,y=105+(j*19+p*730)%92;segment(x,y,x-3,y+10,cyan,3)}
+if(q==1){for(let j=0;j<12;j++)circle(262+j*23,80+13*Math.sin(j*9),2+5*ease(f),cyan)}else for(let j=0;j<4;j++){let n=(f+j/4)%1*2,k=Math.floor(n),[x,y]=routes[q][k],[u,v]=routes[q][k+1];circle(x+(u-x)*(n-k),y+(v-y)*(n-k),6,gold)}
+rect(0,306,640,54,ink);text(['Evaporazione','Condensazione','Precipitazione','Scorrimento'][q],320,332,28,white)
+}
+g.restore()}
+function schoolLaunch(){schoolMode=true;galleryFilter='Tutte';launch(-1);if($('gallery').hidden)galleryOpen(true)}
+function schoolTools(){
+$('schoolFilters').hidden=!schoolMode
+$('schoolTab').setAttribute('aria-pressed',schoolMode)
+$('schoolFilters').innerHTML=grades.map((v,i)=>'<button aria-pressed="'+(grade==i)+'" onclick="grade='+i+';renderGallery()">'+v+'</button>').join('')+'<span>Guarda la clip, rispondi e crea la musica.</span>'
+}
+function schoolInfo(id,year){
+let [subject,topic,tasks]=lessons[id],[question,task,answer]=tasks[year]
+return '<div class="subject">'+subject+' · '+topic+'</div><p>'+question+'</p><p><b>Con la musica</b> · '+task+'</p><details><summary>Confronta la risposta</summary><p>'+answer+'</p></details>'}
+function applyClassTempo(bpm){change(()=>song.bpm=bpm);showLesson(current());toast('Tempo della base · '+bpm+' BPM')}
+function showLesson(a){
+let area=$('activity')
+area.hidden=!lessons[a.activity]
+area.innerHTML=area.hidden?'':'<div class="flex"><strong>'+grades[a.year]+'</strong><button class="push" onclick="current().year=1-current().year;showLesson(current())">Cambia grado</button></div>'+schoolInfo(a.activity,a.year)
+let bpm=({24:80,25:96,26:80,27:60})[a.activity]
+if(bpm&&a.len===collection[a.activity][3]&&reel.length===1)area.innerHTML+='<button class="on" onclick="applyClassTempo('+bpm+')">Imposta '+bpm+' BPM per 4 battute</button>'}
+
+let chosenGrade={},schoolMode=false,realMode=true,chosen=[],galleryFilter='Tutte',demoId=-1,animationId
 const embedded={}
 function pathFor(id,ext){
 let key=collection[id][4]+'.'+ext
@@ -1268,7 +1402,7 @@ function endDemo(){
 cancelAnimationFrame(animationId)
 let canvas=$('art'+demoId)
 if(canvas){
-if(demoId>=animatedCount){canvas.pause();canvas.onended=canvas.onerror=canvas.ontimeupdate=null;canvas.removeAttribute('src');canvas.load()}
+if(filmed(demoId)){canvas.pause();canvas.onended=canvas.onerror=canvas.ontimeupdate=null;canvas.removeAttribute('src');canvas.load()}
 else frameArt(canvas,demoId,.28)
 $('badge'+demoId).innerHTML=icon('Play');$('bar'+demoId).style.width='0%'}
 demoId=-1}
@@ -1278,7 +1412,7 @@ if(id===old)return
 if(playing)play();stopPreview()
 demoId=id;let canvas=$('art'+id),start=performance.now(),last=0
 $('badge'+id).innerHTML=icon('Pause')
-if(id>=animatedCount){
+if(filmed(id)){
 canvas.muted=true;canvas.onended=endDemo
 canvas.ontimeupdate=()=>{if(demoId===id)$('bar'+id).style.width=100*canvas.currentTime/collection[id][3]+'%'}
 function fail(){if(demoId===id){endDemo();toast('Anteprima non disponibile. Riprova tra poco.')}}
@@ -1295,21 +1429,24 @@ endDemo()
 $('gallery').hidden=!show;$('showGallery').setAttribute('aria-expanded',show)
 $('galleryClose').hidden=false;$('galleryClose').textContent=reel.length?'Torna al montaggio':'Vai alla musica'
 if(show){if(playing)play();stopPreview();renderGallery()}}
-function switchShelf(real){realMode=real;galleryFilter='Tutte';renderGallery()}
+function switchShelf(real){schoolMode=false;realMode=real;galleryFilter='Tutte';renderGallery()}
 function renderGallery(){
 endDemo()
-$('realTab').setAttribute('aria-pressed',realMode);$('animTab').setAttribute('aria-pressed',!realMode)
-$('categories').innerHTML=(realMode?['Tutte','Animali','Paesaggi','Acqua','In movimento']:['Tutte','Azione','Natura','Spazio']).map(x=>'<button aria-pressed="'+(x===galleryFilter)+'" class="'+(x===galleryFilter?'on':'')+'" onclick="galleryFilter=this.textContent;renderGallery()">'+x+'</button>').join('')
-$('shelf').innerHTML=collection.map(([name,group,prompt,len,slug,author,license,page],id)=>{
-if(realMode!==(id>=animatedCount)||galleryFilter!='Tutte'&&galleryFilter!=group)return ''
-let art=realMode?'<video id="art'+id+'" playsinline muted preload="none" poster="'+pathFor(id,'jpg')+'"></video>':'<canvas id="art'+id+'" width="400" height="160"></canvas>'
-let credit=realMode?'<a class="source" href="'+page+'" target="_blank" rel="noopener noreferrer" title="Apri la scheda su Wikimedia Commons">'+author+' · '+(license=='CC0'?'CC0':'Pubblico dominio')+' ↗</a>':''
-return '<article class="sceneCard" id="card'+id+'"><button class="watchArt" aria-label="Anteprima di '+name+'" onclick="watchScene('+id+')">'+art+'<i id="badge'+id+'">'+icon('Play')+'</i><small>'+len+' s</small><b id="bar'+id+'"></b></button><div class="flex cardfoot"><div><strong>'+name+'</strong><p>'+prompt+'</p></div><button class="push" id="pick'+id+'" title="Seleziona '+name+'" aria-label="Seleziona '+name+'" onclick="toggleArt('+id+')"></button></div>'+credit+'</article>'
+schoolTools();$('realTab').setAttribute('aria-pressed',!schoolMode&&realMode);$('animTab').setAttribute('aria-pressed',!schoolMode&&!realMode)
+$('categories').innerHTML=(schoolMode?['Tutte','Matematica','Scienze','Geografia','Tecnologia','Italiano','Arte e immagine']:realMode?['Tutte','Animali','Paesaggi','Acqua','In movimento']:['Tutte','Azione','Natura','Spazio']).map(x=>'<button aria-pressed="'+(x===galleryFilter)+'" class="'+(x===galleryFilter?'on':'')+'" onclick="galleryFilter=this.textContent;renderGallery()">'+x+'</button>').join('')
+let order=schoolMode?[24,27,25,26,12,15,13,16,19,14,17,18,20,21,22,23]:collection.map((_,i)=>i)
+$('shelf').innerHTML=order.map(id=>{
+let [name,group,prompt,len,slug,author,license,page]=collection[id]
+if(schoolMode){group=lessons[id][0];if(chosen.includes(id))chosenGrade[id]=grade}
+if(!schoolMode&&(id>=schoolStart||realMode!==filmed(id))||galleryFilter!='Tutte'&&galleryFilter!=group)return ''
+let art=filmed(id)?'<video id="art'+id+'" playsinline muted preload="none" poster="'+pathFor(id,'jpg')+'"></video>':'<canvas id="art'+id+'" width="640" height="360"></canvas>'
+let credit=filmed(id)?'<a class="source" href="'+page+'" target="_blank" rel="noopener noreferrer" title="Apri la scheda su Wikimedia Commons">'+author+' · '+(license=='CC0'?'CC0':'Pubblico dominio')+' ↗</a>':''
+return '<article class="sceneCard" id="card'+id+'"><button class="watchArt" aria-label="Anteprima di '+name+'" onclick="watchScene('+id+')">'+art+'<i id="badge'+id+'">'+icon('Play')+'</i><small>'+len+' s</small><b id="bar'+id+'"></b></button><div class="flex cardfoot"><div><strong>'+name+'</strong>'+(schoolMode?schoolInfo(id,grade):'<p>'+prompt+'</p>')+'</div><button class="push" id="pick'+id+'" title="Seleziona '+name+'" aria-label="Seleziona '+name+'" onclick="toggleArt('+id+')"></button></div>'+credit+'</article>'
 }).join('')
-if(!realMode)collection.slice(0,animatedCount).forEach((v,i)=>{if($('art'+i))frameArt($('art'+i),i,.28)})
+collection.forEach((v,i)=>{if(!filmed(i)&&$('art'+i)){let c=$('art'+i);if(i<animatedCount){c.width=400;c.height=160}frameArt(c,i,i>=schoolStart?.72:.28)}})
 selection()}
 function toggleArt(id){
-if(chosen.includes(id))chosen=chosen.filter(k=>k!==id);else chosen.push(id)
+if(chosen.includes(id)){chosen=chosen.filter(k=>k!==id);delete chosenGrade[id]}else{chosen.push(id);if(schoolMode)chosenGrade[id]=grade}
 selection()}
 function selection(){
 collection.forEach((a,i)=>{if(!$('pick'+i))return
@@ -1330,7 +1467,7 @@ for(let id of chosen){
 if(!modal.open||!meter.isConnected)return
 let [title,,,,slug]=collection[id]
 $('loadName').textContent=title
-if(id<animatedCount)items.push(galleryItem(id))
+if(!filmed(id))items.push(galleryItem(id))
 else{
 let res=await fetch(pathFor(id,'mp4'))
 if(!res.ok)throw Error('clip')
@@ -1341,7 +1478,8 @@ if(!modal.open||!meter.isConnected)return
 modal.close()
 if(reel.length)rememberCut()
 let start=reel.length
-reel.push(...items);complete=true;chosen=[];galleryOpen(false)
+items.forEach((a,i)=>{let id=chosen[i];if(chosenGrade[id]!=null){a.activity=id;a.year=chosenGrade[id]}})
+reel.push(...items);complete=true;chosen=[];chosenGrade={};galleryOpen(false)
 choose(start);$('local').scrollIntoView({block:'start'})
 toast('Clip aggiunte. Ora scegli i loop o crea la tua base.')
 }catch(e){if(modal.open&&meter.isConnected)box('Clip non caricata','<p>Controlla la connessione o usa la versione offline. La selezione è rimasta disponibile.</p>')}
