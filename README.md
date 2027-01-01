@@ -6,7 +6,7 @@ Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore
 
 ## Crea il tuo videoclip
 
-1. Guarda le anteprime delle 28 clip. Premi **Usa clip** oppure carica una foto o un video dal dispositivo.
+1. Guarda le anteprime delle 42 clip. Premi **Usa clip** oppure carica una foto o un video dal dispositivo.
 2. Scegli un genere e premi **Prova base**. Questa azione sostituisce le tracce musicali. Per comporre da zero scegli **Componi con la griglia** e attiva le caselle degli strumenti. Puoi cambiare i suoni dalla libreria.
 3. Apri **Effetti e testo** per aggiungere titolo e sottotitolo, filtri ed effetti. Scegli le proporzioni, poi premi **Applica alla scena**.
 4. Guarda il risultato e premi **Esporta** per scaricare il videoclip in MP4 o la sola musica in MP3. La musica sostituisce l’audio delle clip.
@@ -48,6 +48,8 @@ Le librerie sono sostituibili nei blocchi lame, muxer e aac di index.html. Gli u
 
 ## Fonti dei filmati reali
 
+26 filmati, inclusi i time-lapse da immagini satellitari e spaziali. Una stessa clip può comparire in più categorie.
+
 Estratti da Wikimedia Commons, senza audio, ritagliati e ricodificati in H.264 a 768 × 432, 24 fps. Le miniature provengono dai rispettivi estratti. Le indicazioni di licenza sono quelle delle schede originali, raggiungibili dai link qui sotto e dalle schede dell’app.
 
 | Scena | Categoria | Durata | Autore o ente | Licenza |
@@ -64,3 +66,17 @@ Estratti da Wikimedia Commons, senza audio, ritagliati e ricodificati in H.264 a
 | [Danza subacquea](https://commons.wikimedia.org/wiki/File:Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm) | Acqua | 8 s | NOAA | Pubblico dominio |
 | [Un riposo tra i ghiacci](https://commons.wikimedia.org/wiki/File:Polar_bear_at_Asahiyama_Zoo.webm) | Animali | 6 s | Syced | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Lancio nella notte](https://commons.wikimedia.org/wiki/File:New_Glenn_launches_from_Space_Launch_Complex_36_%28949823%29.webm) | In movimento | 10 s | US Space Force · Robert Mason | Pubblico dominio |
+| [La corsa del ghepardo](https://commons.wikimedia.org/wiki/File:Rozi_the_cheetah_running_at_the_Cincinnati_Zoo.webm) | Animali | 7 s | HAV0Xunderscore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Dall’oceano alle luci delle città](https://commons.wikimedia.org/wiki/File:Ocean_Moon_Glint_and_City_Night_Lights_in_4K.webm) | Scienze | 10 s | NASA · Jack Fischer | Pubblico dominio |
+| [Il panda gigante](https://commons.wikimedia.org/wiki/File:Berlin_zoologisk_hage_2026-04-07_mov11.webm) | Animali | 5 s | LarsMueller | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [La farfalla monarca](https://commons.wikimedia.org/wiki/File:Monarch_butterfly_2.webm) | Animali | 10 s | Truem | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [La Luna passa davanti alla Terra](https://commons.wikimedia.org/wiki/File:Video-MoonPassingEarth-20150716.webm) | Scienze | 12 s | NASA · EPIC | Pubblico dominio |
+| [La tigre di Sumatra](https://commons.wikimedia.org/wiki/File:Berlin_zoologisk_hage_2026-04-07_mov16.webm) | Animali | 5 s | LarsMueller | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [La cascata nel bosco](https://commons.wikimedia.org/wiki/File:Kullaojan_putous_7.webm) | Scienze | 5 s | MKFI | Pubblico dominio |
+| [L’aquila di mare testabianca](https://commons.wikimedia.org/wiki/File:Bald_Eagle_(Haliaeetus_leucocephalus)_in_USA.webm) | Animali | 10 s | USFWS · NCTC | Pubblico dominio |
+| [Le fratture del Kīlauea](https://commons.wikimedia.org/wiki/File:Aerial_view_(from_a_helicopter)_of_spattering_between_fissures_16_and_20,_K%C4%ABl....webm) | Scienze | 10 s | USGS Volcanoes | Pubblico dominio |
+| [La rotazione della Terra](https://commons.wikimedia.org/wiki/File:Earth_rotation_during_Galileo_flyby_(PIA00114)_(color-adjusted).webm) | Scienze | 12 s | NASA · JPL | Pubblico dominio |
+| [La Terra tramonta dietro la Luna](https://commons.wikimedia.org/wiki/File:Only_one_chance_in_this_lifetime_(edited).webm) | Scienze | 12 s | NASA · Reid Wiseman | Pubblico dominio |
+| [Le giraffe da vicino](https://commons.wikimedia.org/wiki/File:Rothschild%27s_giraffes_at_Olomouc_Zoo,_30_August_2026.webm) | Animali | 4 s | Dmitry Novoklimov | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Dal bruco alla crisalide](https://commons.wikimedia.org/wiki/File:Monarch_Caterpillar_Changing_to_Chrysalis.webm) | Scienze | 16 s | USFWS · R. Hagerty e B. Billings | Pubblico dominio |
+| [Le uova della rana dell’Oregon](https://commons.wikimedia.org/wiki/File:Up_Close_With_the_Oregon_Spotted_Frog.webm) | Scienze | 10 s | US Fish and Wildlife Service | Pubblico dominio |
