@@ -7,7 +7,7 @@ Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore
 ## Crea il tuo videoclip
 
 1. Guarda le anteprime delle 55 clip. Premi **Usa clip** oppure carica una foto o un video dal dispositivo.
-2. Scegli un genere e premi **Prova base**. Questa azione sostituisce le tracce musicali. Per comporre da zero scegli **Crea la tua musica** e attiva le caselle degli strumenti. Puoi cambiare i suoni dalla libreria.
+2. Scegli un genere e tocca **Prova base** per sostituire le tracce musicali. Per comporre da zero tocca **+** nelle caselle sotto il video. Usa **Scegli i suoni** per cambiare strumenti.
 3. Apri **Effetti e testo** per aggiungere titolo e sottotitolo, filtri ed effetti. Scegli le proporzioni, poi premi **Applica alla scena**.
 4. Guarda il risultato e premi **Esporta** per scaricare il videoclip in MP4 o la sola musica in MP3. La musica sostituisce l’audio delle clip.
 
@@ -28,13 +28,13 @@ La sequenza satellitare del Sahara è stata rallentata per facilitare l’osserv
 
 ## Montaggio a schermata fissa
 
-Usa il tablet in orizzontale. A sinistra trovi il video, a destra i comandi e in basso la timeline. La pagina di montaggio resta ferma. Scorri orizzontalmente la timeline per le sequenze lunghe oppure la griglia per le battute successive. La galleria si può scorrere per vedere tutte le clip.
+Usa il tablet in orizzontale. In alto trovi il piccolo monitor, i comandi della scena e quelli della musica. La timeline contiene il video, la forma d’onda e sei tracce musicali. Il cursore attraversa tutte le tracce. Per le sequenze lunghe puoi scorrere in orizzontale nella timeline.
 
-**Crea la tua musica** apre la griglia nello stesso spazio. **Scegli i suoni** mostra la libreria un gruppo alla volta. Le frecce cambiano gruppo. Usa **Griglia** o **Torna al video** per rientrare. Se lo spazio è ridotto, **Transizione** apre i comandi del passaggio e **Torna ai comandi** li richiude. Sugli schermi molto bassi puoi alternare **Scena** e **Musica**.
+Tocca **Scegli i suoni** per aprire il popup. Le frecce cambiano gruppo. Tocca ▶ per ascoltare, poi **+** per inserire il suono. La finestra si chiude e il cursore mantiene la posizione. Per cambiare un solo strumento tocca direttamente il suo nome a sinistra della traccia. **Usa base completa** sostituisce le sei tracce e imposta il tempo.
 
 ## Su iPad e tablet
 
-Tocca **Prova base** per ascoltare la musica con il video. **Annulla base** ripristina subito la musica precedente. Per comporre, scegli **Crea la tua musica**. Scorri la griglia di lato per raggiungere le battute successive e usa **Torna al video** per rivedere la scena.
+Tocca **Prova base** per ascoltare la musica con il video. **Annulla base** ripristina subito la musica precedente. Tocca una casella per attivare o disattivare lo strumento in quella battuta. La sequenza musicale di 4, 8 o 16 battute si ripete fino alla fine del video. Una linea tratteggiata indica l’inizio di una ripetizione. Le modifiche valgono per ogni ripetizione. Se la musica supera il video, l’MP4 termina alla fine dell’ultima scena.
 
 Tocca una scena nella timeline. Con **−** e **+** accorci o allunghi la scena di mezzo secondo, fino alla durata del video originale. Usa le frecce per cambiare l’ordine delle scene. Se vuoi modificare il passaggio fra due scene, seleziona la prima.
 
