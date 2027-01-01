@@ -12,8 +12,8 @@ Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per 
 
 ## Crea videoclip
 
-1. Scegli **Crea videoclip** nella copertina o **Studio libero** nella barra superiore. Aggiungi più foto e video in una volta sola. Puoi usare anche il trascinamento.
-2. Trascina le miniature per riordinarle oppure usa le frecce. Ogni foto parte da 4 secondi. Imposta i secondi di ogni scena. Per le clip video si conserva la parte iniziale fino alla durata scelta.
+1. Scegli **Crea videoclip** nella copertina o **Studio libero** nella barra superiore. La galleria contiene 12 clip animate originali con suggerimenti musicali, disponibili anche offline. Filtra per Azione, Natura o Spazio. Premi ▶ per vedere una scena senza musica, poi + per sceglierla. Seleziona le clip nell’ordine desiderato e premi **Aggiungi alla timeline**. Puoi combinare le animazioni con foto e video del dispositivo. Per tornare alla selezione premi **Galleria clip**.
+2. Trascina le miniature per riordinarle oppure usa le frecce. Ogni foto parte da 4 secondi. Imposta i secondi di ogni scena. Le animazioni della galleria si adattano alla durata scelta. Per i video caricati si conserva la parte iniziale fino alla durata indicata.
 3. Seleziona un passaggio tra scene. Scegli taglio netto, dissolvenza, scorrimento, tendina o passaggio al nero. I passaggi usano l’ultimo fotogramma della scena precedente senza accorciare la durata complessiva.
 4. Scegli una base nella libreria o costruiscila nella griglia. Il pulsante ▶ sotto il video avvia l’anteprima. La musica si ripete fino alla fine del montaggio e sostituisce le tracce audio originali.
 5. Con **Progetto** salva e riapri il file .musiclab. Contiene anche i file originali completi e l’audio delle clip. La sequenza non viene salvata automaticamente. La sola base musicale senza montaggio si salva in JSON.
