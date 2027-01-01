@@ -1,12 +1,14 @@
 # MusicLab PRO
 
+Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore digitale Andrea Cerioli
+
 [Apri il gioco](https://sacrafamigliaandrea.github.io/musiclab/)
 
 Crea colonne sonore per sei scene animate. Ogni missione propone tre obiettivi musicali. Quando sono tutti verdi, avvia la prova finale e ascolta il brano fino alla fine.
 
 ## Inizia a giocare
 
-Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per far entrare o uscire uno strumento. Ogni colonna corrisponde a una battuta. Premi ▶ per ascoltare. I progressi delle missioni rimangono nel profilo del browser quando lo spazio locale è disponibile.
+Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per far entrare o uscire uno strumento. Ogni colonna corrisponde a una battuta. Premi ▶ per ascoltare. **La chiusura o la ricarica della pagina azzera tracce, montaggio e progressi.** Prima di uscire usa Progetto → Salva progetto per scaricare una copia. Le missioni ripartono dalle basi didattiche e lo studio libero si apre con le tracce vuote.
 
 ## Crea videoclip
 
@@ -18,6 +20,14 @@ Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per 
 6. Con **Esporta** scarica il risultato in MP4 o la sola musica in MP3. Per tornare alla copertina premi il logo.
 
 Per lavorare offline scarica index.html e aprilo nel browser. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile. Il rendering avviene nel browser e richiede memoria proporzionale alla dimensione del risultato. Scegli clip brevi di cui hai i diritti di utilizzo.
+
+## Timeline e ritmo
+
+Con **Base di esempio** puoi cominciare subito ad ascoltare la musica. Sotto le miniature appare la forma d’onda. Tocca l’onda per spostare il cursore. Le tacche indicano i battiti, le linee più lunghe segnano l’inizio delle battute.
+
+Trascina il bordo destro di una scena per cambiare la durata. Scegli l’aggancio a mezzo battito, un battito, una battuta oppure libero. **Allinea al ritmo** regola le durate di tutta la sequenza secondo la griglia, rispettando la lunghezza disponibile dei video. Se cambi i BPM puoi ripetere l’allineamento. Usa **Annulla** per tornare alla versione precedente.
+
+Le bande viola indicano i passaggi tra scene. Scegli una durata da mezzo battito a quattro battiti. Una transizione può durare al massimo quanto la scena in entrata.
 
 ## Effetti e testi
 
