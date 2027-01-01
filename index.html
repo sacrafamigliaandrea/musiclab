@@ -261,6 +261,278 @@ header button{padding:6px}
 #maker .params button[aria-pressed=false]{background:#252640}
 #gridScroll{-webkit-overflow-scrolling:touch}
 @media(prefers-reduced-motion:reduce){.frequency span{animation:none}}
+/* Lo spazio di lavoro occupa il viewport, inclusa la barra del browser su tablet. */
+#passButton{display:none}
+body.studio{position:fixed;inset:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);--pad:clamp(8px,1.3vh,16px);--rail:clamp(122px,20vh,172px)}
+.studio header{position:static;height:60px;padding:4px 1.4%;gap:8px;flex-wrap:nowrap}
+.studio header .push[title]{margin-left:0}
+.studio #clipBar{margin:0 0 0 auto;gap:6px;flex-wrap:nowrap}
+.studio #clipBar button{white-space:nowrap;margin:0;font-size:15px}
+.studio #clipBar h2,.studio #upload span,.studio .session{display:none}
+.studio main{width:100%;margin:0 auto;max-width:1700px;padding:var(--pad);min-height:0;min-width:0;position:relative}
+.studio #local,.studio #droparea,.studio #cut{height:100%;min-height:0}
+.studio #droparea{border-radius:16px}
+.studio #cut{display:grid;grid-template-rows:minmax(0,1fr) auto var(--rail) auto;padding:var(--pad);gap:8px}
+.studio #two{min-height:0;grid-template-columns:minmax(0,1fr) clamp(306px,28vw,390px);align-items:stretch;gap:var(--pad)}
+.studio .theatre{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.studio #localPreview{width:100%;height:100%;max-height:none;min-height:0;object-fit:contain;display:block}
+.studio .transport{padding:4px 8px;gap:8px;background:#111225}
+.studio #run{background:#bcff60;color:#111225}
+.studio #inspector{display:flex;flex-direction:column;gap:clamp(5px,1.3vh,16px);justify-content:center;min-height:0;padding:0 4px;position:relative}
+.studio #inspector>*{flex:none;margin:0}
+.studio #inspector .mixbox{border-top:1px solid #393957;padding-top:5px}
+.studio #inspector .mixbox .flex{margin:0 0 4px}
+.studio #inspector #quickGenre{margin:0;width:0;flex:1}
+.studio #inspector #make{background:#302945;padding:9px 13px;border-radius:10px;width:100%}
+.studio #filename{margin-top:-5px}
+.studio #inspector .passages label{margin:0}
+.studio #inspector #transitionTools{border-top:1px solid #393957;padding-top:6px}
+.studio #inspector #transitionTools .flex{margin:0}
+.studio .seqtitle{margin:0;flex-wrap:nowrap;gap:8px;min-width:0}
+.studio .seqtitle>*{white-space:nowrap}
+.studio .seqtitle .zoom{margin-left:auto}
+.studio #rail{height:var(--rail);min-height:0;overflow-y:hidden;scrollbar-width:none}
+.studio #rail::-webkit-scrollbar{display:none}
+.studio #trackbed{height:100%}
+.studio #strip{top:26px;height:calc(100% - 73px)}
+.studio #strip .tile,.studio #strip .edge{height:100%;min-height:0}
+.studio #strip .blend{height:32px;min-height:0;top:calc(50% - 16px)}
+.studio .below{margin:0;flex-wrap:nowrap}
+.studio #toast{bottom:8px;z-index:20;padding:8px 14px;white-space:normal}
+body:not([data-work=compose]):not([data-work=sounds]) #music{display:none}
+.studio:is([data-work=compose],[data-work=sounds]) #local{position:absolute;inset:var(--pad);height:auto;visibility:hidden;pointer-events:none}
+.studio #music{height:100%;display:flex;flex-direction:column;gap:10px;min-width:0}
+.studio #music>.chapter,.studio #music>.library{margin:0;position:static;padding:0;gap:8px}
+.studio #music .chapter h2{margin-right:auto}
+.studio #music p{margin:0}
+.studio #music .panel{min-height:0;flex:1;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.studio #gridScroll{min-height:0;overflow-y:hidden}
+.studio #grid{height:100%;display:grid;grid-template-rows:44px repeat(6,minmax(0,1fr))}
+.studio #grid .track,.studio #grid .timeline{height:auto;min-height:0}
+.studio .track .side{max-height:100%}
+.studio #grid .slot{min-height:0}
+.studio #gridScroll{scrollbar-width:thin}
+.studio #grid .slot button{min-height:0}
+.studio #music .bar{margin:0;height:auto;padding:6px 10px}
+[data-work=compose] #music>:is(.library,#cards,#genres,#setNav,.note),[data-work=sounds] #music>:is(.chapter,.panel,p){display:none}
+.studio #setNav{align-self:center;gap:12px}
+.studio #setNav button{font-size:30px;background:#372e55;height:44px;width:52px}
+.studio #cards{width:100%;max-width:1420px;margin:0 auto}
+.studio #music .heading{margin:0 0 10px}
+.studio #music .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio #music .cover{height:clamp(56px,13vh,148px)}
+.studio #music .library{flex-wrap:nowrap}
+.studio #genres{justify-content:center}
+.studio .note{margin:0}
+@media(max-width:1120px){
+.studio header .logo{font-size:0;gap:0}
+.studio header button{padding:7px 10px}
+.studio #clipBar button{font-size:14px}
+.studio #music .bar{flex-wrap:wrap}
+}
+@media(max-width:970px){
+.studio header .label,.studio #beatBpm{display:none}
+.studio #title{max-width:16vw}
+.studio #cut .seqtitle{gap:4px}
+.studio .seqtitle button,.studio .seqtitle select{padding:6px 8px;font-size:13px}
+.studio .seqtitle .magnet{font-size:0}
+.studio #count{font-size:14px}
+.studio #two{grid-template-columns:minmax(0,1fr) 292px}
+.studio .below small{font-size:12px}
+.studio #local #inspector{padding:0}
+.studio #inspector .passages select{font-size:14px}
+.studio #music .bar{padding:3px}
+.studio #music .group{width:auto;order:0}
+.studio #music .bar button{min-width:39px}
+.studio #music .tempo{font-size:13px}
+}
+@media(max-height:880px),(max-width:720px){
+.studio #inspector{gap:7px}
+.studio #inspector #passButton:not([hidden]){display:flex;background:#352d56;color:white}
+.studio #inspector:not(.transitions) #transitionTools,.studio #inspector.transitions :is(.mixbox,#styleScene,.durationRow){display:none}
+.studio #inspector .mixbox>div:first-child{min-height:32px}
+.studio #tryUndo{min-height:32px}
+.studio .mixbox .flex:first-child{margin:0}
+.studio #filename{display:none}
+.studio #music .note{display:none}
+.studio #music .info{padding:6px 10px}
+}
+@media(max-height:760px){
+.studio{--pad:7px;--rail:130px}
+.studio #cut{gap:5px;grid-template-rows:minmax(0,1fr) auto var(--rail)}
+.studio .below{display:none}
+.studio #inspector{gap:5px}
+.studio #inspector .mixbox{padding-top:2px}
+.studio #inspector .mixbox>div:first-child{min-height:24px}
+.studio #inspector .mixbox .flex{margin-bottom:3px}
+.studio #music .bar{padding:3px 8px}
+.studio #grid .ctrl input[type=range]{height:24px;margin:0}
+.studio #music .library{min-height:42px}
+.studio #music .cover{height:68px}
+.studio #music .note{display:none}
+}
+@media(max-height:690px){
+body.studio{--pad:6px;--rail:119px}
+.studio header{height:52px}
+.studio #inspector button,.studio #inspector select,.studio #inspector input,.studio .seqtitle button,.studio .seqtitle select{min-height:39px;height:39px;padding-block:4px}
+.studio #inspector .mixbox>div:first-child{display:none}
+.studio #inspector .mixbox:has(#tryUndo:not([hidden]))>div:first-child{display:flex}
+.studio #inspector #tryUndo{height:28px;min-height:28px}
+.studio #music{gap:5px}
+.studio #music p{display:none}
+.studio #grid .ctrl button{min-height:33px;height:33px}
+.studio #grid .ctrl input[type=range]{height:20px}
+.studio #music .cover{height:54px}
+}
+@media(max-width:720px){
+.studio header{gap:4px;padding-inline:5px}
+.studio header .logo,.studio #title,.studio #count,.studio .below,.studio #music .note{display:none}
+.studio #clipBar{margin:0;gap:4px}
+.studio #clipBar button,.studio header button{font-size:13px;min-width:38px;padding:5px}
+.studio #cut .seqtitle{justify-content:space-between}
+.studio .seqtitle .zoom{margin:0}
+.studio #music .chapter h2{display:none}
+.studio #music .library{flex-wrap:wrap}
+.studio #music .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio #music .cover{height:52px}
+.studio #music .info{padding:5px}
+.studio #music .bar{justify-content:center;gap:2px}
+.studio #music .bar button{min-width:34px}
+.studio #genres button{font-size:13px;padding:4px 8px}
+.studio #two{grid-template-columns:minmax(0,1fr) 265px}
+.studio #inspector .durationRow label{font-size:13px}
+}
+@media(max-width:620px) and (orientation:portrait){
+body.studio{--pad:5px;--rail:122px}
+.studio header{height:52px}
+.studio #cut{gap:5px;grid-template-rows:minmax(0,1fr) auto var(--rail)}
+.studio #two{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:4px}
+.studio #inspector{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.studio #inspector>:first-child,.studio #inspector #transitionTools,.studio #inspector .durationRow{grid-column:1/-1}
+.studio #inspector .mixbox{display:contents}
+.studio #inspector .mixbox .flex{grid-column:1/-1;margin:0}
+.studio #inspector .mixbox>div:first-child{display:none}
+.studio #inspector .mixbox:has(#tryUndo:not([hidden]))>div:first-child{display:flex;position:absolute;top:44px;left:2px}
+.studio #inspector .mixbox:has(#tryUndo:not([hidden]))>div:first-child b{display:none}
+.studio #inspector #tryUndo{background:#382c5b;font-size:12px;padding:4px 7px;min-height:36px}
+.studio #inspector .mixbox:has(#tryUndo:not([hidden]))>div:nth-child(2){padding-left:99px}
+.studio #inspector .mixbox #quickGenre{font-size:14px;padding:3px}
+.studio #inspector #quickPlay{font-size:13px}
+.studio #local #inspector button,.studio #local #inspector input,.studio #local #inspector select{min-height:39px;height:39px;padding-block:3px}
+.studio #inspector #make,.studio #inspector #styleScene{font-size:14px;padding-inline:6px}
+.studio #inspector #passButton{grid-column:1/-1}
+.studio #inspector.transitions .mixbox{display:none}
+.studio #local .zoom,.studio #music p{display:none}
+.studio #music .bar .group{order:-1;width:100%}
+.studio #music .bar .tools{gap:0}
+.studio #music .bar .tools button{min-width:30px}
+.studio #music .bar .tools select{font-size:13px}
+.studio #grid .ctrl button{min-height:34px}
+.studio #grid .ctrl input[type=range]{height:21px}
+}
+/* Su tablet in verticale l'anteprima usa tutta la larghezza. */
+@media(min-width:621px) and (orientation:portrait) and (min-height:820px){
+.studio #two{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+.studio #inspector{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;align-items:center}
+.studio #inspector>:first-child{grid-area:1/1}
+.studio #inspector .durationRow{grid-area:2/1}
+.studio #inspector #styleScene{grid-area:3/1}
+.studio #inspector .mixbox{grid-area:1/2/4/3;border:0;padding:0}
+.studio #inspector #filename{display:none}
+.studio #inspector #passButton:not([hidden]){display:flex;grid-area:4/1/5/3;background:#352d56;color:white}
+.studio #inspector:not(.transitions) #transitionTools{display:none}
+.studio #inspector.transitions .mixbox{display:none}
+.studio #inspector.transitions #transitionTools{grid-area:1/2/4/3;border:0;padding:0}
+.studio #inspector.transitions .durationRow{display:flex}
+.studio #inspector.transitions #styleScene{display:flex}
+.studio #music .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.studio #music .cover{height:clamp(72px,14vh,185px)}
+}
+@media(max-width:620px){
+.studio header #upload{font-size:0;gap:0}
+.studio header #clipBar button{padding-inline:6px}
+.studio #music .library{gap:4px}
+.studio #music .library button{padding:5px;font-size:13px}
+.studio #music .library #filter{min-width:0;width:88px;flex:auto;font-size:14px;padding:2px}
+.studio #music .chapter button,.studio #music .heading button{font-size:13px;padding:6px}
+.studio #music .heading{gap:5px}
+.studio #music .heading .muted{display:none}
+.studio #music .bar .tools{gap:0;flex-wrap:nowrap}
+.studio #music .bar .tools button{min-width:29px;padding:3px}
+.studio #music .bar .tempo{font-size:12px}
+.studio #music .bar .divider{display:none}
+.studio #music .bar .tools select{width:93px}
+.studio #music .cards{gap:5px}
+.studio #music .card .info{padding:1px 5px}
+.studio #music .cover{height:46px;padding:5px}
+.studio #music .info strong{font-size:13px}
+.studio #music .info small{font-size:11px}
+.studio .seqtitle select{max-width:96px}
+.studio #music .chapter{flex-wrap:nowrap;gap:2px}
+.studio #music .chapter .backVideo{white-space:nowrap}
+.studio #music .bar{flex-wrap:wrap}
+.studio #music #genres{gap:4px}
+.studio #music .bar .group{width:100%}
+.studio #music .info button{min-height:39px;min-width:39px}
+.studio #music .chapter h2{display:none}
+}
+.studio #miniTabs{display:none}
+@media(max-height:560px) and (orientation:landscape){
+body.studio{--rail:97px;--pad:4px}
+.studio header{height:44px}
+.studio main,.studio #droparea,.studio #cut{min-width:0}
+.studio header button,.studio #clipBar button,.studio header .logo,.studio #music button,.studio #music select,.studio #cut button,.studio .seqtitle select{min-height:35px;padding-block:4px}
+.studio #music .bar button,.studio #inspector input,.studio #inspector button,.studio #inspector select,.studio .seqtitle button,.studio .seqtitle select{height:35px;min-height:35px}
+.studio #cut{gap:3px}
+.studio #two{grid-template-columns:minmax(0,1fr) 286px}
+.studio .transport{padding:0 6px}
+.studio #scrubber{height:34px}
+.studio #inspector{gap:3px}
+.studio #inspector #miniTabs{display:flex;gap:5px;order:-1}
+.studio #miniTabs button{flex:1;background:#2d2b49;color:white}
+.studio #miniTabs button[aria-pressed=true]{background:#7049dd}
+.studio #inspector:not(.musicMini) .mixbox,.studio #inspector.musicMini>:not(#miniTabs,.mixbox){display:none}
+.studio #inspector.musicMini .mixbox{display:block}
+.studio #inspector .mixbox{border:none}
+.studio #inspector #transitionTools{padding:0}
+.studio #inspector.transitions #transitionTools label{font-size:0}
+.studio #inspector.transitions #transitionTools select{margin:0}
+.studio #inspector.transitions>:first-child{display:none}
+.studio #inspector.transitions #transitionTools button{font-size:12px}
+.studio .seqtitle{height:35px}
+.studio #strip .tile,.studio #strip .edge{min-height:0;padding:0}
+.studio #strip .tile small{padding:1px 5px;text-align:right}
+.studio #strip .tile b{z-index:1;top:0;padding:1px 4px}
+.studio #strip .blend{height:100%;top:0;min-height:0;padding:0}
+.studio #music .chapter h2,.studio #music .library h2{display:none}
+.studio #music .bar{height:38px;flex-wrap:nowrap;gap:1px;justify-content:space-between}
+.studio #music .bar .group{width:auto;order:0}
+.studio #music .time,.studio #music .bar .divider{display:none}
+.studio #music .bar button{min-width:32px;padding:2px}
+.studio #music .bar .tools{gap:0;flex-wrap:nowrap}
+.studio #grid{grid-template-rows:26px repeat(6,minmax(0,1fr))}
+.studio #grid .side{padding-inline:4px}
+.studio #grid .ctrl{display:flex;align-items:center;gap:2px}
+.studio #grid .ctrl .flex{width:72%}
+.studio #grid .ctrl input{width:28%}
+.studio #grid .ctrl strong{font-size:12px;white-space:nowrap}
+.studio #grid .ctrl button{min-width:28px;min-height:24px;padding:1px;height:26px}
+.studio #grid .slot{padding-block:1px}
+.studio #grid .tick,.studio #grid .slot button{min-height:0;padding:0}
+.studio #setNav{position:absolute;top:5px;left:55%;transform:translateX(-50%);gap:4px}
+.studio #music #setNav button{height:36px;width:40px;font-size:22px}
+.studio #music .cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.studio #music .heading{margin:0 0 3px}
+.studio #music .card{display:flex;align-items:center}
+.studio #music .cover{width:50px;height:55px;padding:6px;flex:none}
+.studio #music .info{flex:1;min-width:0;padding:2px 6px}
+.studio #music .info strong{font-size:13px}
+.studio #music .info small{font-size:11px}
+.studio #music #genres button{padding:4px 8px}
+.studio #music .library{gap:4px}
+.studio #music .library button{padding:4px 6px;font-size:13px}
+.studio #music #filter{min-width:0;width:139px}
+}
 </style><section id="home"><div class="intro"><div class="frequency"><span></span><span></span><span></span><span></span><span></span></div>
 <h1>MusicLab <em>PRO</em></h1>
 <p>Scegli una clip, crea la tua musica<br>e aggiungi effetti e testo.</p>
@@ -271,7 +543,7 @@ header button{padding:6px}
 <div id="local">
 <input autocomplete="off" type="file" id="clip" multiple accept="video/*,image/jpeg,image/png,image/webp,image/avif" hidden>
 <video id="video" muted hidden playsinline></video>
-<div class="flex chapter" id="clipBar"><h2 id="heading">Scegli una clip</h2><button class="push outline" id="showGallery" onclick="galleryOpen(true)"><i data-i="Plus"></i>Aggiungi clip</button><button class="outline" id="upload" onclick="$('clip').click()"><i data-i="FolderOpen"></i>Carica foto o video</button></div>
+<div class="flex chapter" id="clipBar"><h2 id="heading">Scegli una clip</h2><button class="push outline" id="showGallery" onclick="galleryOpen(true)"><i data-i="Plus"></i>Aggiungi clip</button><button class="outline" aria-label="Carica foto o video" id="upload" onclick="$('clip').click()"><i data-i="FolderOpen"></i>Carica<span> foto o video</span></button></div>
 <section id="gallery" hidden><div id="galleryHead" class="flex"><span>Tocca ▶ per guardare. Poi scegli <b>Usa clip</b>.</span><button class="push on" id="galleryClose" onclick="galleryOpen(false)">Torna al montaggio</button></div><div id="categories"></div><div id="shelf"></div></section>
 <div id="droparea" class="panel">
 
@@ -281,12 +553,12 @@ header button{padding:6px}
 <div class="flex transport"><button id="run" onclick="play()" aria-label="Riproduci o metti in pausa"></button><button onclick="stop()" title="Ferma"><i data-i="Square"></i></button><input id="scrubber" type="range" min="0" max="10000" value="0" aria-label="Posizione nel videoclip"><small id="counter"></small></div></div>
 <div id="inspector">
 <div class="flex"><b id="num"></b><button class="push" title="Sposta prima" aria-label="Sposta la scena prima" id="before" onclick="moveItem(selected,selected-1)"><i data-i="ChevronLeft"></i></button><button aria-label="Sposta la scena dopo" id="after" title="Sposta dopo" onclick="moveItem(selected,selected+1)"><i data-i="ChevronRight"></i></button><button title="Rimuovi dalla sequenza" aria-label="Elimina questa scena" onclick="removeItem()"><i data-i="Trash2"></i></button></div>
-<div id="filename"></div>
+<div id="filename"></div><div id="miniTabs"><button aria-pressed="true" onclick="miniMode(false)">Scena</button><button aria-pressed="false" onclick="miniMode(true)">Musica</button></div>
 <div class="mixbox"><div class="flex"><b>Scegli la musica</b><button hidden id="tryUndo" onclick="historyStep(undo,redo)">Annulla base</button></div><div class="flex"><select id="quickGenre" aria-label="Genere musicale"></select><button class="primary" id="quickPlay" onclick="quickMusic()"><i data-i="Play"></i>Prova base</button></div>
-<button id="make" onclick="document.querySelector('#music').scrollIntoView({behavior:'smooth'})">Crea la tua musica <i data-i="ChevronRight"></i></button></div>
+<button id="make" onclick="work('compose')">Crea la tua musica <i data-i="ChevronRight"></i></button></div>
 <button class="on" id="styleScene" onclick="editVisual()"><i data-i="SlidersHorizontal"></i>Effetti e testo</button>
 <div class="durationRow"><label for="length">Durata (s)</label><button aria-label="Togli mezzo secondo" id="shorter" onclick="resizeItem(current().len-.5)">−</button><input inputmode="decimal" id="length" type="number" step="0.5" min="0.5" onchange="resizeItem(this.value)"><button id="longer" aria-label="Aggiungi mezzo secondo" onclick="resizeItem(current().len+.5)">+</button></div>
-<div id="transitionTools"><div class="passages"><label>Passaggio<select id="transition" onchange="setTransition(this.value)"><option>Taglio netto</option><option>Dissolvenza</option><option>Scorrimento</option><option>Tendina</option><option>Passaggio al nero</option></select></label><label>Durata<select id="fade" onchange="setFade()"><option value="0.5">½ battito</option><option value="1">1 battito</option><option value="2">2 battiti</option><option value="4">4 battiti</option></select></label></div>
+<button id="passButton" aria-expanded="false" onclick="flipTools()">Transizione</button><div id="transitionTools"><div class="passages"><label>Passaggio<select id="transition" onchange="setTransition(this.value)"><option>Taglio netto</option><option>Dissolvenza</option><option>Scorrimento</option><option>Tendina</option><option>Passaggio al nero</option></select></label><label>Durata<select id="fade" onchange="setFade()"><option value="0.5">½ battito</option><option value="1">1 battito</option><option value="2">2 battiti</option><option value="4">4 battiti</option></select></label></div>
 <div class="flex"><button id="testCut" onclick="tryCut()">Prova passaggio</button><button id="every" class="push" onclick="applyAll()">Applica a tutti</button></div>
 </div>
 </div></div>
@@ -296,12 +568,12 @@ header button{padding:6px}
 <div class="flex push zoom"><button title="Riduci zoom" onclick="zoomBy(.667)">−</button><button onclick="zoomBy(0)">Adatta</button><button title="Aumenta zoom" onclick="zoomBy(1.5)">+</button></div>
 <button id="undoCut" onclick="backCut()"><i data-i="Undo2"></i>Annulla</button></div>
 <div id="rail"><div id="trackbed"><canvas id="meter" height="172"></canvas><div id="strip"></div><div id="playline"></div></div></div>
-<div class="flex below"><small>Tocca una scena e usa − o + per cambiare la durata. Tocca l’onda per andare a quel punto.</small><output id="beatRead"></output></div>
-</div></div></div><section id="music"><div class="flex chapter"><h2>Componi la musica</h2><button class="backVideo" onclick="backVideo()">↑ Torna al video</button><button class="push on" onclick="document.querySelector('.library').scrollIntoView({behavior:'smooth'})">Scegli i suoni</button></div><p class="muted">Tocca + per aggiungere un suono. Toccalo di nuovo per toglierlo. Premi ▶ per ascoltare.<span id="slideHint" hidden> Scorri di lato per vedere le altre battute.</span></p><div class="panel"><div class="bar">
+<div class="flex below"><small>Tocca una scena per modificarla o l’onda per spostarti.</small><output id="beatRead"></output></div>
+</div></div></div><section id="music"><div class="flex chapter"><h2>Componi la musica</h2><button class="backVideo" onclick="backVideo()">← Torna al video</button><button class="push on" onclick="work('sounds')">Scegli i suoni</button></div><p class="muted">Tocca + per aggiungere un suono. Toccalo di nuovo per toglierlo. Premi ▶ per ascoltare.<span id="slideHint" hidden> Scorri di lato per vedere le altre battute.</span></p><div class="panel"><div class="bar">
 <div class="tools" id="edit"></div><div class="group" id="transport"></div>
 <div class="tools"><select id="bars" aria-label="Numero di battute" onchange="resizeSong(+this.value)"><option value="4">4 battute</option><option value="8">8 battute</option><option value="16">16 battute</option></select><div class="tempo flex" id="tempo"></div></div></div>
 <div id="gridScroll"><div id="grid"></div></div></div>
-<div class="library"><i data-i="LibraryBig"></i><h2>Suoni</h2><button class="backVideo" onclick="backVideo()">↑ Torna al video</button><button class="on" onclick="stop()" title="Ferma tutto" aria-label="Ferma tutto"><i data-i="Square"></i></button><select class="push outline" id="filter" onchange="stopPreview()" aria-label="Filtra strumenti"><option value="-1">Tutti gli strumenti</option></select></div><div id="genres" class="flex"></div><div id="cards"></div>
+<div class="library"><button class="on" onclick="work('compose')">← Griglia</button><button class="backVideo" onclick="backVideo()">← Torna al video</button><button class="on" onclick="stop()" title="Ferma tutto" aria-label="Ferma tutto"><i data-i="Square"></i></button><select class="push outline" id="filter" onchange="stopPreview()" aria-label="Filtra strumenti"><option value="-1">Tutti gli strumenti</option></select></div><div id="genres" class="flex"></div><div id="setNav" class="flex"><button aria-label="Gruppo precedente" onclick="stopPreview();showSet(activeSet-1)">‹</button><b id="setIndex">1 / 3</b><button aria-label="Gruppo successivo" onclick="stopPreview();showSet(activeSet+1)">›</button></div><div id="cards"></div>
 <div class="note flex muted"><i data-i="CircleHelp"></i>Tocca un riquadro per aggiungere o togliere il suono. Usa + nella libreria per cambiare loop.</div>
 </section></main><dialog id="modal"></dialog><div role="status" id="toast"></div><input hidden type="file" id="file" accept=".json,.musiclab">
 
@@ -508,7 +780,7 @@ $('grid').style.setProperty('--bars',song.n);$('slideHint').hidden=song.n<16;let
 $('grid').innerHTML='<div class="timeline"><div class="side">TRACCE</div><div class="cells">'+span.map(j=>'<button class="tick" onclick="seek('+j+')">'+(j+1)+'</button>').join('')+'</div></div>'+song.rows.map((r,i)=>'<div class="track '+(audible(r)?'':'silent')+'" style="'+style(i)+'"><div class="side flex"><div class="symbol flex" title="'+names[r.v][i]+'">'+icon(symbols[i])+'</div><div class="ctrl"><div class="flex"><strong>'+instruments[genreOf(r.v)][i]+'</strong>'+btn(r.mute?'VolumeX':'Volume2','Silenzia '+tracks[i],"toggle("+i+",\'mute\')",'push '+(r.mute?'on':''))+btn('Headphones','Solo '+tracks[i],"toggle("+i+",\'solo\')",r.solo?'on':'')+'</div><input aria-label="Volume '+tracks[i]+'" type="range" value="'+r.vol+'" style="--pct:'+r.vol+'%" onpointerdown="remember()" onkeydown="remember()" oninput="volume('+i+',this)" onchange="controls()"></div></div><div class="cells">'+span.map(j=>'<div class="slot"><button title="'+names[r.v][i]+' · Battuta '+(j+1)+'" aria-pressed="'+!!r.cells[j]+'" class="'+(r.cells[j]?'full':'')+'" aria-label="'+instruments[genreOf(r.v)][i]+', battuta '+(j+1)+'" onclick="setCell('+i+','+j+')">'+(r.cells[j]?wave(i,r.v,j):icon('Plus'))+'</button></div>').join('')+'</div></div>').join('')+'<div id="needle"></div>';cursor();library()}
 families.forEach((t,i)=>$('filter').add(new Option(t,i)))
 let genre=0
-function browse(g){genre=g;stopPreview()}
+function browse(g){activeSet=0;genre=g;stopPreview()}
 function applyLoop(i,v){stopPreview();change(()=>{let r=song.rows[i];r.v=v;r.mute=false;if(!r.cells.slice(0,song.n).some(Boolean))r.cells.fill(1,0,song.n)});toast(names[v][i]+' · '+genres[genreOf(v)])}
 function preset(q){
 stop()
@@ -529,7 +801,7 @@ return '<div class="set"><div class="flex heading"><strong>'+(genre==6?['Origina
 if(f>=0&&i!==f)return ''
 let used=song.rows[i].v==v,desc=names[v][i],label=genre==6?desc:instruments[genre][i]
 return '<div class="card '+(used?'used':'')+'" style="'+style(i)+'"><button class="cover" title="Anteprima '+desc+'" onclick="listen('+i+','+v+')"><span class="disc flex"><b class="flex">'+icon(symbols[i])+'</b></span><span class="listen">'+icon(preview==v*6+i?'Square':'Play')+'</span></button><div class="info flex"><div><strong>'+label+'</strong><small>'+families[i]+'</small></div>'+btn(used?'Check':'Plus',used?'In uso · '+desc:'Usa '+desc,'applyLoop('+i+','+v+')')+'</div></div>'}).join('')+'</div></div>'}).join('')
-$('cards').classList.toggle('filtered',f>=0)
+showSet(activeSet)
 }
 const modal=$('modal')
 function box(t,html){modal.innerHTML='<div class="flex"><h2>'+t+'</h2>'+btn('X','Chiudi','modal.close()','push')+'</div>'+html;if(!modal.open)modal.showModal()}
@@ -577,7 +849,7 @@ for(let old of reel)URL.revokeObjectURL(old.url)
 reel=items;cutUndo=[];selected=0;$('restore').hidden=true
 song=model.song;undo=[];redo=[];galleryOpen(false);draw();choose(0);modal.close()
 }catch{box('Progetto non leggibile','<p>Scegli un file .musiclab o .json creato in MusicLab PRO.</p>')}}
-function exportBox(){stop();if(!song.rows.some(r=>audible(r)&&r.vol&&r.cells.slice(0,song.n).some(Boolean)))return box('Aggiungi la musica','<p>Premi Prova base accanto al video oppure attiva uno strumento nella griglia. Poi torna su Esporta.</p><button class="primary" onclick="modal.close();window.scrollTo(0,0)">Torna al video</button>')
+function exportBox(){stop();if(!song.rows.some(r=>audible(r)&&r.vol&&r.cells.slice(0,song.n).some(Boolean)))return box('Aggiungi la musica','<p>Premi Prova base accanto al video oppure attiva uno strumento nella griglia. Poi torna su Esporta.</p><button class="primary" onclick="modal.close();backVideo()">Torna al video</button>')
 box('Esporta MP3','<p>Quante volte vuoi ripetere la sequenza?</p><select class="outline" id="times">'+[1,2,4,8].map(n=>'<option value="'+n+'">'+n+(n==1?' volta':' volte')+' · '+fmt(n*duration()*song.n)+'</option>').join('')+'</select> <button class="primary" onclick="encode()">'+icon('Download')+' Scarica MP3</button><p class="muted">MP3 · 192 kb/s · Include solo le tracce udibili.</p>')}
 const looks=['Originale','Bianco e nero','Vintage','Neon','Tramonto','Ghiaccio','Inverso'],filters=['none','grayscale(1)','sepia(.75) contrast(1.12)','saturate(2) contrast(1.3) hue-rotate(26deg)','sepia(.36) saturate(1.55) hue-rotate(-22deg)','hue-rotate(150deg) saturate(1.2)','invert(1)']
 const opts={ratio:['Originale','16:9 · Orizzontale','9:16 · Verticale','1:1 · Quadrato','4:5 · Ritratto'],fit:['Immagine intera','Riempi e ritaglia'],quality:['854 px','1280 px','1920 px'],effect:['Nessuno','Vignetta','Schermo rétro','Zoom lento','Specchio','Luce a tempo'],font:['Moderno','Arcade','Classico'],where:['In alto','Al centro','In basso'],when:['Sempre','Primi 3 secondi','Ultimi 3 secondi'],look:looks}
@@ -794,9 +1066,10 @@ function drawMeter(){
 if(!inFilm()||!peaks.length)return
 let rail=$('rail'),s=rail.scrollLeft,width=rail.clientWidth,cv=$('meter'),beat=beatSec()*px
 if(!width)return
-cv.width=width*2;cv.height=344;cv.style.width=width+'px';cv.style.height='172px'
+let height=$('trackbed').clientHeight
+cv.width=width*2;cv.height=height*2;cv.style.width=width+'px';cv.style.height=height+'px'
 let g=cv.getContext('2d');g.scale(2,2)
-g.fillStyle='#132b35';g.fillRect(0,120,Math.max(0,Math.min(width,totalTime()*px-s)),48)
+g.fillStyle='#132b35';g.fillRect(0,height-44,Math.max(0,Math.min(width,totalTime()*px-s)),42)
 g.font='600 11px system-ui';g.textBaseline='top'
 for(let j=Math.floor(s/beat);j*beat<=Math.min(s+width,totalTime()*px)+.1;j++){
 let x=Math.round(j*beat-s),bar=j%4==0
@@ -810,8 +1083,8 @@ let step=rate/(128*px)
 for(let x=0;x<width&&s+x<totalTime()*px;x+=2){
 let peak=0
 for(let i=Math.floor((x+s)*step);i<(x+s+2)*step;i++)peak=Math.max(peak,peaks[i%peaks.length])
-let h=1+21*Math.sqrt(peak);g.fillRect(x,144-h,1.5,2*h)}
-if(!peaks.some(v=>v>0)){g.fillStyle='#cdf6f0';g.fillText('Scegli una base o attiva la griglia musicale',10,127)}
+let h=1+18*Math.sqrt(peak);g.fillRect(x,height-23-h,1.5,2*h)}
+if(!peaks.some(v=>v>0)){g.fillStyle='#cdf6f0';g.fillText('Scegli una base o attiva la griglia musicale',10,height-32)}
 }
 function markTime(t=stamp){
 if(!inFilm())return
@@ -823,7 +1096,7 @@ if(playing&&!dragEdge&&(x<rail.scrollLeft||x>rail.scrollLeft+rail.clientWidth-18
 }
 function fadeTime(b,a){return Math.min((b.fade||1)*beatSec(),a.len)}
 function layoutTimeline(recalc=true){
-if(!inFilm())return
+if(!inFilm()||!$('rail').clientWidth)return
 let rail=$('rail'),strip=$('strip')
 if(recalc)px=Math.max(25/beatSec(),zoomScale||(rail.clientWidth-6)/totalTime())
 $('trackbed').style.width=Math.max(rail.clientWidth,Math.ceil(totalTime()*px)+4)+'px'
@@ -896,9 +1169,35 @@ $('meter').onlostpointercapture=()=>{scrubbing=false;if(inFilm()){selected=atSta
 
 let reel=[],selected=0,stamp=0,cutUndo=[],live=null,playingIndex=-1,loading=false
 const current=()=>reel[selected],inFilm=()=>reel.length>0,begin=i=>reel.slice(0,i).reduce((a,r)=>a+r.len,0),totalTime=()=>begin(reel.length),seconds=x=>Number(x.toFixed(2))+' s'
-function backVideo(){$('local').scrollIntoView({block:'start'})}
+new ResizeObserver(()=>{if(inFilm()&&$('gallery').hidden)layoutTimeline()}).observe($('rail'))
+function backVideo(){work('video')}
+function work(mode){
+ const body=document.body,editing=mode!=='gallery'
+ body.classList.toggle('studio',editing)
+ body.dataset.work=mode
+ if(editing)document.querySelector('header').insertBefore($('clipBar'),document.querySelector('header .push[title="Guida"]'))
+ else $('gallery').before($('clipBar'))
+ if(mode==='video'){stopPreview();requestAnimationFrame(()=>{layoutTimeline();dirty=true;scheduleView()})}
+ if(mode==='sounds')showSet(activeSet)
+}
+let activeSet=0
+function showSet(n){
+ activeSet=(n+3)%3
+ Array.from($('cards').children).forEach((el,i)=>el.hidden=i!==activeSet)
+ $('setIndex').textContent=(activeSet+1)+' / 3'
+}
+function miniMode(music){
+ $('inspector').classList.toggle('musicMini',music)
+ Array.from($('miniTabs').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===Number(music))))
+}
+function flipTools(){
+ const active=$('inspector').classList.toggle('transitions')
+ $('passButton').setAttribute('aria-expanded',String(active))
+ $('passButton').textContent=active?'← Torna ai comandi':'Transizione'
+}
+
 function launch(){if(!$('needle'))draw();resource('drums').catch(()=>{});$('home').hidden=true;document.querySelector('main').inert=false;document.querySelector('header').inert=false;board();if(reel.length)galleryOpen(false);window.scrollTo(0,0)}
-function home(){endDemo();stop();window.scrollTo(0,0);$('home').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true;$('goText').textContent=reel.length?'Continua il videoclip':'Crea il tuo videoclip'}
+function home(){endDemo();stop();document.body.classList.remove('studio');window.scrollTo(0,0);$('home').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true;$('goText').textContent=reel.length?'Continua il videoclip':'Crea il tuo videoclip'}
 function haltClip(){if(live)live.pause();live=null}
 function atStamp(t){let offset=0;for(let i=0;i<reel.length;i++){let item=reel[i];if(t<offset+item.len-1e-7||i==reel.length-1)return {i,item,time:Math.max(0,Math.min(item.len,t-offset))};offset+=item.len}}
 function syncClip(){
@@ -915,7 +1214,11 @@ $('counter').textContent=fmt(stamp)+' / '+fmt(totalTime())
 if($('run').dataset.state!==String(playing)){$('run').dataset.state=playing;$('run').innerHTML=icon(playing?'Pause':'Play')}
 }
 function jump(t,run=false){hush();stopPreview();stamp=Math.min(Math.max(0,t),totalTime()-.001);pos=stamp/duration()%song.n;dirty=true;playingIndex=-1;if(run)playFrom(pos);else{controls();cursor()}}
-function choose(i){selected=i;board();jump(begin(i));$('strip').querySelectorAll('.tile')[i]?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function choose(i){
+ if(selected!==i)miniMode(false);selected=i;board();jump(begin(i))
+ const tile=$('strip').querySelectorAll('.tile')[i],rail=$('rail')
+ if(tile&&(tile.offsetLeft<rail.scrollLeft||tile.offsetLeft+tile.offsetWidth>rail.scrollLeft+rail.clientWidth))rail.scrollLeft=tile.offsetLeft
+}
 function board(){
 $('cut').hidden=!reel.length;
 if(!reel.length)return galleryOpen(true)
@@ -925,7 +1228,8 @@ $('count').textContent='Sequenza · '+seconds(totalTime())
 $('length').value=+a.len.toFixed(3);$('length').max=a.max;$('length').min=Math.min(.1,a.max);$('length').step='any'
 $('shorter').disabled=a.len<=.1;$('longer').disabled=a.len>=a.max-.00001
 $('before').hidden=$('after').hidden=reel.length===1
-$('transitionTools').hidden=selected===reel.length-1
+$('passButton').hidden=$('transitionTools').hidden=selected===reel.length-1
+if($('passButton').hidden&&$('inspector').classList.contains('transitions'))flipTools()
 $('before').disabled=selected===0;$('after').disabled=selected===reel.length-1
 $('transition').selectedIndex=a.trans
 for(let k of ['transition','testCut','every'])$(k).disabled=selected==reel.length-1
@@ -974,7 +1278,7 @@ let info=$('loadInfo'),progress=$('loadProgress')
 try{if(!await readyAudio())return;for(let file of files){if(!modal.open||!info.isConnected)break;info.textContent=file.name;try{added.push(await makeScene(file))}catch{bad++}progress.value++}
 if(!modal.open||!info.isConnected)return
 modal.close()
-if(added.length){galleryOpen(false);if(reel.length)rememberCut();let first=reel.length;reel.push(...added);$('restore').hidden=true;choose(first);$('local').scrollIntoView({block:'start'})}
+if(added.length){galleryOpen(false);if(reel.length)rememberCut();let first=reel.length;reel.push(...added);$('restore').hidden=true;choose(first)}
 if(bad)toast('File non leggibili: '+bad+'. Prova con JPG, PNG o MP4 H.264.')
 }finally{loading=false}}
 $('clip').onchange=e=>{let files=[...e.target.files];e.target.value='';addMedia(files)}
@@ -1255,7 +1559,7 @@ if(now-last>32){last=now;frameArt(canvas,id,p);$('bar'+id).style.width=p*100+'%'
 animationId=requestAnimationFrame(loop)}
 animationId=requestAnimationFrame(loop)}
 function galleryOpen(show=true){
-endDemo();document.body.classList.toggle('browsing',show)
+endDemo();document.body.classList.toggle('browsing',show);work(show?'gallery':'video')
 $('gallery').hidden=!show;$('showGallery').hidden=show;$('galleryClose').hidden=!reel.length
 $('heading').textContent=show?'Scegli una clip':'Il tuo videoclip'
 if(show){if(playing)play();stopPreview();renderGallery();if($('home').hidden)window.scrollTo(0,0)}
@@ -1322,7 +1626,7 @@ modal.close()
 if(reel.length)rememberCut()
 let start=reel.length
 reel.push(...items);complete=true;galleryOpen(false)
-choose(start);$('local').scrollIntoView({block:'start'})
+choose(start)
 
 }catch(e){if(modal.open&&meter.isConnected)box('Clip non caricata','<p>Controlla la connessione o usa la versione offline. Scegli una clip per riprovare.</p>')}
 finally{loading=false;if(!complete)for(let r of items)if(r.url)URL.revokeObjectURL(r.url)}}

@@ -26,6 +26,12 @@ Seleziona **Storia** o **Geografia** nella galleria. Le 13 nuove schede propongo
 
 La sequenza satellitare del Sahara è stata rallentata per facilitare l’osservazione. I filmati storici conservano le proporzioni originali con eventuali bande laterali.
 
+## Montaggio a schermata fissa
+
+Anteprima, riproduzione, comandi della scena e timeline occupano lo spazio disponibile. La pagina di montaggio resta ferma. Scorri orizzontalmente la timeline per le sequenze lunghe oppure la griglia per le battute successive. La galleria si può scorrere per vedere tutte le clip.
+
+**Crea la tua musica** apre la griglia nello stesso spazio. **Scegli i suoni** mostra la libreria un gruppo alla volta. Le frecce cambiano gruppo. Usa **Griglia** o **Torna al video** per rientrare. Se lo spazio è ridotto, **Transizione** apre i comandi del passaggio e **Torna ai comandi** li richiude. Sugli schermi molto bassi puoi alternare **Scena** e **Musica**.
+
 ## Su iPad e tablet
 
 Tocca **Prova base** per ascoltare la musica con il video. **Annulla base** ripristina subito la musica precedente. Per comporre, scegli **Crea la tua musica**. Scorri la griglia di lato per raggiungere le battute successive e usa **Torna al video** per rivedere la scena.
