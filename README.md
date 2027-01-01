@@ -7,7 +7,7 @@ Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore
 ## Crea il tuo videoclip
 
 1. Guarda le anteprime delle 55 clip. Premi **Usa clip** oppure carica una foto o un video dal dispositivo.
-2. Scegli un genere e premi **Prova base**. Questa azione sostituisce le tracce musicali. Per comporre da zero scegli **Componi con la griglia** e attiva le caselle degli strumenti. Puoi cambiare i suoni dalla libreria.
+2. Scegli un genere e premi **Prova base**. Questa azione sostituisce le tracce musicali. Per comporre da zero scegli **Crea la tua musica** e attiva le caselle degli strumenti. Puoi cambiare i suoni dalla libreria.
 3. Apri **Effetti e testo** per aggiungere titolo e sottotitolo, filtri ed effetti. Scegli le proporzioni, poi premi **Applica alla scena**.
 4. Guarda il risultato e premi **Esporta** per scaricare il videoclip in MP4 o la sola musica in MP3. La musica sostituisce l’audio delle clip.
 
@@ -25,6 +25,14 @@ Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile.
 Seleziona **Storia** o **Geografia** nella galleria. Le 13 nuove schede propongono una domanda di osservazione. Guarda la scena, rispondi con una breve didascalia e scegli un ritmo che segua il movimento. Per esempio, confronta il treno a vapore del 1896 con la ferrovia di New York del 1899, oppure accompagna le onde della Sardegna e il torrente in Arizona.
 
 La sequenza satellitare del Sahara è stata rallentata per facilitare l’osservazione. I filmati storici conservano le proporzioni originali con eventuali bande laterali.
+
+## Su iPad e tablet
+
+Tocca **Prova base** per ascoltare la musica con il video. **Annulla base** ripristina subito la musica precedente. Per comporre, scegli **Crea la tua musica**. Scorri la griglia di lato per raggiungere le battute successive e usa **Torna al video** per rivedere la scena.
+
+Tocca una scena nella timeline. Con **−** e **+** accorci o allunghi la scena di mezzo secondo, fino alla durata del video originale. Usa le frecce per cambiare l’ordine delle scene. Se vuoi modificare il passaggio fra due scene, seleziona la prima.
+
+In **Effetti e testo** scegli **Effetti** per cambiare filtro, **Testo** per scrivere il titolo o **Formato** per le proporzioni e la risoluzione. Tocca **Applica alla scena** per confermare.
 
 ## Timeline e ritmo
 

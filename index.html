@@ -89,6 +89,178 @@ body.browsing #droparea:has(#restore:not([hidden])){display:block}
 header{position:sticky;top:0;z-index:10}#local,#music,.library{scroll-margin-top:78px}.library{top:66px}
 #shelf .watchArt canvas{object-fit:contain}#shelf .watchArt{overflow:hidden}
 @media(max-width:850px){header{flex-wrap:nowrap;gap:4px}header .primary{padding:9px 10px}.library{top:57px}#title{max-width:23vw}}
+.durationRow,.toolTabs{display:flex;align-items:center;gap:6px;margin-top:10px}
+#inspector .durationRow label{margin:0 auto 0 0;font-size:15px}
+#inspector .durationRow input{width:85px;text-align:center;margin:0;padding:5px}
+.durationRow button,.backVideo{background:#39305d;color:#e3ddff}
+.durationRow button{font-size:23px;width:44px;height:44px}
+.toolTabs{grid-column:1/-1;background:#101122;border-radius:13px;margin:0;padding:4px;gap:3px}
+.toolTabs button{flex:1;padding:8px 4px;min-height:44px}
+.toolTabs [aria-pressed=true]{background:#7049dd;color:white}
+.params{align-content:start}
+#resetView{grid-column:1/-1;color:#c8baff}
+#maker .params label{min-width:0}
+#maker .params label>*{width:100%}
+#maker .params [type=color]{padding:4px}
+#maker+.flex{position:sticky;bottom:-1px;background:#191a2d;padding:8px 0;z-index:3}
+#music .chapter{flex-wrap:wrap}
+#gridScroll{overflow-x:auto;overscroll-behavior-x:contain}
+#grid{min-width:calc(var(--side) + 50px * var(--bars))}
+#grid .side{position:sticky;left:0;z-index:3;background:#1a1b30}
+#grid .slot button:not(.full){color:#9e9fbe}
+#trackbed,#strip .tile,#rail{touch-action:pan-x pan-y pinch-zoom}
+#strip .edge,#meter{touch-action:none}
+button,select,.logo{touch-action:manipulation}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bcff60;outline-offset:-3px}
+@media (any-pointer:coarse),(max-width:1180px){
+body{--side:214px;font-size:16px}
+main{width:96%;margin:8px auto 40px}
+button,select,header .logo,.editor input:not([type=range]),#inspector input,#inspector select,.editor select,#shelf .cardfoot button{min-height:46px;min-width:46px}
+header .logo{justify-content:center}
+header{height:64px;gap:6px;padding:6px 2%}
+#title{max-width:18vw}
+header .label{display:inline}
+header button,.chapter button,#categories button,#shelf .cardfoot button,#genres button{font-size:15px}
+#categories{gap:7px}
+#categories button{padding:7px 14px;border-radius:24px}
+#shelf .cardfoot button{padding:10px 13px}
+#shelf .cardfoot{padding:12px;gap:8px}
+#shelf .cardfoot strong{font-size:16px}
+.watchArt i{height:44px;width:44px;background:#100e27e8}
+#clipBar{margin:10px 0;gap:8px}
+#clipBar h2{font-size:22px}
+#galleryHead{font-size:15px}
+#local,#music,.library{scroll-margin-top:72px}
+.library{top:63px;gap:8px}
+#two{grid-template-columns:minmax(0,1.6fr) minmax(312px,1fr);gap:14px;align-items:start}
+#cut{padding:12px}
+#inspector{padding:0}
+#inspector input,#inspector select,select,input,.editor select,.editor input:not([type=range]),#inspector .passages select,#quickGenre{font-size:16px}
+#inspector .mixbox{margin:6px 0;padding-top:8px}
+#make{font-size:15px}
+#localPreview{height:clamp(240px,36vh,410px);flex:none}
+.transport{gap:5px;padding:6px}
+.transport small{min-width:0;font-size:13px}
+#scrubber,#scrub{min-width:48px;height:44px}
+#run{color:#141327;background:#bcff60}
+#strip .edge{width:29px;background:#584680}
+#strip .edge:before{width:5px;left:calc(50% - 2px);background:#eee9ff}
+#strip .blend{min-width:0;min-height:36px}
+#strip .tile{min-height:0;min-width:0}
+.seqtitle{gap:6px}
+.seqtitle button,.seqtitle select,.magnet{font-size:14px}
+.seqtitle .zoom button{padding:6px 10px}
+.bar{height:auto;flex-wrap:wrap;gap:8px;padding:10px}
+#grid .side{padding:0 9px}
+.track{height:88px}
+.timeline{height:46px}
+#grid .ctrl .flex{gap:1px}
+#grid .ctrl strong{font-size:14px;white-space:normal;line-height:1.15}
+#grid .ctrl button{padding:5px}
+#grid .ctrl svg{width:20px;height:20px}
+#grid .symbol{display:none}
+#grid .ctrl input[type=range],.editor input[type=range]{appearance:auto;accent-color:#baff59;margin:0;height:36px;background:none}
+#grid .slot{padding:6px 2px}
+#grid .tick{padding:0;justify-content:center}
+#grid .slot button{min-width:0}
+#genres{display:flex;flex-wrap:wrap;gap:6px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.info button{flex-shrink:0}
+dialog{max-height:92vh;max-height:92dvh;padding:18px}
+dialog.editor{width:min(97%,1040px);padding:16px}
+#maker{grid-template-columns:minmax(0,1fr) minmax(330px,1fr);gap:14px}
+#maker>div:first-child{min-width:0}
+.monitor,.monitor canvas{height:clamp(200px,35vh,360px)}
+#maker .params label{font-size:14px}
+#maker .params{gap:9px}
+#maker .params button{font-size:15px}
+#snapshot{font-size:14px}
+}
+@media(min-width:650px) and (max-width:1020px){
+#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+#two{grid-template-columns:minmax(0,1fr) 304px;gap:12px}
+#localPreview{height:clamp(214px,30vw,300px)}
+#title{max-width:20vw}
+}
+@media(max-width:700px){
+header .label{display:none}
+body{--side:176px}
+#two,#maker{grid-template-columns:1fr}
+#title{max-width:21vw}
+header button{padding:6px}
+#localPreview{height:220px}
+.library{flex-wrap:wrap}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#music .chapter{gap:6px}
+#music .chapter h2{width:100%}
+#music .chapter button{padding:7px}
+#grid .ctrl strong{font-size:12px;overflow-wrap:anywhere}
+#clipBar h2{width:100%}
+#clipBar button{font-size:13px;padding:7px}
+#galleryClose{margin:0}
+#shelf{grid-template-columns:1fr}
+#local .session{font-size:12px}
+.monitor,.monitor canvas{height:185px}
+}
+#scrubber,#scrub{flex:1 1 0;width:0;min-width:40px}
+.transport small,#cliptime{flex:none}
+#genres button:not(.active),.tempo{background:#292941;color:#f5f4ff}
+#genres button.active{background:#7049dd;border-color:#967cfb}
+#grid .timeline{background:#23243b;color:white}
+#grid .slot:nth-child(even){background:#151525}
+#grid .tick{font-size:15px}
+.info button:not(:hover){background:#38315c;color:#eee8ff}
+.used .info button:not(:hover){color:#191a2d;background:#bbff60}
+#grid .slot button.full:hover{color:var(--color)}
+#toast{max-width:90vw;pointer-events:none}
+#music .heading{flex-wrap:wrap}
+#tryUndo{font-size:14px;color:#dacfff;margin-left:auto;padding:5px 8px;background:#342b59}
+#inspector .mixbox>div:first-child{margin:0;min-height:44px}
+#inspector .mixbox{padding-top:2px}
+#inspector .mixbox b{font-size:15px}
+#num{margin-right:auto}
+#filename{font-size:14px;margin:2px 0 7px}
+#inspector button[aria-label^="Elimina"]{color:#ffa5b7}
+#maker .params label{height:auto}
+@media(any-pointer:coarse),(max-width:1180px){
+#music .bar{justify-content:space-between}
+#music .tools,#music .group{gap:3px}
+#music .group{flex-wrap:wrap}
+#music .tools button,#music .group button{padding:7px}
+#music .tempo{font-size:15px}
+#music .tempo button{padding:6px}
+#music .tools select{padding:4px}
+#grid .track .side{overflow:hidden}
+#music .info strong{font-size:15px}
+#music .info small{font-size:13px}
+#music .heading button{font-size:15px}
+#music .listen{width:44px;height:44px}
+#music .info>div{min-width:0;overflow-wrap:anywhere}
+#inspector #quickGenre{min-width:0;flex:1}
+#inspector .passages{grid-template-columns:1.15fr 1fr}
+#inspector .passages label{font-size:14px}
+#inspector #make{font-size:16px}
+#inspector #styleScene{font-size:16px}
+#maker .seekbar{gap:6px}
+#maker .seekbar small{white-space:nowrap}
+#maker #snapshot{padding:6px}
+}
+@media(max-width:700px){
+#music .group button,#music .tools button{padding:5px}
+#music .group .time{font-size:13px}
+#music .tools{flex-wrap:wrap}
+#music .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#music .info strong{font-size:13px}
+#music .info small{font-size:12px}
+#music .info{padding:6px}
+#music .tempo{font-size:14px}
+}
+#filter{max-width:45vw;min-width:170px}
+@media (max-width:700px){#filter{max-width:100%}}
+#maker+.flex button{white-space:normal}
+#maker .params button[aria-pressed=false]{background:#252640}
+#gridScroll{-webkit-overflow-scrolling:touch}
+@media(prefers-reduced-motion:reduce){.frequency span{animation:none}}
 </style><section id="home"><div class="intro"><div class="frequency"><span></span><span></span><span></span><span></span><span></span></div>
 <h1>MusicLab <em>PRO</em></h1>
 <p>Scegli una clip, crea la tua musica<br>e aggiungi effetti e testo.</p>
@@ -100,7 +272,7 @@ header{position:sticky;top:0;z-index:10}#local,#music,.library{scroll-margin-top
 <input autocomplete="off" type="file" id="clip" multiple accept="video/*,image/jpeg,image/png,image/webp,image/avif" hidden>
 <video id="video" muted hidden playsinline></video>
 <div class="flex chapter" id="clipBar"><h2 id="heading">Scegli una clip</h2><button class="push outline" id="showGallery" onclick="galleryOpen(true)"><i data-i="Plus"></i>Aggiungi clip</button><button class="outline" id="upload" onclick="$('clip').click()"><i data-i="FolderOpen"></i>Carica foto o video</button></div>
-<section id="gallery" hidden><div id="galleryHead" class="flex"><span>Premi ▶ per l’anteprima.</span><button class="push on" id="galleryClose" onclick="galleryOpen(false)">Torna al montaggio</button></div><div id="categories"></div><div id="shelf"></div></section>
+<section id="gallery" hidden><div id="galleryHead" class="flex"><span>Tocca ▶ per guardare. Poi scegli <b>Usa clip</b>.</span><button class="push on" id="galleryClose" onclick="galleryOpen(false)">Torna al montaggio</button></div><div id="categories"></div><div id="shelf"></div></section>
 <div id="droparea" class="panel">
 
 <button id="restore" hidden onclick="this.hidden=true;backCut()">Annulla rimozione</button><div id="cut" hidden>
@@ -108,28 +280,28 @@ header{position:sticky;top:0;z-index:10}#local,#music,.library{scroll-margin-top
 <div class="theatre"><canvas id="localPreview"></canvas>
 <div class="flex transport"><button id="run" onclick="play()" aria-label="Riproduci o metti in pausa"></button><button onclick="stop()" title="Ferma"><i data-i="Square"></i></button><input id="scrubber" type="range" min="0" max="10000" value="0" aria-label="Posizione nel videoclip"><small id="counter"></small></div></div>
 <div id="inspector">
-<div class="flex"><b id="num"></b><button class="push" title="Sposta prima" id="before" onclick="moveItem(selected,selected-1)"><i data-i="ChevronLeft"></i></button><button id="after" title="Sposta dopo" onclick="moveItem(selected,selected+1)"><i data-i="ChevronRight"></i></button><button title="Rimuovi dalla sequenza" onclick="removeItem()"><i data-i="Trash2"></i></button></div>
+<div class="flex"><b id="num"></b><button class="push" title="Sposta prima" aria-label="Sposta la scena prima" id="before" onclick="moveItem(selected,selected-1)"><i data-i="ChevronLeft"></i></button><button aria-label="Sposta la scena dopo" id="after" title="Sposta dopo" onclick="moveItem(selected,selected+1)"><i data-i="ChevronRight"></i></button><button title="Rimuovi dalla sequenza" aria-label="Elimina questa scena" onclick="removeItem()"><i data-i="Trash2"></i></button></div>
 <div id="filename"></div>
-<div class="mixbox"><b>Musica di sottofondo</b><div class="flex"><select id="quickGenre" aria-label="Genere musicale"></select><button class="primary" id="quickPlay" onclick="quickMusic()"><i data-i="Play"></i>Prova base</button></div>
-<button id="make" onclick="document.querySelector('#music').scrollIntoView({behavior:'smooth'})">Componi con la griglia <i data-i="ChevronRight"></i></button></div>
+<div class="mixbox"><div class="flex"><b>Scegli la musica</b><button hidden id="tryUndo" onclick="historyStep(undo,redo)">Annulla base</button></div><div class="flex"><select id="quickGenre" aria-label="Genere musicale"></select><button class="primary" id="quickPlay" onclick="quickMusic()"><i data-i="Play"></i>Prova base</button></div>
+<button id="make" onclick="document.querySelector('#music').scrollIntoView({behavior:'smooth'})">Crea la tua musica <i data-i="ChevronRight"></i></button></div>
 <button class="on" id="styleScene" onclick="editVisual()"><i data-i="SlidersHorizontal"></i>Effetti e testo</button>
-<label>Durata in secondi<input id="length" type="number" step="0.5" min="0.5" onchange="resizeItem(this.value)"></label>
+<div class="durationRow"><label for="length">Durata (s)</label><button aria-label="Togli mezzo secondo" id="shorter" onclick="resizeItem(current().len-.5)">−</button><input inputmode="decimal" id="length" type="number" step="0.5" min="0.5" onchange="resizeItem(this.value)"><button id="longer" aria-label="Aggiungi mezzo secondo" onclick="resizeItem(current().len+.5)">+</button></div>
 <div id="transitionTools"><div class="passages"><label>Passaggio<select id="transition" onchange="setTransition(this.value)"><option>Taglio netto</option><option>Dissolvenza</option><option>Scorrimento</option><option>Tendina</option><option>Passaggio al nero</option></select></label><label>Durata<select id="fade" onchange="setFade()"><option value="0.5">½ battito</option><option value="1">1 battito</option><option value="2">2 battiti</option><option value="4">4 battiti</option></select></label></div>
 <div class="flex"><button id="testCut" onclick="tryCut()">Prova passaggio</button><button id="every" class="push" onclick="applyAll()">Applica a tutti</button></div>
 </div>
 </div></div>
 <div class="flex seqtitle"><b id="count"></b><span id="beatBpm"></span>
-<label class="magnet">Aggancio <select id="snap" autocomplete="off"><option value="1">Battito</option><option value="4">Battuta</option><option value=".5">½ battito</option><option value="0">Libero</option></select></label>
+<label class="magnet">Allinea a <select id="snap" autocomplete="off"><option value="1">Battito</option><option value="4">Battuta</option><option value=".5">½ battito</option><option value="0">Libero</option></select></label>
 <button class="on" id="align" onclick="alignCuts()">Allinea al ritmo</button>
 <div class="flex push zoom"><button title="Riduci zoom" onclick="zoomBy(.667)">−</button><button onclick="zoomBy(0)">Adatta</button><button title="Aumenta zoom" onclick="zoomBy(1.5)">+</button></div>
 <button id="undoCut" onclick="backCut()"><i data-i="Undo2"></i>Annulla</button></div>
 <div id="rail"><div id="trackbed"><canvas id="meter" height="172"></canvas><div id="strip"></div><div id="playline"></div></div></div>
-<div class="flex below"><small>Trascina il bordo destro per regolare la durata. Tocca l’onda per spostare il cursore.</small><output id="beatRead"></output></div>
-</div></div></div><section id="music"><div class="flex chapter"><h2>Componi la musica</h2><button class="push on" onclick="document.querySelector('.library').scrollIntoView({behavior:'smooth'})">Scegli i suoni</button></div><p class="muted">Tocca una casella per far suonare lo strumento. Ogni colonna dura una battuta. La base si ripete fino alla fine del video.</p><div class="panel"><div class="bar">
+<div class="flex below"><small>Tocca una scena e usa − o + per cambiare la durata. Tocca l’onda per andare a quel punto.</small><output id="beatRead"></output></div>
+</div></div></div><section id="music"><div class="flex chapter"><h2>Componi la musica</h2><button class="backVideo" onclick="backVideo()">↑ Torna al video</button><button class="push on" onclick="document.querySelector('.library').scrollIntoView({behavior:'smooth'})">Scegli i suoni</button></div><p class="muted">Tocca + per aggiungere un suono. Toccalo di nuovo per toglierlo. Premi ▶ per ascoltare.<span id="slideHint" hidden> Scorri di lato per vedere le altre battute.</span></p><div class="panel"><div class="bar">
 <div class="tools" id="edit"></div><div class="group" id="transport"></div>
 <div class="tools"><select id="bars" aria-label="Numero di battute" onchange="resizeSong(+this.value)"><option value="4">4 battute</option><option value="8">8 battute</option><option value="16">16 battute</option></select><div class="tempo flex" id="tempo"></div></div></div>
-<div id="grid"></div></div>
-<div class="library"><i data-i="LibraryBig"></i><h2>Libreria dei loop</h2><button class="on" onclick="stop()" title="Ferma tutto" aria-label="Ferma tutto"><i data-i="Square"></i></button><select class="push outline" id="filter" onchange="stopPreview()" aria-label="Filtra strumenti"><option value="-1">Tutti gli strumenti</option></select></div><div id="genres" class="flex"></div><div id="cards"></div>
+<div id="gridScroll"><div id="grid"></div></div></div>
+<div class="library"><i data-i="LibraryBig"></i><h2>Suoni</h2><button class="backVideo" onclick="backVideo()">↑ Torna al video</button><button class="on" onclick="stop()" title="Ferma tutto" aria-label="Ferma tutto"><i data-i="Square"></i></button><select class="push outline" id="filter" onchange="stopPreview()" aria-label="Filtra strumenti"><option value="-1">Tutti gli strumenti</option></select></div><div id="genres" class="flex"></div><div id="cards"></div>
 <div class="note flex muted"><i data-i="CircleHelp"></i>Tocca un riquadro per aggiungere o togliere il suono. Usa + nella libreria per cambiare loop.</div>
 </section></main><dialog id="modal"></dialog><div role="status" id="toast"></div><input hidden type="file" id="file" accept=".json,.musiclab">
 
@@ -230,9 +402,9 @@ const initial=()=>({title:'La mia base',bpm:100,n:8,rows:['11111111','00111111',
 let song=initial(),undo=[],redo=[],pos=0,playing=false,preview=-1,ctx,start,voices=[],timer,previewNode,toastTimer
 const clone=()=>JSON.stringify(song),duration=()=>240/song.bpm,fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0'),audible=r=>!r.mute&&(!song.rows.some(x=>x.solo)||r.solo)
 function toast(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3000)}
-function remember(){undo.push(clone());if(undo.length>60)undo.shift();redo=[]}
+function remember(){$('tryUndo').hidden=true;undo.push(clone());if(undo.length>60)undo.shift();redo=[]}
 function change(fn){remember();fn();refresh()}
-function historyStep(a,b){if(a.length){b.push(clone());song=JSON.parse(a.pop());refresh()}}
+function historyStep(a,b){$('tryUndo').hidden=true;if(a.length){b.push(clone());song=JSON.parse(a.pop());refresh()}}
 function refresh(){pos=Math.min(pos,song.n-.01);if(playing)playFrom(pos);else if(inFilm()){pos=stamp/duration()%song.n}draw()}
 function resizeSong(n){change(()=>song.n=n)}
 function tempo(d){change(()=>song.bpm=Math.max(60,Math.min(180,song.bpm+d)))}
@@ -331,9 +503,9 @@ $('edit').innerHTML=btn('Undo2','Annulla','historyStep(undo,redo)','','undo')+bt
 $('undo').disabled=!undo.length;$('redo').disabled=!redo.length
 $('transport').innerHTML=btn('SkipBack','Torna all’inizio','seek(0)')+btn('Square','Ferma','stop()')+btn(playing?'Pause':'Play',playing?'Pausa':'Riproduci','play()','round')+btn('Repeat','Ripetizione continua','loop=!loop;if(playing)playFrom(pos);controls()',loop?'on':'')+'<div class="time"><span id="clock">'+fmt(pos*duration())+'</span><small> / '+fmt(song.n*duration())+'</small></div>'
 $('bars').value=song.n;$('tempo').innerHTML=btn('Minus','Rallenta','tempo(-5)')+'<span>'+song.bpm+' <small>BPM</small></span>'+btn('Plus','Accelera','tempo(5)')}
-function draw(){dirty=true;scheduleView();if(inFilm()&&$('end0')&&$('strip').querySelectorAll('.tile').length===reel.length)layoutTimeline();controls();$('title').innerHTML='<span></span>'+icon('Pencil');$('title').firstChild.textContent=song.title
-let span=Array.from({length:song.n},(_,j)=>j)
-$('grid').innerHTML='<div class="timeline"><div class="side">TRACCE</div><div class="cells">'+span.map(j=>'<button class="tick" onclick="seek('+j+')">'+(j+1)+'</button>').join('')+'</div></div>'+song.rows.map((r,i)=>'<div class="track '+(audible(r)?'':'silent')+'" style="'+style(i)+'"><div class="side flex"><div class="symbol flex" title="'+names[r.v][i]+'">'+icon(symbols[i])+'</div><div class="ctrl"><div class="flex"><strong>'+instruments[genreOf(r.v)][i]+'</strong>'+btn(r.mute?'VolumeX':'Volume2','Silenzia '+tracks[i],"toggle("+i+",\'mute\')",'push '+(r.mute?'on':''))+btn('Headphones','Solo '+tracks[i],"toggle("+i+",\'solo\')",r.solo?'on':'')+'</div><input aria-label="Volume '+tracks[i]+'" type="range" value="'+r.vol+'" style="--pct:'+r.vol+'%" onpointerdown="remember()" onkeydown="remember()" oninput="volume('+i+',this)" onchange="controls()"></div></div><div class="cells">'+span.map(j=>'<div class="slot"><button title="'+names[r.v][i]+' · Battuta '+(j+1)+'" aria-pressed="'+!!r.cells[j]+'" class="'+(r.cells[j]?'full':'')+'" onclick="setCell('+i+','+j+')">'+(r.cells[j]?wave(i,r.v,j):icon('Plus'))+'</button></div>').join('')+'</div></div>').join('')+'<div id="needle"></div>';cursor();library()}
+function draw(){$('tryUndo').hidden=true;dirty=true;scheduleView();if(inFilm()&&$('end0')&&$('strip').querySelectorAll('.tile').length===reel.length)layoutTimeline();controls();$('title').innerHTML='<span></span>'+icon('Pencil');$('title').firstChild.textContent=song.title
+$('grid').style.setProperty('--bars',song.n);$('slideHint').hidden=song.n<16;let span=Array.from({length:song.n},(_,j)=>j)
+$('grid').innerHTML='<div class="timeline"><div class="side">TRACCE</div><div class="cells">'+span.map(j=>'<button class="tick" onclick="seek('+j+')">'+(j+1)+'</button>').join('')+'</div></div>'+song.rows.map((r,i)=>'<div class="track '+(audible(r)?'':'silent')+'" style="'+style(i)+'"><div class="side flex"><div class="symbol flex" title="'+names[r.v][i]+'">'+icon(symbols[i])+'</div><div class="ctrl"><div class="flex"><strong>'+instruments[genreOf(r.v)][i]+'</strong>'+btn(r.mute?'VolumeX':'Volume2','Silenzia '+tracks[i],"toggle("+i+",\'mute\')",'push '+(r.mute?'on':''))+btn('Headphones','Solo '+tracks[i],"toggle("+i+",\'solo\')",r.solo?'on':'')+'</div><input aria-label="Volume '+tracks[i]+'" type="range" value="'+r.vol+'" style="--pct:'+r.vol+'%" onpointerdown="remember()" onkeydown="remember()" oninput="volume('+i+',this)" onchange="controls()"></div></div><div class="cells">'+span.map(j=>'<div class="slot"><button title="'+names[r.v][i]+' · Battuta '+(j+1)+'" aria-pressed="'+!!r.cells[j]+'" class="'+(r.cells[j]?'full':'')+'" aria-label="'+instruments[genreOf(r.v)][i]+', battuta '+(j+1)+'" onclick="setCell('+i+','+j+')">'+(r.cells[j]?wave(i,r.v,j):icon('Plus'))+'</button></div>').join('')+'</div></div>').join('')+'<div id="needle"></div>';cursor();library()}
 families.forEach((t,i)=>$('filter').add(new Option(t,i)))
 let genre=0
 function browse(g){genre=g;stopPreview()}
@@ -344,7 +516,7 @@ change(()=>{song.bpm=speeds[genre];song.rows.forEach((r,i)=>{
 r.v=genre==6?q:3*(genre+1)+q;r.mute=r.solo=false;r.vol=initial().rows[i].vol
 r.cells=r.cells.map((_,j)=>Number(i==0||i==2||i==1&&j%8!=7||i==3&&j%4>=2||i==4&&j%4!=0||i==5&&j%2==1))
 })})
-playFrom(0);toast('Base '+genres[genre]+' · '+song.bpm+' BPM · Annulla per tornare indietro')}
+playFrom(0);$('tryUndo').hidden=false;toast('Base '+genres[genre]+' · '+song.bpm+' BPM')}
 let libraryKey=''
 function library(){
 const f=+$('filter').value,key=[f,genre,preview,...song.rows.map(r=>r.v)].join()
@@ -363,7 +535,7 @@ const modal=$('modal')
 function box(t,html){modal.innerHTML='<div class="flex"><h2>'+t+'</h2>'+btn('X','Chiudi','modal.close()','push')+'</div>'+html;if(!modal.open)modal.showModal()}
 function rename(){box('Nome della base','<form id="rename"><input maxlength="55" required id="newName" aria-label="Nome"><button class="primary">Conferma</button></form>');$('newName').value=song.title;$('newName').select();$('rename').onsubmit=e=>{e.preventDefault();change(()=>song.title=$('newName').value.trim()||'La mia base');modal.close()}}
 function clearGrid(){change(()=>song.rows.forEach(r=>r.cells.fill(0)));toast('Griglia vuota · Usa Annulla per ripristinare')}
-function help(){box('Crea il tuo videoclip','<p><b>Scegli una clip.</b> Premi ▶ per guardarla e poi Usa clip. Puoi anche caricare una foto o un video.</p><p><b>Crea la musica.</b> Scegli un genere e premi Prova base, oppure tocca le caselle della griglia. Prova base sostituisce le tracce musicali. Per tornare indietro usa Annulla nella griglia.</p><p><b>Personalizza il video.</b> Apri Effetti e testo e premi Applica alla scena. Per un montaggio più lungo usa Aggiungi clip e trascina i bordi per sincronizzare le scene.</p><p><b>Esporta</b> scarica il video MP4 o la musica MP3. Per continuare in un’altra lezione scegli Progetto e salva prima di chiudere.</p><details><summary>Suoni e licenze</summary>Percussioni CC0 da <a href="https://github.com/Boochi44/free-drum-samples" target="_blank" rel="noopener">Free Drum Samples, 01 Hard Trap, 02 Bounce e 03 Soulful Vintage</a>. Altri strumenti sintetizzati localmente. Icone Lucide. MP4 con <a href="https://github.com/Vanilagy/mediabunny/tree/v1.47.0">Mediabunny e @mediabunny/aac-encoder 1.47.0</a> (MPL 2.0, codifica AAC alternativa tramite FFmpeg). MP3 con <a href="https://github.com/zhuker/lamejs/tree/1.2.1">lamejs 1.2.1</a> di Alex Zhukov, LGPL 3.0. Il codice del codificatore è sostituibile nel blocco lame del file HTML. <a href="https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz">Sorgente completo</a>.<pre id="lic"></pre></details>');$('lic').textContent=$('licenses').textContent}
+function help(){box('Crea il tuo videoclip','<p><b>Scegli una clip.</b> Premi ▶ per guardarla e poi Usa clip. Puoi anche caricare una foto o un video.</p><p><b>Crea la musica.</b> Scegli un genere e tocca Prova base. Per recuperare la musica precedente tocca Annulla base. Per comporre, tocca i + nella griglia. Scorri di lato per vedere tutte le battute.</p><p><b>Personalizza il video.</b> Apri Effetti e testo e premi Applica alla scena. Per continuare usa Aggiungi clip. Tocca una scena e usa − o + per cambiarne la durata. Le frecce spostano la scena prima o dopo.</p><p><b>Esporta</b> scarica il video MP4 o la musica MP3. Per continuare in un’altra lezione scegli Progetto e salva prima di chiudere.</p><details><summary>Suoni e licenze</summary>Percussioni CC0 da <a href="https://github.com/Boochi44/free-drum-samples" target="_blank" rel="noopener">Free Drum Samples, 01 Hard Trap, 02 Bounce e 03 Soulful Vintage</a>. Altri strumenti sintetizzati localmente. Icone Lucide. MP4 con <a href="https://github.com/Vanilagy/mediabunny/tree/v1.47.0">Mediabunny e @mediabunny/aac-encoder 1.47.0</a> (MPL 2.0, codifica AAC alternativa tramite FFmpeg). MP3 con <a href="https://github.com/zhuker/lamejs/tree/1.2.1">lamejs 1.2.1</a> di Alex Zhukov, LGPL 3.0. Il codice del codificatore è sostituibile nel blocco lame del file HTML. <a href="https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz">Sorgente completo</a>.<pre id="lic"></pre></details>');$('lic').textContent=$('licenses').textContent}
 function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=song.title.replace(/[^\p{L}\p{N} _-]/gu,'_')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function project(){
 box('Il tuo progetto','<p>'+(inFilm()?'Salva musica, montaggio e file originali in un unico file .musiclab. Chi lo riceve può recuperare anche i video interi con il loro audio. Per condividere solo il risultato usa Esporta.':'Scarica la musica e le impostazioni in JSON. Puoi riaprire un file .musiclab per riprendere un montaggio.')+'</p><button class="primary" id="save">'+icon('Download')+' Salva progetto</button> <button class="outline" onclick="$(\'file\').click()">'+icon('FolderOpen')+' Apri progetto</button><br><button onclick="stop();change(()=>song=starter());modal.close()">Ripristina base</button>')
@@ -468,8 +640,23 @@ if(playing)play();stopPreview()
 editing=inFilm()?styleFor(current()):settings()
 let pick=(k,label)=>'<label>'+label+'<select data-key="'+k+'">'+opts[k].map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label>'
 let range=(k,label,low,high)=>'<label>'+label+'<input type="range" min="'+low+'" max="'+high+'" data-key="'+k+'"></label>'
-box('Modifica scena','<div id="maker"><div><div class="monitor"><canvas id="monitor"></canvas></div><div class="flex seekbar"><button id="watch" title="Anteprima senza audio">'+icon('Play')+'</button><input type="range" aria-label="Fotogramma" id="scrub" min="0" max="1000"><small id="cliptime"></small></div><div class="flex"><select id="photoType" aria-label="Formato immagine"><option>PNG</option><option>JPG</option><option>WebP</option></select><button class="outline push" id="snapshot">'+icon('Download')+' Salva immagine</button></div><p class="muted" id="measure"></p></div><div class="params">'+pick('ratio','Proporzioni')+pick('fit','Inquadratura')+pick('quality','Lato lungo')+pick('effect','Effetto')+pick('look','Filtro')+range('strength','Intensità',0,100)+'<label class="wide">Titolo<input placeholder="Titolo della scena" type="text" data-key="text" maxlength="70"></label><label class="wide">Sottotitolo<input type="text" placeholder="Musica di…" data-key="sub" maxlength="70"></label>'+pick('font','Carattere')+'<label>Colore<input type="color" data-key="color"></label>'+pick('where','Posizione')+pick('when','Mostra testo')+range('size','Dimensione',4,15)+'<button id="resetView">Reimposta</button></div></div><div class="flex"><button id="cancelView">Annulla</button><button class="primary push" id="applyView">Applica alla scena</button></div>')
+box('Modifica scena','<div id="maker"><div><div class="monitor"><canvas id="monitor"></canvas></div><div class="flex seekbar"><button id="watch" title="Anteprima senza audio">'+icon('Play')+'</button><input type="range" aria-label="Fotogramma" id="scrub" min="0" max="1000"><small id="cliptime"></small></div><div class="flex"><select id="photoType" aria-label="Formato immagine"><option>PNG</option><option>JPG</option><option>WebP</option></select><button class="outline push" id="snapshot">'+icon('Download')+' Salva immagine</button></div><p class="muted" id="measure"></p></div><div class="params">'+pick('ratio','Proporzioni')+pick('fit','Inquadratura')+pick('quality','Risoluzione')+pick('effect','Effetto')+pick('look','Filtro')+range('strength','Intensità',0,100)+'<label class="wide">Titolo<input placeholder="Titolo della scena" type="text" data-key="text" maxlength="70"></label><label class="wide">Sottotitolo<input type="text" placeholder="Musica di…" data-key="sub" maxlength="70"></label>'+pick('font','Carattere')+'<label>Colore<input type="color" data-key="color"></label>'+pick('where','Posizione')+pick('when','Mostra testo')+range('size','Dimensione',4,15)+'<button id="resetView">Reimposta</button></div></div><div class="flex"><button id="cancelView">Annulla</button><button class="primary push" id="applyView">Applica alla scena</button></div>')
 modal.classList.add('editor')
+const params=modal.querySelector('.params')
+const tabs=document.createElement('div')
+tabs.className='toolTabs'
+const groups=[['Effetti','effect look strength'],['Testo','text sub font color where when size'],['Formato','ratio fit quality']]
+function showTools(active){
+ const keys=groups[active][1].split(' ')
+ for(let field of params.querySelectorAll('[data-key]'))field.closest('label').hidden=!keys.includes(field.dataset.key)
+ Array.from(tabs.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===active)))
+ $('photoType').parentElement.hidden=active!==2
+ $('measure').hidden=active!==2
+}
+groups.forEach(([label],i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>showTools(i);tabs.append(b)})
+params.prepend(tabs);showTools(0)
+$('resetView').textContent='Ripristina tutto'
+modal.scrollTop=0
 let mon=$('monitor'),vid=isClip()?current().el:$('video'),len=secondsOf(),now=inFilm()?0:pos*duration(),running=false,last=0,raf
 function panel(){for(let el of modal.querySelectorAll('[data-key]'))el.value=editing[el.dataset.key]}
 function paint(){
@@ -579,7 +766,7 @@ let mix=mixdown()
 let a=Int16Array.from(mix,x=>30500*Math.tanh(x)),url=URL.createObjectURL(new Blob([packs.lame,'\n('+workerFn.toString()+')()'],{type:'text/javascript'})),w=new Worker(url)
 modal.onclose=()=>{w.terminate();URL.revokeObjectURL(url);modal.onclose=null}
 w.onmessage=e=>{if(typeof e.data=='number')$('progress').value=e.data;else{save(e.data,'mp3');modal.close();toast('MP3 pronto')}};w.onerror=()=>{modal.close();toast('Errore di esportazione. Prova in Chrome.')};w.postMessage({a,n},[a.buffer])}
-document.addEventListener('keydown',e=>{if(!$('home').hidden||!$('gallery').hidden||modal.open||e.target.matches('input,select'))return;if(e.code=='Space'){e.preventDefault();if(!e.repeat)play()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='z'){e.preventDefault();e.shiftKey?historyStep(redo,undo):historyStep(undo,redo)}})
+document.addEventListener('keydown',e=>{if(!$('home').hidden||!$('gallery').hidden||modal.open||e.target.matches('input,select')||e.code==='Space'&&e.target.closest('button'))return;if(e.code=='Space'){e.preventDefault();if(!e.repeat)play()}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()=='z'){e.preventDefault();e.shiftKey?historyStep(redo,undo):historyStep(undo,redo)}})
 const key='music-lab-quest-1'
 function valid(s){return s&&typeof s.title=='string'&&s.title.length<=55&&[4,8,16].includes(s.n)&&Number.isInteger(s.bpm)&&s.bpm>=60&&s.bpm<=180&&Array.isArray(s.rows)&&s.rows.length===6&&s.rows.every(r=>r&&Number.isInteger(r.v)&&r.v>=0&&r.v<names.length&&Number.isInteger(r.vol)&&r.vol>=0&&r.vol<=100&&typeof r.mute=='boolean'&&typeof r.solo=='boolean'&&Array.isArray(r.cells)&&r.cells.length===16&&r.cells.every(x=>x===1||x===0))}
 try{localStorage.removeItem(key)}catch{}
@@ -645,7 +832,7 @@ reel.forEach((r,i)=>{
 let b=strip.querySelector('.tile[data-n="'+i+'"]'),edge=$('end'+i),w=r.len*px
 if(!b||!edge)return
 b.style.left=x+'px';b.style.width=w+'px';b.querySelector('small').textContent=(r.art!=null?'Clip':r.video?'Video':'Foto')+' · '+seconds(r.len)
-let badge=$('xf'+i)
+edge.style.maxWidth=Math.max(0,w*.35)+'px';let badge=$('xf'+i)
 if(badge){badge.style.left=x+'px';badge.style.width=Math.max(0,Math.min(w-12,px*fadeTime(reel[i-1],r)))+'px'}
 x+=w;edge.style.left=x+'px';edge.title='Fine scena '+(i+1)+' · '+seconds(x)
 })
@@ -673,7 +860,7 @@ if(!d.changed&&Math.abs(delta)<3)return
 if(!d.changed){rememberCut();d.changed=true}
 let t=d.offset+d.old+delta/px
 r.len=boundedLen(r,d.offset,t)
-if(i===selected)$('length').value=+r.len.toFixed(3)
+if(i===selected){$('length').value=+r.len.toFixed(3);$('shorter').disabled=r.len<=.1;$('longer').disabled=r.len>=r.max-.00001}
 layoutTimeline(false);stamp=Math.max(0,d.offset+r.len-.001);pos=stamp/duration()%song.n;cursor();markTime(d.offset+r.len)
 }
 h.onlostpointercapture=()=>{
@@ -700,7 +887,7 @@ board();jump(0);toast(miss?'Alcune clip sono più corte della griglia scelta.':'
 function setFade(){rememberCut();current().fade=+$('fade').value;board();tryCut()}
 $('rail').onscroll=drawMeter
 $('snap').onchange=drawMeter
-window.addEventListener('resize',()=>{if(inFilm())layoutTimeline()})
+window.addEventListener('resize',()=>{if(inFilm()&&$('gallery').hidden)requestAnimationFrame(()=>layoutTimeline())})
 function clockSeek(e){let t=(e.clientX-$('trackbed').getBoundingClientRect().left)/px
 stamp=Math.max(0,Math.min(totalTime()-.001,t));pos=stamp/duration()%song.n;cursor();dirty=true}
 $('meter').onpointerdown=e=>{e.preventDefault();hush();stopPreview();controls();scrubbing=true;$('meter').setPointerCapture(e.pointerId);clockSeek(e)}
@@ -709,6 +896,7 @@ $('meter').onlostpointercapture=()=>{scrubbing=false;if(inFilm()){selected=atSta
 
 let reel=[],selected=0,stamp=0,cutUndo=[],live=null,playingIndex=-1,loading=false
 const current=()=>reel[selected],inFilm=()=>reel.length>0,begin=i=>reel.slice(0,i).reduce((a,r)=>a+r.len,0),totalTime=()=>begin(reel.length),seconds=x=>Number(x.toFixed(2))+' s'
+function backVideo(){$('local').scrollIntoView({block:'start'})}
 function launch(){if(!$('needle'))draw();resource('drums').catch(()=>{});$('home').hidden=true;document.querySelector('main').inert=false;document.querySelector('header').inert=false;board();if(reel.length)galleryOpen(false);window.scrollTo(0,0)}
 function home(){endDemo();stop();window.scrollTo(0,0);$('home').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true;$('goText').textContent=reel.length?'Continua il videoclip':'Crea il tuo videoclip'}
 function haltClip(){if(live)live.pause();live=null}
@@ -735,6 +923,9 @@ $('restore').hidden=true;let a=current()
 $('filename').textContent=a.file.name;$('transitionTools').hidden=reel.length<2;$('num').textContent=reel.length===1?'La tua clip':'Scena '+(selected+1)+' di '+reel.length
 $('count').textContent='Sequenza · '+seconds(totalTime())
 $('length').value=+a.len.toFixed(3);$('length').max=a.max;$('length').min=Math.min(.1,a.max);$('length').step='any'
+$('shorter').disabled=a.len<=.1;$('longer').disabled=a.len>=a.max-.00001
+$('before').hidden=$('after').hidden=reel.length===1
+$('transitionTools').hidden=selected===reel.length-1
 $('before').disabled=selected===0;$('after').disabled=selected===reel.length-1
 $('transition').selectedIndex=a.trans
 for(let k of ['transition','testCut','every'])$(k).disabled=selected==reel.length-1
@@ -742,7 +933,7 @@ $('undoCut').disabled=!cutUndo.length
 $('fade').value=a.fade||1;$('fade').disabled=!a.trans||selected==reel.length-1
 let strip=$('strip'),old=$('rail').scrollLeft;strip.replaceChildren()
 reel.forEach((r,i)=>{
-let b=document.createElement('button');b.className='tile'+(i==selected?' sel':'');b.dataset.n=i;b.title=r.file.name;b.draggable=true
+let b=document.createElement('button');b.setAttribute('aria-label','Scena '+(i+1)+' '+r.file.name);b.setAttribute('aria-pressed',String(i===selected));b.className='tile'+(i==selected?' sel':'');b.dataset.n=i;b.title=r.file.name;b.draggable=!matchMedia('(pointer:coarse)').matches
 b.innerHTML='<img draggable="false" alt="" src="'+r.thumb+'"><b>'+(i+1)+'</b><small>'+(r.art!=null?'Clip':r.video?'Video':'Foto')+' · '+seconds(r.len)+'</small>'
 b.onclick=()=>choose(i);b.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));b.ondragover=e=>e.preventDefault()
 b.ondrop=e=>{if(e.dataTransfer.files.length)return;e.preventDefault();e.stopPropagation();let from=e.dataTransfer.getData('text/plain');if(/^\d+$/.test(from)&&+from<reel.length)moveItem(+from,i)}
@@ -754,7 +945,7 @@ function rememberCut(){cutUndo.push({list:reel.map(x=>({...x})),selected,visual:
 function backCut(){galleryOpen(false);let prev=cutUndo.pop();if(!prev)return;stop();reel=prev.list;song.visual=prev.visual;choose(prev.selected)}
 function moveItem(from,to){if(from===to||to<0||to>=reel.length)return;rememberCut();reel.splice(to,0,reel.splice(from,1)[0]);choose(to)}
 function removeItem(){rememberCut();stop();reel.splice(selected,1);if(reel.length)choose(Math.min(selected,reel.length-1));else{selected=0;board();toast('Ultima scena rimossa. Usa Annulla per recuperarla.');$('restore').hidden=false}}
-function resizeItem(n){rememberCut();let r=current();r.len=Math.min(r.max,Math.max(.1,+n||.1));choose(selected);if(r.video)lastFrame(r)}
+function resizeItem(n){if(!Number.isFinite(+n)||+n<=0){$('length').value=+current().len.toFixed(3);return}rememberCut();let r=current();r.len=Math.min(r.max,Math.max(.1,+n||.1));choose(selected);if(r.video)lastFrame(r)}
 function setTransition(n){rememberCut();current().trans=$('transition').selectedIndex;board();tryCut()}
 function applyAll(){rememberCut();for(let x of reel){x.trans=current().trans;x.fade=current().fade||1}board();toast('Passaggio applicato a tutta la sequenza')}
 function tryCut(){if(selected<reel.length-1)jump(Math.max(0,begin(selected+1)-1),true)}
