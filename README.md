@@ -2,49 +2,32 @@
 
 Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore digitale Andrea Cerioli
 
-[Apri il gioco](https://sacrafamigliaandrea.github.io/musiclab/)
+[Apri MusicLab PRO](https://sacrafamigliaandrea.github.io/musiclab/)
 
-Crea colonne sonore per sei scene animate. Ogni missione propone tre obiettivi musicali. Quando sono tutti verdi, avvia la prova finale e ascolta il brano fino alla fine.
+## Crea il tuo videoclip
 
-## Scuola
+1. Guarda le anteprime delle 28 clip. Premi **Usa clip** oppure carica una foto o un video dal dispositivo.
+2. Scegli un genere e premi **Prova base**. Questa azione sostituisce le tracce musicali. Per comporre da zero scegli **Componi con la griglia** e attiva le caselle degli strumenti. Puoi cambiare i suoni dalla libreria.
+3. Apri **Effetti e testo** per aggiungere titolo e sottotitolo, filtri ed effetti. Scegli le proporzioni, poi premi **Applica alla scena**.
+4. Guarda il risultato e premi **Esporta** per scaricare il videoclip in MP4 o la sola musica in MP3. La musica sostituisce l’audio delle clip.
 
-Scegli **Scuola** dalla copertina oppure dalla galleria e seleziona Primaria o Secondaria di I grado. Le 16 scene propongono 32 attività di matematica, scienze, geografia, tecnologia, italiano e arte e immagine. Le attività usano 12 riprese della galleria e 4 nuove animazioni didattiche.
+**Prima di chiudere o ricaricare la pagina**, salva da Progetto → Salva progetto per continuare in un altro momento. La sessione si azzera alla chiusura. Il file .musiclab include gli originali, anche le parti tagliate e l’audio. Per condividere soltanto il risultato usa l’MP4.
 
-1. Filtra per materia e avvia la clip senza audio. Chiedi alla classe di rispondere a voce o sul quaderno.
-2. Apri **Confronta la risposta** per leggere una possibile spiegazione. Le domande aperte si discutono in classe.
-3. Premi **+** e **Aggiungi alla timeline**. Nella scheda della scena trovi la consegna musicale. La scheda è una guida per il lavoro e resta fuori dal filmato esportato.
-4. Scegli i suoni, guarda il video con la base e spiega quale cambiamento musicale coincide con un evento visivo.
+Per aggiungere altre scene, premi **Aggiungi clip**. Puoi mescolare foto, filmati e animazioni. Trascina le miniature per riordinarle. Imposta il passaggio da una scena alla successiva e la durata in battiti.
 
-**Esempio per scienze.** Seleziona solo *Il viaggio dell’acqua* e mantieni i 16 secondi originali. Imposta 60 BPM con il pulsante della scheda. Dedica una battuta a ogni fase. Prova il piano per l’evaporazione e la batteria per la precipitazione. Un compagno può individuare a occhi chiusi quando comincia a piovere?
-
-**Esempio per matematica.** Seleziona *Le parti di un intero* e imposta 80 BPM. Nella clip di 12 secondi ogni battuta corrisponde a un quarto. Fai spiegare alla classe perché due quarti coprono metà del cerchio. Per il confronto tra frazioni, lascia attivo un suono per le prime due battute e un altro per le due successive.
-
-## Inizia a giocare
-
-Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per far entrare o uscire uno strumento. Ogni colonna corrisponde a una battuta. Premi ▶ per ascoltare. **La chiusura o la ricarica della pagina azzera tracce, montaggio e progressi.** Prima di uscire usa Progetto → Salva progetto per scaricare una copia. Le missioni ripartono dalle basi didattiche e lo studio libero si apre con le tracce vuote.
-
-## Crea videoclip
-
-1. Scegli **Crea videoclip** nella copertina o **Studio libero** nella barra superiore. La galleria contiene 12 filmati reali e 12 animazioni originali. Seleziona Filmati reali per esplorare Animali, Paesaggi, Acqua e In movimento. Seleziona Animazioni per Azione, Natura o Spazio. Puoi unire i due tipi di clip nella stessa sequenza. Premi ▶ per vedere una scena senza musica, poi + per sceglierla. Seleziona le clip nell’ordine desiderato e premi **Aggiungi alla timeline**. Puoi combinare le animazioni con foto e video del dispositivo. Per tornare alla selezione premi **Galleria clip**.
-2. Trascina le miniature per riordinarle oppure usa le frecce. Ogni foto parte da 4 secondi. Imposta i secondi di ogni scena. Le animazioni della galleria si adattano alla durata scelta. Per i video caricati si conserva la parte iniziale fino alla durata indicata.
-3. Seleziona un passaggio tra scene. Scegli taglio netto, dissolvenza, scorrimento, tendina o passaggio al nero. I passaggi usano l’ultimo fotogramma della scena precedente senza accorciare la durata complessiva.
-4. Scegli una base nella libreria o costruiscila nella griglia. Il pulsante ▶ sotto il video avvia l’anteprima. La musica si ripete fino alla fine del montaggio e sostituisce le tracce audio originali.
-5. Con **Progetto** salva e riapri il file .musiclab. Contiene anche i file originali completi e l’audio delle clip. La sequenza non viene salvata automaticamente. La sola base musicale senza montaggio si salva in JSON.
-6. Con **Esporta** scarica il risultato in MP4 o la sola musica in MP3. Per tornare alla copertina premi il logo.
-
-Per lavorare offline scarica il repository in formato ZIP ed estrailo. Apri index.html mantenendo la sottocartella clips nella stessa posizione. È disponibile anche una versione autonoma distribuita separatamente. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile. Il rendering avviene nel browser e richiede memoria proporzionale alla dimensione del risultato. Scegli clip brevi di cui hai i diritti di utilizzo.
+Per lavorare offline usa la versione HTML autonoma oppure estrai lo ZIP del repository e apri index.html mantenendo la sottocartella clips. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile.
 
 ## Timeline e ritmo
 
-Con **Base di esempio** puoi cominciare subito ad ascoltare la musica. Sotto le miniature appare la forma d’onda. Tocca l’onda per spostare il cursore. Le tacche indicano i battiti, le linee più lunghe segnano l’inizio delle battute.
+Con **Prova base** puoi cominciare subito ad ascoltare la musica. Sotto le miniature appare la forma d’onda. Tocca l’onda per spostare il cursore. Le tacche indicano i battiti, le linee più lunghe segnano l’inizio delle battute.
 
 Trascina il bordo destro di una scena per cambiare la durata. Scegli l’aggancio a mezzo battito, un battito, una battuta oppure libero. **Allinea al ritmo** regola le durate di tutta la sequenza secondo la griglia, rispettando la lunghezza disponibile dei video. Se cambi i BPM puoi ripetere l’allineamento. Usa **Annulla** per tornare alla versione precedente.
 
 Le bande viola indicano i passaggi tra scene. Scegli una durata da mezzo battito a quattro battiti. Una transizione può durare al massimo quanto la scena in entrata.
 
-## Effetti e testi
+## Effetti e testo
 
-Apri **Effetti e testi** sotto la scena. Nel montaggio, testi e filtri si applicano alla scena selezionata. Proporzioni e risoluzione riguardano il video intero. Il formato originale segue la prima scena.
+Apri **Effetti e testo** accanto al video. Nel montaggio, testi e filtri si applicano alla scena selezionata. Proporzioni e risoluzione riguardano il video intero. Il formato originale segue la prima scena.
 
 1. Scegli proporzioni, inquadratura e dimensioni. Il lato lungo può misurare 854, 1280 o 1920 pixel.
 2. Prova un filtro e un effetto. Aggiungi titolo e sottotitolo, scegliendo carattere, colore, posizione e momento di comparsa.
