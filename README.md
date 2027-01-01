@@ -10,9 +10,18 @@ Crea colonne sonore per sei scene animate. Ogni missione propone tre obiettivi m
 - Scegli un loop nella libreria per cambiare il suono di una traccia.
 - Usa **Esporta** per scaricare la musica in MP3 o il filmato con la colonna sonora in MP4.
 - In **Studio libero** puoi caricare una clip dal dispositivo. Durante l’esportazione la base si ripete per tutta la durata del video e sostituisce l’audio originale.
-- Usa **Progetto** per salvare la musica in JSON. Le clip non sono incluse nel progetto. I progressi delle missioni rimangono nel profilo del browser se lo spazio locale è disponibile.
+- Usa **Progetto** per salvare la musica, i testi e le impostazioni grafiche in JSON. Video e immagini locali non sono inclusi nel progetto. I progressi delle missioni rimangono nel profilo del browser se lo spazio locale è disponibile.
 
 Per l’uso offline scarica il file index.html e aprilo in un browser. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile. Il rendering avviene nel browser e richiede memoria proporzionale alla dimensione del risultato. Per lo studio libero scegli clip brevi di cui hai i diritti di utilizzo.
+
+## Effetti e testi
+
+Apri **Effetti e testi** sotto la scena. In **Studio libero** puoi anche scegliere **Video o immagine** e caricare una foto da trasformare in un video musicale. La foto dura quanto la sequenza.
+
+1. Scegli proporzioni, inquadratura e dimensioni. Il lato lungo può misurare 854, 1280 o 1920 pixel.
+2. Prova un filtro e un effetto. Aggiungi titolo e sottotitolo, scegliendo carattere, colore, posizione e momento di comparsa.
+3. Scorri l’anteprima silenziosa e usa **Salva immagine** per creare una copertina PNG, JPG o WebP.
+4. Premi **Applica alla scena** e ascolta il risultato con la musica. Scegli **Esporta** per scaricare il video MP4.
 
 ## Componenti e crediti
 

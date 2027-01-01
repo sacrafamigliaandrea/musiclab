@@ -22,12 +22,17 @@ header{height:66px;background:#151526;gap:12px}.logo{white-space:nowrap}.logo em
 @media(max-width:850px){#stage{grid-template-columns:1fr;gap:8px}.screen{aspect-ratio:2.5}body{--side:155px}header{flex-wrap:wrap;height:auto;padding:8px 2%}#modes{order:6;width:100%;display:flex}#modes button{flex:1}#title{max-width:32vw}#path{gap:4px}#path button{padding:6px 8px}#path b{display:none}#tip{font-size:11px}#desk b{font-size:14px}.ctrl strong{font-size:12px}.bar{height:auto}.slot{padding:4px 1px}.symbol{display:none}.track{height:52px}#path svg{width:11px}#path strong{font-size:12px}.tasks{margin:6px 0}}
 @media(max-width:420px){#path button{padding:6px;gap:2px}.story{font-size:13px}#brief{padding:11px}#title{max-width:27vw}}
 @media(min-width:1051px){body{--side:268px}}@media(min-width:851px) and (max-width:1050px){body{--side:226px}.symbol{display:none}}#local{overflow-wrap:anywhere}
-[hidden]{display:none!important}</style>
+[hidden]{display:none!important}#film{object-fit:contain;background:#0a0915}#localPreview{display:block;max-height:350px;width:100%;object-fit:contain;background:#090914;margin:10px 0;border-radius:12px}
+#maker{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin:12px 0}.editor{width:min(980px,96%)}.monitor{background:#090914;border-radius:12px;overflow:hidden;display:grid;place-items:center;height:340px}.monitor canvas{width:100%;height:340px;object-fit:contain}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.params label{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:#c7c7df;font-weight:600;gap:4px}.wide{grid-column:span 2}
+.editor input:not([type=range]),.editor select{background:#111220;border:1px solid #44445e;color:white;font-size:14px;padding:7px;margin:0;height:36px;border-radius:8px;min-width:0}.editor input[type=range]{accent-color:#baff64;appearance:auto;background:none;height:20px;margin:8px 0}.seekbar{gap:10px}.seekbar small{white-space:nowrap}#desk{flex-wrap:wrap}#local .on{margin-left:8px}
+@media(max-width:780px){#maker{grid-template-columns:1fr;gap:6px}.editor{padding:14px}.monitor,.monitor canvas{height:185px}#tip{display:none}.editor #measure{margin:2px 0}#maker>div:first-child{position:sticky;top:-14px;background:#191a2d;z-index:2}#desk button{font-size:12px;margin-left:auto}}
+</style>
 <header><div class="logo flex"><div class="mark flex"><i></i><i></i><i></i><i></i><i></i></div>Music Lab <em>Quest</em></div><div id="modes"></div><button id="title" onclick="rename()"></button><button class="push" onclick="help()" title="Guida"><i data-i="CircleHelp"></i><span class="label">Guida</span></button><button class="outline" onclick="project()" title="Progetto"><i data-i="Save"></i><span class="label">Progetto</span></button><button class="primary" onclick="exportMenu()"><i data-i="Download"></i>Esporta</button></header>
 <main>
 <section id="campaign"><div id="path" class="flex"></div><div id="stage"><div class="screen"><canvas id="film" width="400" height="160" aria-label="Scena animata della missione"></canvas><div id="cue"></div><div id="progressLine"></div></div><div id="brief"></div></div>
-<div class="flex" id="desk"><i data-i="AudioLines"></i><b>Colonna sonora</b><span id="tip" class="push"></span></div></section>
-<div id="local"><button class="outline" onclick="$('clip').click()">+ Carica video</button><input id="clip" type="file" accept="video/*" hidden><span id="videoInfo"></span><button hidden id="remove" onclick="removeClip()">Rimuovi video</button><video id="video" muted playsinline hidden></video></div><div class="panel"><div class="bar">
+<div class="flex" id="desk"><i data-i="AudioLines"></i><b>Colonna sonora</b><button class="on" onclick="editVisual()"><i data-i="SlidersHorizontal"></i> Effetti e testi</button><span id="tip" class="push"></span></div></section>
+<div id="local"><button class="outline" onclick="$('clip').click()">+ Video o immagine</button><button class="on" onclick="editVisual()"><i data-i="SlidersHorizontal"></i> Effetti e testi</button><input id="clip" type="file" accept="video/*,image/png,image/jpeg,image/webp,image/avif" hidden><span id="videoInfo"></span><button hidden id="remove" onclick="removeClip()">Rimuovi file</button><canvas id="localPreview" hidden></canvas><video id="video" muted playsinline hidden></video></div><div class="panel"><div class="bar">
 <div class="tools" id="edit"></div><div class="group" id="transport"></div>
 <div class="tools"><select id="bars" aria-label="Numero di battute" onchange="resizeSong(+this.value)"><option value="4">4 battute</option><option value="8">8 battute</option><option value="16">16 battute</option></select><div class="tempo flex" id="tempo"></div></div></div>
 <div id="grid"></div></div>
@@ -494,7 +499,7 @@ $('edit').innerHTML=btn('Undo2','Annulla','historyStep(undo,redo)','','undo')+bt
 $('undo').disabled=!undo.length;$('redo').disabled=!redo.length
 $('transport').innerHTML=btn('SkipBack','Torna all’inizio','seek(0)')+btn('Square','Ferma','stop()')+btn(playing?'Pause':'Play',playing?'Pausa':'Riproduci','play()','round')+btn('Repeat','Ripetizione continua','loop=!loop;if(playing)playFrom(pos);controls()',loop?'on':'')+'<div class="time"><span id="clock">'+fmt(pos*duration())+'</span><small> / '+fmt(song.n*duration())+'</small></div>'
 $('bars').value=song.n;$('tempo').innerHTML=btn('Minus','Rallenta','tempo(-5)')+'<span>'+song.bpm+' <small>BPM</small></span>'+btn('Plus','Accelera','tempo(5)')}
-function draw(){statusGame();controls();$('title').innerHTML='<span></span>'+icon('Pencil');$('title').firstChild.textContent=song.title
+function draw(){dirty=true;statusGame();controls();$('title').innerHTML='<span></span>'+icon('Pencil');$('title').firstChild.textContent=song.title
 let span=Array.from({length:song.n},(_,j)=>j)
 $('grid').innerHTML='<div class="timeline"><div class="side">TRACCE</div><div class="cells">'+span.map(j=>'<button class="tick" onclick="seek('+j+')">'+(j+1)+'</button>').join('')+'</div></div>'+song.rows.map((r,i)=>'<div class="track '+(audible(r)?'':'silent')+'" style="'+style(i)+'"><div class="side flex"><div class="symbol flex" title="'+names[r.v][i]+'">'+icon(symbols[i])+'</div><div class="ctrl"><div class="flex"><strong>'+instruments[genreOf(r.v)][i]+'</strong>'+btn(r.mute?'VolumeX':'Volume2','Silenzia '+tracks[i],"toggle("+i+",\'mute\')",'push '+(r.mute?'on':''))+btn('Headphones','Solo '+tracks[i],"toggle("+i+",\'solo\')",r.solo?'on':'')+'</div><input aria-label="Volume '+tracks[i]+'" type="range" value="'+r.vol+'" style="--pct:'+r.vol+'%" onpointerdown="remember()" onkeydown="remember()" oninput="volume('+i+',this)" onchange="controls()"></div></div><div class="cells">'+span.map(j=>'<div class="slot"><button title="'+names[r.v][i]+' · Battuta '+(j+1)+'" aria-pressed="'+!!r.cells[j]+'" class="'+(r.cells[j]?'full':'')+'" onclick="setCell('+i+','+j+')">'+(r.cells[j]?wave(i,r.v,j):icon('Plus'))+'</button></div>').join('')+'</div></div>').join('')+'<div id="needle"></div>';cursor();library()}
 families.forEach((t,i)=>$('filter').add(new Option(t,i)))
@@ -525,10 +530,92 @@ function rename(){box('Nome della base','<form id="rename"><input maxlength="55"
 function clearGrid(){change(()=>song.rows.forEach(r=>r.cells.fill(0)));toast('Griglia vuota · Usa Annulla per ripristinare')}
 function help(){if(level>=0)return box('Come si gioca','<p>Premi ▶ per vedere la scena con la tua musica. Ogni colonna della griglia è una battuta. Tocca una casella per far suonare lo strumento in quel momento.</p><p>Completa i tre obiettivi e premi <b>Prova finale con il video</b>. Ascolta fino alla fine per guadagnare 100 XP e sbloccare la missione successiva.</p><p>Puoi sostituire i suoni dalla libreria. Le cuffie isolano uno strumento. Passa allo studio libero per usare un tuo video e leggere le licenze.</p><p>Il progresso resta in questo browser se lo spazio locale è disponibile. Su un dispositivo condiviso usa un profilo diverso per ogni studente.</p>');box('Come creare una base','<p><b>1. Premi ▶ o la barra spaziatrice</b> per ascoltare. I numeri indicano le battute. Tocca un numero per partire da lì.</p><p><b>2. Tocca la griglia.</b> Un riquadro colorato suona, uno vuoto resta in silenzio. Prova a far entrare il basso dopo la batteria.</p><p><b>3. Scegli i suoni.</b> Scegli un genere e ascolta un disco, poi premi + per sostituire il loop su tutta la traccia. Se è vuota, si riempirà. Puoi mescolare generi diversi allo stesso tempo musicale. “Usa base completa” sostituisce le sei tracce e imposta la velocità indicata. Premi Annulla per recuperare la base precedente. In Classici trovi i primi 18 loop. Le cuffie isolano uno strumento, l’altoparlante lo silenzia.</p><p><b>4. Cambia velocità</b> con − e + accanto a BPM (battiti al minuto). Le frecce curve annullano o ripetono le modifiche.</p><p>Salva da <b>Progetto</b> prima di chiudere. Scegli <b>Esporta MP3</b> per ottenere il brano.</p><details><summary>Suoni e licenze</summary>Percussioni CC0 da <a href="https://github.com/Boochi44/free-drum-samples" target="_blank" rel="noopener">Free Drum Samples, 01 Hard Trap, 02 Bounce e 03 Soulful Vintage</a>. Altri strumenti sintetizzati localmente. Icone Lucide. MP4 con <a href="https://github.com/Vanilagy/mediabunny/tree/v1.47.0">Mediabunny e @mediabunny/aac-encoder 1.47.0</a> (MPL 2.0, codifica AAC alternativa tramite FFmpeg). MP3 con <a href="https://github.com/zhuker/lamejs/tree/1.2.1">lamejs 1.2.1</a> di Alex Zhukov, LGPL 3.0. Il codice del codificatore è sostituibile nel blocco lame del file HTML. <a href="https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz">Sorgente completo</a>.<pre id="lic"></pre></details>');$('lic').textContent=$('licenses').textContent}
 function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=song.title.replace(/[^\p{L}\p{N} _-]/gu,'_')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-function project(){box('Il tuo progetto','<p>Scarica il progetto modificabile e riaprilo in Music Lab per continuare. Le missioni restano in questo browser se disponibile. I file JSON salvano solo la musica. I video locali non sono inclusi.</p><button class="primary" id="save">'+icon('Download')+' Salva progetto</button> <button class="outline" onclick="$(\'file\').click()">'+icon('FolderOpen')+' Apri progetto</button><br><button onclick="stop();change(()=>song=starter(level));modal.close()">Ripristina base</button>');$('save').onclick=()=>{save(new Blob([clone()],{type:'application/json'}),'json');modal.close()}}
+function project(){box('Il tuo progetto','<p>Scarica il progetto modificabile e riaprilo in Music Lab per continuare. Le missioni restano in questo browser se disponibile. I file JSON salvano musica, testi ed effetti. Ricarica separatamente video e immagini locali.</p><button class="primary" id="save">'+icon('Download')+' Salva progetto</button> <button class="outline" onclick="$(\'file\').click()">'+icon('FolderOpen')+' Apri progetto</button><br><button onclick="stop();change(()=>song=starter(level));modal.close()">Ripristina base</button>');$('save').onclick=()=>{save(new Blob([clone()],{type:'application/json'}),'json');modal.close()}}
 $('file').onchange=async e=>{try{let s=JSON.parse(await e.target.files[0].text());if(typeof s.title!='string'||s.title.length>55||![4,8,16].includes(s.n)||!Number.isInteger(s.bpm)||s.bpm<60||s.bpm>180||s.rows.length!=6||!s.rows.every(r=>Number.isInteger(r.v)&&r.v>=0&&r.v<names.length&&Number.isInteger(r.vol)&&r.vol>=0&&r.vol<=100&&typeof r.mute=='boolean'&&typeof r.solo=='boolean'&&r.cells.length==16&&r.cells.every(x=>x===1||x===0)))throw Error();stop();if(level>=0&&s.n!=levels[level][2])enter(-1);change(()=>song=s);modal.close()}catch{alert('Scegli un progetto JSON salvato con Music Lab.')}e.target.value=''}
 function exportBox(){stop();if(!song.rows.some(r=>audible(r)&&r.vol&&r.cells.slice(0,song.n).some(Boolean)))return box('La base è silenziosa','<p>Attiva almeno una battuta e alza il volume della traccia.</p>')
 box('Esporta MP3','<p>Quante volte vuoi ripetere la sequenza?</p><select class="outline" id="times">'+[1,2,4,8].map(n=>'<option value="'+n+'">'+n+(n==1?' volta':' volte')+' · '+fmt(n*duration()*song.n)+'</option>').join('')+'</select> <button class="primary" onclick="encode()">'+icon('Download')+' Scarica MP3</button><p class="muted">MP3 · 192 kb/s · Include solo le tracce udibili.</p>')}
+const looks=['Originale','Bianco e nero','Vintage','Neon','Tramonto','Ghiaccio','Inverso'],filters=['none','grayscale(1)','sepia(.75) contrast(1.12)','saturate(2) contrast(1.3) hue-rotate(26deg)','sepia(.36) saturate(1.55) hue-rotate(-22deg)','hue-rotate(150deg) saturate(1.2)','invert(1)']
+const opts={ratio:['Originale','16:9 · Orizzontale','9:16 · Verticale','1:1 · Quadrato','4:5 · Ritratto'],fit:['Immagine intera','Riempi e ritaglia'],quality:['854 px','1280 px','1920 px'],effect:['Nessuno','Vignetta','Schermo rétro','Zoom lento','Specchio','Luce a tempo'],font:['Moderno','Arcade','Classico'],where:['In alto','Al centro','In basso'],when:['Sempre','Primi 3 secondi','Ultimi 3 secondi'],look:looks}
+const defaults={ratio:0,fit:0,quality:1,effect:0,font:0,where:2,when:0,look:0,text:'',sub:'',color:'#ffffff',size:8,strength:100}
+let picture=null,editing=null,dirty=true,previous=''
+function settings(){
+let a={...defaults},o=song.visual||{}
+for(let k in opts)if(Number.isInteger(o[k])&&opts[k][o[k]])a[k]=o[k]
+for(let k of ['text','sub'])if(typeof o[k]=='string')a[k]=o[k].slice(0,70)
+if(/^#[0-9a-f]{6}$/i.test(o.color))a.color=o.color
+for(let [k,min,max] of [['size',4,15],['strength',0,100]])if(Number.isInteger(o[k]))a[k]=Math.max(min,Math.min(max,o[k]))
+return a}
+function still(){return level<0&&picture}
+function isClip(){return level<0&&!picture}
+function readyVisual(){return level>=0||picture||clipFile&&$('video').readyState>=2&&Number.isFinite($('video').duration)}
+function secondsOf(){return isClip()?$('video').duration:song.n*duration()}
+function sourceSize(){return level>=0?[400,160]:picture?[picture.naturalWidth,picture.naturalHeight]:[$('video').videoWidth,$('video').videoHeight]}
+function dims(o,limit=1920){
+let [a,b]=sourceSize(),r=[a/b,16/9,9/16,1,4/5][o.ratio],n=Math.min(limit,[854,1280,1920][o.quality])
+return [Math.min(1,r),Math.min(1,1/r)].map(f=>Math.max(2,2*Math.round(f*n/2)))}
+function composite(dest,src,o,t,length,limit){
+let [w,h]=dims(o,limit)
+if(dest.width!=w||dest.height!=h){dest.width=w;dest.height=h}
+let g=dest.getContext('2d',{alpha:false}),[a,b]=sourceSize(),z=(o.fit?Math.max:Math.min)(w/a,h/b)*(o.effect==3?1+.2*t/length:1)
+g.save();g.fillStyle='#100f21';g.fillRect(0,0,w,h);g.translate(w/2,h/2)
+if(o.effect==4)g.scale(-1,1)
+g.imageSmoothingEnabled=level<0
+let draw=()=>g.drawImage(src,-a*z/2,-b*z/2,a*z,b*z)
+if(!o.look||o.strength<100)draw()
+if(o.look){g.filter=filters[o.look];g.globalAlpha=o.strength/100;draw()}
+g.restore()
+if(o.effect==1){let v=g.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.hypot(w,h)*.51);v.addColorStop(.28,'#0000');v.addColorStop(1,'#000e');g.fillStyle=v;g.fillRect(0,0,w,h)}
+if(o.effect==2){g.fillStyle='#08032650';for(let i=0;i<180;i++)g.fillRect(0,i*h/180,w,h/430)}
+if(o.effect==5){g.fillStyle='rgba(153,101,255,'+(.105+.105*Math.cos(2*Math.PI*t*song.bpm/60))+')';g.fillRect(0,0,w,h)}
+if(o.when==1&&t>=3||o.when==2&&t<length-3)return
+let s=Math.min(w,h)*o.size/100,lines=[[o.text,s],[o.sub,s*.62]].filter(x=>x[0].trim())
+if(!lines.length)return
+let total=lines.reduce((x,v)=>x+v[1]*1.3,0),y=[h*.08,(h-total)/2,h*.92-total][o.where]
+g.save();g.textAlign='center';g.textBaseline='middle';g.lineJoin='round'
+for(let [line,size] of lines){
+let face=['Arial, sans-serif','monospace','Georgia, serif'][o.font],font=n=>'900 '+n+'px '+face
+g.font=font(size);size*=Math.min(1,w*.89/Math.max(1,g.measureText(line).width));g.font=font(size)
+y+=size*.65;g.lineWidth=size*.12;g.strokeStyle='#08091ae6';g.strokeText(line,w/2,y);g.fillStyle=o.color;g.fillText(line,w/2,y);y+=size*.65}
+g.restore()}
+function paintView(dest,o,t,limit){
+if(level>=0)renderScene(t/duration(),true)
+composite(dest,level>=0?cv:picture||$('video'),o,t,secondsOf(),limit)}
+function view(){
+let dest=level<0?$('localPreview'):$('film')
+if(!readyVisual()){dest.hidden=true;return}
+dest.hidden=false
+let edit=editing&&modal.open&&$('monitor')
+if(edit)return
+let t=isClip()?$('video').currentTime:pos*duration(),id=level+'_'+t
+if(!dirty&&previous==id)return
+dirty=false;previous=id;paintView(dest,settings(),t,900)}
+function editVisual(){
+if(!readyVisual())return box('Immagini e video','<p>Carica un video o una foto nello studio libero per iniziare.</p><button class="primary" onclick="modal.close();$(\'clip\').click()">Scegli file</button>')
+if(playing)play();stopPreview()
+editing=settings()
+let pick=(k,label)=>'<label>'+label+'<select data-key="'+k+'">'+opts[k].map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label>'
+let range=(k,label,low,high)=>'<label>'+label+'<input type="range" min="'+low+'" max="'+high+'" data-key="'+k+'"></label>'
+box('Modifica scena','<div id="maker"><div><div class="monitor"><canvas id="monitor"></canvas></div><div class="flex seekbar"><button id="watch" title="Anteprima senza audio">'+icon('Play')+'</button><input type="range" aria-label="Fotogramma" id="scrub" min="0" max="1000"><small id="cliptime"></small></div><div class="flex"><select id="photoType" aria-label="Formato immagine"><option>PNG</option><option>JPG</option><option>WebP</option></select><button class="outline push" id="snapshot">'+icon('Download')+' Salva immagine</button></div><p class="muted" id="measure"></p></div><div class="params">'+pick('ratio','Proporzioni')+pick('fit','Inquadratura')+pick('quality','Lato lungo')+pick('effect','Effetto')+pick('look','Filtro')+range('strength','Intensità',0,100)+'<label class="wide">Titolo<input placeholder="Titolo della scena" type="text" data-key="text" maxlength="70"></label><label class="wide">Sottotitolo<input type="text" placeholder="Musica di…" data-key="sub" maxlength="70"></label>'+pick('font','Carattere')+'<label>Colore<input type="color" data-key="color"></label>'+pick('where','Posizione')+pick('when','Mostra testo')+range('size','Dimensione',4,15)+'<button id="resetView">Reimposta</button></div></div><div class="flex"><button id="cancelView">Annulla</button><button class="primary push" id="applyView">Applica alla scena</button></div>')
+modal.classList.add('editor')
+let mon=$('monitor'),vid=$('video'),len=secondsOf(),now=isClip()?vid.currentTime:pos*duration(),running=false,last=0,raf
+function panel(){for(let el of modal.querySelectorAll('[data-key]'))el.value=editing[el.dataset.key]}
+function paint(){
+if(!editing||!mon.isConnected)return
+paintView(mon,editing,now,900);$('measure').textContent=dims(editing).join(' × ')+' px · Anteprima senza audio'
+$('cliptime').textContent=fmt(now)+' / '+fmt(len);$('scrub').value=now/len*1000}
+function pause(){running=false;cancelAnimationFrame(raf);vid.pause();$('watch').innerHTML=icon('Play')}
+function tick(ms){if(!running)return;now=isClip()?vid.currentTime:now+(ms-last)/1000;last=ms;if(now>=len||isClip()&&vid.ended){pause();now=len-.001}paint();if(running)raf=requestAnimationFrame(tick)}
+$('watch').onclick=()=>{if(running)return pause();if(now>=len-.05)now=0;running=true;$('watch').innerHTML=icon('Pause');last=performance.now();if(isClip()){vid.currentTime=now;vid.play().catch(pause)}raf=requestAnimationFrame(tick)}
+$('scrub').oninput=e=>{pause();now=Math.min(len-.001,len*e.target.value/1000);if(isClip())vid.currentTime=now;else paint()}
+vid.onseeked=paint
+for(let el of modal.querySelectorAll('[data-key]'))el.oninput=()=>{let k=el.dataset.key;editing[k]=typeof defaults[k]=='number'?+el.value:el.value;paint()}
+$('snapshot').onclick=()=>{pause();if(isClip()&&vid.seeking){vid.addEventListener('seeked',()=>{if(mon.isConnected)$('snapshot').click()},{once:true});return;}let dest=document.createElement('canvas'),ext=$('photoType').value.toLowerCase();paintView(dest,editing,now);dest.toBlob(b=>{if(b)save(b,b.type=='image/png'?'png':ext)},'image/'+(ext=='jpg'?'jpeg':ext),.95)}
+$('resetView').onclick=()=>{editing={...defaults};panel();paint()}
+$('cancelView').onclick=()=>modal.close()
+$('applyView').onclick=()=>{let o=editing;modal.close();change(()=>song.visual=o)}
+modal.addEventListener('close',()=>{cancelAnimationFrame(raf);vid.onseeked=null;vid.pause();editing=null;dirty=true;modal.classList.remove('editor');syncClip()},{once:true})
+panel();paint()}
+
 let muxPromise
 async function videoTools(){
 let load=(id,link)=>{let code=new TextDecoder().decode(Uint8Array.from(atob($(id).textContent),c=>c.charCodeAt(0)))
@@ -540,12 +627,12 @@ let aac=await import(load('aac',url));aac.registerAacEncoder()}
 return m}
 function exportMenu(){
 stop()
-let clip=level<0,ready=!clip||clipFile&&Number.isFinite($('video').duration)&&$('video').videoWidth
-box('Esporta il tuo lavoro','<p>Scarica la colonna sonora oppure il video con la tua musica.</p><button class="primary" id="mp4" onclick="movie()" '+(ready?'':'disabled')+'>'+icon('Video')+' Scarica MP4</button> <button class="outline" onclick="exportBox()">'+icon('Download')+' Solo MP3</button><p class="muted">'+(clip?ready?'Video intero · '+fmt($('video').duration)+'. La base si ripete fino alla fine e sostituisce l’audio originale.':'Usa Carica video nello studio libero per attivare MP4.':'Animazione della missione · '+fmt(duration()*song.n)+' · Una sequenza completa senza comandi sullo schermo.')+'</p>')}
+let clip=level<0,ready=readyVisual()
+box('Esporta il tuo lavoro','<p>Scarica la colonna sonora oppure il video con la tua musica.</p><button class="primary" id="mp4" onclick="movie()" '+(ready?'':'disabled')+'>'+icon('Video')+' Scarica MP4</button> <button class="outline" onclick="exportBox()">'+icon('Download')+' Solo MP3</button><p class="muted">'+(still()?'Immagine con musica · '+fmt(secondsOf())+' · Una sequenza completa.':clip?ready?'Video intero · '+fmt($('video').duration)+'. La base si ripete fino alla fine e sostituisce l’audio originale.':'Carica un video o un’immagine nello studio libero per attivare MP4.':'Animazione della missione · '+fmt(duration()*song.n)+' · Una sequenza completa senza comandi sullo schermo.')+'</p>')}
 async function movie(){
 stop()
-const local=level<0,clip=$('video'),file=clipFile
-if(local&&(!file||!clip.videoWidth||!Number.isFinite(clip.duration)))return exportMenu()
+const local=isClip(),clip=$('video'),file=clipFile
+if(!readyVisual())return exportMenu()
 if(!song.rows.some(r=>audible(r)&&r.vol&&r.cells.slice(0,song.n).some(Boolean)))return exportBox()
 box('Preparazione del video','<canvas id="sample" style="background:#111;width:100%;max-height:240px;object-fit:contain;margin-top:12px;border-radius:8px"></canvas><progress id="mp" max="1" value="0"></progress><p id="mpNote">Preparazione della musica…</p><button class="outline" onclick="modal.close()">Annulla</button>')
 let canvas=$('sample'),progress=$('mp'),note=$('mpNote'),out,input,finished=false
@@ -554,17 +641,16 @@ let check=()=>{if(!active())throw Error('Annullato')}
 try{
 let m=await(muxPromise??=videoTools());check()
 let mix=mixdown(),seconds=local?clip.duration:mix.length/rate,fps=30,frames=Math.ceil(seconds*fps)
-let scale=local?Math.min(1,1280/Math.max(clip.videoWidth,clip.videoHeight)):3
-let w=canvas.width=2*Math.max(1,Math.round((local?clip.videoWidth:400)*scale/2)),h=canvas.height=2*Math.max(1,Math.round((local?clip.videoHeight:160)*scale/2))
-let paint=canvas.getContext('2d',{alpha:false});paint.imageSmoothingEnabled=local
-let bitrate=3500000
+let o=settings(),[w,h]=dims(o)
+canvas.width=w;canvas.height=h
+let bitrate=Math.max(w,h)>1280?6000000:3500000
 if(!await m.canEncodeVideo('avc',{width:w,height:h,bitrate}))throw Error('H264')
 let reader
 if(local){
 input=new m.Input({source:new m.BlobSource(file),formats:m.ALL_FORMATS})
 let track=await input.getPrimaryVideoTrack()
 if(!track||!await track.canDecode())throw Error('clip')
-let sink=new m.CanvasSink(track,{width:w,height:h,fit:'contain',poolSize:2})
+let sink=new m.CanvasSink(track,{poolSize:2})
 let first=Math.max(0,await track.getFirstTimestamp())
 function* stamps(){for(let j=0;j<frames;j++)yield Math.max(first,j/fps)}
 reader=sink.canvasesAtTimestamps(stamps())}
@@ -582,15 +668,15 @@ let sound=new AudioBuffer({numberOfChannels:1,length:len,sampleRate:rate}),a=sou
 for(let z=0;z<len;z++,end++)a[z]=.93*Math.tanh(mix[end%mix.length])*Math.min(1,(total-end)/(rate*.14))
 await as.add(sound)}}
 if(local){
-let {value}=await reader.next();if(value)paint.drawImage(value.canvas,0,0,w,h);else if(!j)throw Error('clip')
-}else{renderScene(j/frames*song.n,true);paint.drawImage(cv,0,0,w,h)}
+let {value}=await reader.next();if(value)composite(canvas,value.canvas,o,j/fps,seconds);else if(!j)throw Error('clip')
+}else{paintView(canvas,o,j/fps)}
 await vs.add(j/fps,Math.min(1/fps,seconds-j/fps))
 if(j%10==0){progress.value=j/frames;note.textContent='Creazione MP4 · '+Math.floor(progress.value*100)+'%';await new Promise(r=>setTimeout(r,0))}
 }
 note.textContent='Salvataggio…';await out.finalize();finished=true;check()
 let result=new Blob([out.target.buffer],{type:'video/mp4'})
 save(result,'mp4')
-box('Video pronto','<p>MP4 · '+w+' × '+h+' · '+fmt(seconds)+' · '+(result.size/1e6).toFixed(1)+' MB</p><p>Se il download non parte, usa il pulsante qui sotto.</p><button class="outline" id="again">Scarica di nuovo</button> <button class="primary" id="back">'+(local?'Torna allo studio':'Torna alla missione')+'</button>')
+box('Video pronto','<p>MP4 · '+w+' × '+h+' · '+fmt(seconds)+' · '+(result.size/1e6).toFixed(1)+' MB</p><p>Se il download non parte, usa il pulsante qui sotto.</p><button class="outline" id="again">Scarica di nuovo</button> <button class="primary" id="back">'+(level<0?'Torna allo studio':'Torna alla missione')+'</button>')
 $('again').onclick=()=>save(result,'mp4');$('back').onclick=()=>modal.close()
 }catch(e){if(active()){console.error(e);box('Esportazione non riuscita','<p>'+(e.message=='H264'?'Questo browser non può creare video H.264. Prova Chrome su computer.':local?'Prova con una clip MP4 H.264 in Chrome su computer.':'Prova ad aprire il file HTML in Chrome su computer con la codifica video attiva.')+'</p><button class="outline" onclick="exportBox()">Esporta solo MP3</button>')}}
 finally{if(out&&!finished&&out.state=='started')await out.cancel().catch(()=>{});input?.dispose()}}
@@ -670,18 +756,24 @@ let clipFile=null,localURL=''
 $('clip').onchange=e=>{
 let f=e.target.files[0];if(!f)return
 stop();removeClip();clipFile=f;let video=$('video')
-video.hidden=false;video.src=localURL=URL.createObjectURL(f);video.muted=true
+e.target.value=''
+if(f.type.startsWith('image/')){
+let img=new Image()
+img.onload=()=>{if(clipFile!==f)return;picture=img;dirty=true;$('videoInfo').textContent=f.name;$('remove').hidden=false;editVisual()}
+img.onerror=()=>{if(clipFile===f){removeClip();toast('Immagine non supportata')}}
+img.src=localURL=URL.createObjectURL(f);return}
+video.hidden=true;video.src=localURL=URL.createObjectURL(f);video.muted=true
 video.onerror=()=>{toast('Video non supportato. Prova un MP4 H.264.');removeClip()}
 video.onloadedmetadata=()=>{$('videoInfo').textContent='Audio originale disattivato · '+fmt(video.duration)+' · '+f.name;$('remove').hidden=false}
 e.target.value=''}
-function removeClip(){clipFile=null;let video=$('video');video.onerror=null;video.pause();video.removeAttribute('src');video.load();video.hidden=true;URL.revokeObjectURL(localURL);localURL='';$('videoInfo').textContent='';$('remove').hidden=true}
-function syncClip(){let v=$('video');if(level>=0||!localURL||!v.duration)return;let t=pos*duration()%v.duration;if(Math.abs(v.currentTime-t)>.16)v.currentTime=t;if(playing&&v.paused)v.play().catch(()=>{})}
-const cv=$('film'),c=cv.getContext('2d')
+function removeClip(){picture=null;dirty=true;clipFile=null;let video=$('video');video.onerror=null;video.pause();video.removeAttribute('src');video.load();video.hidden=true;URL.revokeObjectURL(localURL);localURL='';$('videoInfo').textContent='';$('remove').hidden=true}
+function syncClip(){let v=$('video');if(level>=0||picture||!localURL||!v.duration)return;let t=pos*duration()%v.duration;if(Math.abs(v.currentTime-t)>.16)v.currentTime=t;if(playing&&v.paused)v.play().catch(()=>{})}
+const cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=400;cv.height=160
 const palettes=[['#39248c','#fc5491','#ffbc65','#853ea0','#402568'],['#4ba7e7','#86e6de','#ffedac','#5dada0','#20516a'],['#21d4cc','#08669e','#101844','#124776','#122653'],['#1b155b','#6c41b1','#f987a7','#543781','#241746'],['#100f3a','#574496','#d47e97','#745790','#372b59'],['#110b37','#281268','#673698','#6138ac','#27174a']]
 let lastPaint=0
 function animate(now){
 requestAnimationFrame(animate)
-if(level<0||now-lastPaint<32)return;lastPaint=now;renderScene(pos,playing)}
+if(now-lastPaint<32||modal.open)return;lastPaint=now;view()}
 function renderScene(pos,playing){
 let k=level,l=levels[k],p=pos/song.n,t=playing?p*16:pos?p*16:0,run=playing||pos>0,boost=p>=.5,dist=t*26+Math.max(0,t-8)*28,sky=palettes[k],dark='#100e30',white='#ffefde',gold='#ffda65',mint='#63fff1'
 let R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))},D=(x,y,r,col)=>{for(let j=-r;j<=r;j++){let w=Math.round(Math.sqrt(r*r-j*j));R(x-w,y+j,w*2+1,1,col)}},poly=(col,...pts)=>{c.beginPath();for(let i=0;i<pts.length;i+=2)c.lineTo(Math.round(pts[i]),Math.round(pts[i+1]));c.closePath();c.fillStyle=col;c.fill()},rnd=i=>Math.abs(Math.sin(i*875.29)*4359)%1
