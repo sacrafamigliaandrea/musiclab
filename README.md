@@ -28,7 +28,7 @@ La sequenza satellitare del Sahara è stata rallentata per facilitare l’osserv
 
 ## Montaggio a schermata fissa
 
-Anteprima, riproduzione, comandi della scena e timeline occupano lo spazio disponibile. La pagina di montaggio resta ferma. Scorri orizzontalmente la timeline per le sequenze lunghe oppure la griglia per le battute successive. La galleria si può scorrere per vedere tutte le clip.
+Usa il tablet in orizzontale. A sinistra trovi il video, a destra i comandi e in basso la timeline. La pagina di montaggio resta ferma. Scorri orizzontalmente la timeline per le sequenze lunghe oppure la griglia per le battute successive. La galleria si può scorrere per vedere tutte le clip.
 
 **Crea la tua musica** apre la griglia nello stesso spazio. **Scegli i suoni** mostra la libreria un gruppo alla volta. Le frecce cambiano gruppo. Usa **Griglia** o **Torna al video** per rientrare. Se lo spazio è ridotto, **Transizione** apre i comandi del passaggio e **Torna ai comandi** li richiude. Sugli schermi molto bassi puoi alternare **Scena** e **Musica**.
 

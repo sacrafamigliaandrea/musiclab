@@ -402,52 +402,6 @@ body.studio{--pad:6px;--rail:119px}
 .studio #two{grid-template-columns:minmax(0,1fr) 265px}
 .studio #inspector .durationRow label{font-size:13px}
 }
-@media(max-width:620px) and (orientation:portrait){
-body.studio{--pad:5px;--rail:122px}
-.studio header{height:52px}
-.studio #cut{gap:5px;grid-template-rows:minmax(0,1fr) auto var(--rail)}
-.studio #two{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:4px}
-.studio #inspector{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.studio #inspector>:first-child,.studio #inspector #transitionTools,.studio #inspector .durationRow{grid-column:1/-1}
-.studio #inspector .mixbox{display:contents}
-.studio #inspector .mixbox .flex{grid-column:1/-1;margin:0}
-.studio #inspector .mixbox>div:first-child{display:none}
-.studio #inspector .mixbox:has(#tryUndo:not([hidden]))>div:first-child{display:flex;position:absolute;top:44px;left:2px}
-.studio #inspector .mixbox:has(#tryUndo:not([hidden]))>div:first-child b{display:none}
-.studio #inspector #tryUndo{background:#382c5b;font-size:12px;padding:4px 7px;min-height:36px}
-.studio #inspector .mixbox:has(#tryUndo:not([hidden]))>div:nth-child(2){padding-left:99px}
-.studio #inspector .mixbox #quickGenre{font-size:14px;padding:3px}
-.studio #inspector #quickPlay{font-size:13px}
-.studio #local #inspector button,.studio #local #inspector input,.studio #local #inspector select{min-height:39px;height:39px;padding-block:3px}
-.studio #inspector #make,.studio #inspector #styleScene{font-size:14px;padding-inline:6px}
-.studio #inspector #passButton{grid-column:1/-1}
-.studio #inspector.transitions .mixbox{display:none}
-.studio #local .zoom,.studio #music p{display:none}
-.studio #music .bar .group{order:-1;width:100%}
-.studio #music .bar .tools{gap:0}
-.studio #music .bar .tools button{min-width:30px}
-.studio #music .bar .tools select{font-size:13px}
-.studio #grid .ctrl button{min-height:34px}
-.studio #grid .ctrl input[type=range]{height:21px}
-}
-/* Su tablet in verticale l'anteprima usa tutta la larghezza. */
-@media(min-width:621px) and (orientation:portrait) and (min-height:820px){
-.studio #two{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
-.studio #inspector{display:grid;grid-template-columns:1fr 1fr;gap:7px 18px;align-items:center}
-.studio #inspector>:first-child{grid-area:1/1}
-.studio #inspector .durationRow{grid-area:2/1}
-.studio #inspector #styleScene{grid-area:3/1}
-.studio #inspector .mixbox{grid-area:1/2/4/3;border:0;padding:0}
-.studio #inspector #filename{display:none}
-.studio #inspector #passButton:not([hidden]){display:flex;grid-area:4/1/5/3;background:#352d56;color:white}
-.studio #inspector:not(.transitions) #transitionTools{display:none}
-.studio #inspector.transitions .mixbox{display:none}
-.studio #inspector.transitions #transitionTools{grid-area:1/2/4/3;border:0;padding:0}
-.studio #inspector.transitions .durationRow{display:flex}
-.studio #inspector.transitions #styleScene{display:flex}
-.studio #music .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-.studio #music .cover{height:clamp(72px,14vh,185px)}
-}
 @media(max-width:620px){
 .studio header #upload{font-size:0;gap:0}
 .studio header #clipBar button{padding-inline:6px}
@@ -532,6 +486,21 @@ body.studio{--rail:97px;--pad:4px}
 .studio #music .library{gap:4px}
 .studio #music .library button{padding:4px 6px;font-size:13px}
 .studio #music #filter{min-width:0;width:139px}
+}
+/* Anteprima e strumenti affiancati. */
+.studio #two{container-type:size;container-name:montaggio}
+@container montaggio (min-height:434px) and (min-width:720px){
+.studio #two #inspector{gap:5px}
+.studio #two #inspector #passButton,.studio #two #inspector #filename{display:none}
+.studio #two #inspector .mixbox,.studio #two #inspector #transitionTools:not([hidden]){display:block}
+.studio #two #inspector #styleScene,.studio #two #inspector .durationRow{display:flex}
+.studio #two #inspector .mixbox>div:first-child{min-height:32px}
+.studio #two #inspector #tryUndo{min-height:32px}
+.studio #two #inspector .mixbox .flex{margin-bottom:3px}
+}
+@container montaggio (min-height:515px) and (min-width:720px){
+.studio #two #inspector{gap:12px}
+.studio #two #inspector #filename{display:block}
 }
 </style><section id="home"><div class="intro"><div class="frequency"><span></span><span></span><span></span><span></span><span></span></div>
 <h1>MusicLab <em>PRO</em></h1>
@@ -1170,10 +1139,17 @@ $('meter').onlostpointercapture=()=>{scrubbing=false;if(inFilm()){selected=atSta
 let reel=[],selected=0,stamp=0,cutUndo=[],live=null,playingIndex=-1,loading=false
 const current=()=>reel[selected],inFilm=()=>reel.length>0,begin=i=>reel.slice(0,i).reduce((a,r)=>a+r.len,0),totalTime=()=>begin(reel.length),seconds=x=>Number(x.toFixed(2))+' s'
 new ResizeObserver(()=>{if(inFilm()&&$('gallery').hidden)layoutTimeline()}).observe($('rail'))
+const portraitTablet=matchMedia('(orientation:portrait) and (any-pointer:coarse)')
+function suggestLandscape(){
+ if(portraitTablet.matches&&document.body.classList.contains('studio'))toast('Ruota il dispositivo per montare il video in orizzontale.')
+}
+portraitTablet.addEventListener('change',suggestLandscape)
 function backVideo(){work('video')}
 function work(mode){
  const body=document.body,editing=mode!=='gallery'
+ const entering=editing&&!body.classList.contains('studio')
  body.classList.toggle('studio',editing)
+ if(entering)suggestLandscape()
  body.dataset.work=mode
  if(editing)document.querySelector('header').insertBefore($('clipBar'),document.querySelector('header .push[title="Guida"]'))
  else $('gallery').before($('clipBar'))
