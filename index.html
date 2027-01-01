@@ -70,6 +70,10 @@ body:has(#home:not([hidden])){overflow:hidden}.intro{max-width:740px}.intro h1{f
 #droparea:has(#cut[hidden]):has(#restore[hidden]){display:none}
 @media(max-width:950px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:630px){#shelf{grid-template-columns:1fr}#pickbar{flex-wrap:wrap;padding:9px;gap:6px}#commitGallery{font-size:13px;padding:10px}#pickbar #selection{width:100%;font-size:12px}#galleryHead{gap:8px}#categories button{font-size:12px;padding:6px 10px}#galleryHead strong{width:100%}#local .chapter:first-of-type{gap:6px}#showGallery{margin:0}#local .chapter h2{width:100%}.cardfoot p{font-size:12px}}
+.watchArt video{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:cover;pointer-events:none;border-radius:0}
+.source{display:block;color:#b1bbd3;text-decoration:none;padding:0 14px 12px;font-size:11.5px}.source:hover{text-decoration:underline;color:white}.sceneCard{display:flex;flex-direction:column}.sceneCard .cardfoot{flex:1}
+.mTabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:#212139}.mTabs button[aria-pressed=true]{background:#7750ed;color:white}#categories{margin:0 0 16px;flex-wrap:wrap;gap:6px}#galleryHead{margin-bottom:12px}
+@media(max-width:630px){.mTabs button{font-size:13px}#galleryClose{font-size:12px}#categories button{padding:7px 9px}}
 </style><section id="home"><div class="intro"><div class="frequency"><span></span><span></span><span></span><span></span><span></span></div>
 <h1>MusicLab <em>PRO</em></h1>
 <p>Crea il ritmo, dai musica alle scene.<br>Supera 6 missioni o monta il tuo videoclip.</p>
@@ -85,8 +89,8 @@ body:has(#home:not([hidden])){overflow:hidden}.intro{max-width:740px}.intro h1{f
 <input autocomplete="off" type="file" id="clip" multiple accept="video/*,image/jpeg,image/png,image/webp,image/avif" hidden>
 <video id="video" muted hidden playsinline></video>
 <div class="flex chapter"><h2>Il tuo videoclip</h2><button id="showGallery" class="primary" onclick="galleryOpen($('gallery').hidden)"><i data-i="Video"></i>Galleria clip</button><button class="outline" onclick="$('clip').click()"><i data-i="Plus"></i>Aggiungi foto e video</button></div>
-<section id="gallery" hidden><div id="galleryHead" class="flex"><strong>Scegli le scene da sonorizzare</strong><div id="categories"></div><button class="push" id="galleryClose" onclick="galleryOpen(false)">Torna al montaggio</button></div>
-<div id="shelf"></div><div class="flex" id="pickbar"><span id="selection" aria-live="polite"></span><button class="push" id="clearGallery" onclick="chosen=[];selection()">Azzera</button><button class="primary" id="commitGallery" onclick="addGallery()">Aggiungi alla timeline</button></div></section>
+<section id="gallery" hidden><div id="galleryHead" class="flex"><strong>Scegli le scene da sonorizzare</strong><div class="mTabs"><button id="realTab" onclick="switchShelf(true)">Filmati reali</button><button id="animTab" onclick="switchShelf(false)">Animazioni</button></div><button class="push" id="galleryClose" onclick="galleryOpen(false)">Torna al montaggio</button></div>
+<div id="categories"></div><div id="shelf"></div><div class="flex" id="pickbar"><span id="selection" aria-live="polite"></span><button class="push" id="clearGallery" onclick="chosen=[];selection()">Azzera</button><button class="primary" id="commitGallery" onclick="addGallery()">Aggiungi alla timeline</button></div></section>
 <div id="droparea" class="panel">
 <button id="empty" onclick="$('clip').click()"><i data-i="Video"></i><strong>Trascina qui le foto e i video</strong><span>Oppure scegli più file dal dispositivo. Puoi cambiare l’ordine in seguito.</span></button>
 <button id="restore" hidden onclick="this.hidden=true;backCut()">Annulla rimozione</button><div id="cut" hidden>
@@ -609,7 +613,7 @@ const modal=$('modal')
 function box(t,html){modal.innerHTML='<div class="flex"><h2>'+t+'</h2>'+btn('X','Chiudi','modal.close()','push')+'</div>'+html;if(!modal.open)modal.showModal()}
 function rename(){box('Nome della base','<form id="rename"><input maxlength="55" required id="newName" aria-label="Nome"><button class="primary">Conferma</button></form>');$('newName').value=song.title;$('newName').select();$('rename').onsubmit=e=>{e.preventDefault();change(()=>song.title=$('newName').value.trim()||'La mia base');modal.close()}}
 function clearGrid(){change(()=>song.rows.forEach(r=>r.cells.fill(0)));toast('Griglia vuota · Usa Annulla per ripristinare')}
-function help(){if(level>=0)return box('Come si gioca','<p>Premi ▶ per vedere la scena con la tua musica. Ogni colonna della griglia è una battuta. Tocca una casella per far suonare lo strumento in quel momento.</p><p>Completa i tre obiettivi e premi <b>Prova finale con il video</b>. Ascolta fino alla fine per guadagnare 100 XP e sbloccare la missione successiva.</p><p>Puoi sostituire i suoni dalla libreria. Le cuffie isolano uno strumento. Passa allo studio libero per usare un tuo video e leggere le licenze.</p><p>Ricaricando o chiudendo la pagina riparti dal livello 1. Salva il progetto prima di uscire.</p>');box('Musica e videoclip','<p>Nella galleria premi ▶ per vedere una clip, poi + per sceglierla. I numeri indicano l’ordine di inserimento. Premi Aggiungi alla timeline. Puoi anche caricare foto e video personali. Nella timeline ogni linea lunga inizia una battuta di quattro battiti. Trascina il bordo destro di una scena per agganciarla alla griglia. Scegli Libero per regolazioni precise. Allinea al ritmo modifica tutte le durate, anche quelle dei video, senza superare la durata originale. Puoi annullare la modifica. Se cambi BPM, usa di nuovo Allinea al ritmo. Seleziona una miniatura per impostare la durata o accorciare un video dal suo inizio. Le frecce cambiano l’ordine. Il passaggio scelto appare all’inizio della scena successiva. Le proporzioni e la risoluzione valgono per tutto il montaggio, gli effetti e i testi per la singola scena.</p><p>Salva il progetto prima di chiudere. Scegli Esporta per creare il videoclip MP4 con la tua musica.</p><p><b>1. Premi ▶ o la barra spaziatrice</b> per ascoltare. I numeri indicano le battute. Tocca un numero per partire da lì.</p><p><b>2. Tocca la griglia.</b> Un riquadro colorato suona, uno vuoto resta in silenzio. Prova a far entrare il basso dopo la batteria.</p><p><b>3. Scegli i suoni.</b> Scegli un genere e ascolta un disco, poi premi + per sostituire il loop su tutta la traccia. Se è vuota, si riempirà. Puoi mescolare generi diversi allo stesso tempo musicale. “Usa base completa” sostituisce le sei tracce e imposta la velocità indicata. Premi Annulla per recuperare la base precedente. In Classici trovi i primi 18 loop. Le cuffie isolano uno strumento, l’altoparlante lo silenzia.</p><p><b>4. Cambia velocità</b> con − e + accanto a BPM (battiti al minuto). Le frecce curve annullano o ripetono le modifiche.</p><p>Salva da <b>Progetto</b> prima di chiudere. Scegli <b>Esporta MP3</b> per ottenere il brano.</p><details><summary>Suoni e licenze</summary>Percussioni CC0 da <a href="https://github.com/Boochi44/free-drum-samples" target="_blank" rel="noopener">Free Drum Samples, 01 Hard Trap, 02 Bounce e 03 Soulful Vintage</a>. Altri strumenti sintetizzati localmente. Icone Lucide. MP4 con <a href="https://github.com/Vanilagy/mediabunny/tree/v1.47.0">Mediabunny e @mediabunny/aac-encoder 1.47.0</a> (MPL 2.0, codifica AAC alternativa tramite FFmpeg). MP3 con <a href="https://github.com/zhuker/lamejs/tree/1.2.1">lamejs 1.2.1</a> di Alex Zhukov, LGPL 3.0. Il codice del codificatore è sostituibile nel blocco lame del file HTML. <a href="https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz">Sorgente completo</a>.<pre id="lic"></pre></details>');$('lic').textContent=$('licenses').textContent}
+function help(){if(level>=0)return box('Come si gioca','<p>Premi ▶ per vedere la scena con la tua musica. Ogni colonna della griglia è una battuta. Tocca una casella per far suonare lo strumento in quel momento.</p><p>Completa i tre obiettivi e premi <b>Prova finale con il video</b>. Ascolta fino alla fine per guadagnare 100 XP e sbloccare la missione successiva.</p><p>Puoi sostituire i suoni dalla libreria. Le cuffie isolano uno strumento. Passa allo studio libero per usare un tuo video e leggere le licenze.</p><p>Ricaricando o chiudendo la pagina riparti dal livello 1. Salva il progetto prima di uscire.</p>');box('Musica e videoclip','<p>Nella galleria scegli Filmati reali o Animazioni. I filmati sono estratti muti da Wikimedia Commons. Il link sotto ogni filmato indica autore e licenza. Premi ▶ per vedere una clip, poi + per sceglierla. I numeri indicano l’ordine di inserimento. Premi Aggiungi alla timeline. Puoi anche caricare foto e video personali. Nella timeline ogni linea lunga inizia una battuta di quattro battiti. Trascina il bordo destro di una scena per agganciarla alla griglia. Scegli Libero per regolazioni precise. Allinea al ritmo modifica tutte le durate, anche quelle dei video, senza superare la durata originale. Puoi annullare la modifica. Se cambi BPM, usa di nuovo Allinea al ritmo. Seleziona una miniatura per impostare la durata o accorciare un video dal suo inizio. Le frecce cambiano l’ordine. Il passaggio scelto appare all’inizio della scena successiva. Le proporzioni e la risoluzione valgono per tutto il montaggio, gli effetti e i testi per la singola scena.</p><p>Salva il progetto prima di chiudere. Scegli Esporta per creare il videoclip MP4 con la tua musica.</p><p><b>1. Premi ▶ o la barra spaziatrice</b> per ascoltare. I numeri indicano le battute. Tocca un numero per partire da lì.</p><p><b>2. Tocca la griglia.</b> Un riquadro colorato suona, uno vuoto resta in silenzio. Prova a far entrare il basso dopo la batteria.</p><p><b>3. Scegli i suoni.</b> Scegli un genere e ascolta un disco, poi premi + per sostituire il loop su tutta la traccia. Se è vuota, si riempirà. Puoi mescolare generi diversi allo stesso tempo musicale. “Usa base completa” sostituisce le sei tracce e imposta la velocità indicata. Premi Annulla per recuperare la base precedente. In Classici trovi i primi 18 loop. Le cuffie isolano uno strumento, l’altoparlante lo silenzia.</p><p><b>4. Cambia velocità</b> con − e + accanto a BPM (battiti al minuto). Le frecce curve annullano o ripetono le modifiche.</p><p>Salva da <b>Progetto</b> prima di chiudere. Scegli <b>Esporta MP3</b> per ottenere il brano.</p><details><summary>Suoni e licenze</summary>Percussioni CC0 da <a href="https://github.com/Boochi44/free-drum-samples" target="_blank" rel="noopener">Free Drum Samples, 01 Hard Trap, 02 Bounce e 03 Soulful Vintage</a>. Altri strumenti sintetizzati localmente. Icone Lucide. MP4 con <a href="https://github.com/Vanilagy/mediabunny/tree/v1.47.0">Mediabunny e @mediabunny/aac-encoder 1.47.0</a> (MPL 2.0, codifica AAC alternativa tramite FFmpeg). MP3 con <a href="https://github.com/zhuker/lamejs/tree/1.2.1">lamejs 1.2.1</a> di Alex Zhukov, LGPL 3.0. Il codice del codificatore è sostituibile nel blocco lame del file HTML. <a href="https://registry.npmjs.org/lamejs/-/lamejs-1.2.1.tgz">Sorgente completo</a>.<pre id="lic"></pre></details>');$('lic').textContent=$('licenses').textContent}
 function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=song.title.replace(/[^\p{L}\p{N} _-]/gu,'_')+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 function project(){
 box('Il tuo progetto','<p>'+(inFilm()?'Salva musica, montaggio e file originali in un unico file .musiclab. Chi lo riceve può recuperare anche i video interi con il loro audio. Per condividere solo il risultato usa Esporta.':'Scarica la musica e le impostazioni in JSON. Puoi riaprire un file .musiclab per riprendere un montaggio.')+'</p><button class="primary" id="save">'+icon('Download')+' Salva progetto</button> <button class="outline" onclick="$(\'file\').click()">'+icon('FolderOpen')+' Apri progetto</button><br><button onclick="stop();change(()=>song=starter(level));modal.close()">Ripristina base</button>')
@@ -636,7 +640,7 @@ let items=[],progress=$('openProgress')
 for(let r of model.items){
 let item
 if(r.art!=null){
-if(!Number.isInteger(r.art)||!collection[r.art]||r.size!==0||!Number.isFinite(r.len)||![0,1,2,3,4].includes(r.trans))throw Error()
+if(!Number.isInteger(r.art)||!collection[r.art]||r.art>=animatedCount||r.size!==0||!Number.isFinite(r.len)||![0,1,2,3,4].includes(r.trans))throw Error()
 item=galleryItem(r.art)
 }else{
 if(!Number.isSafeInteger(r.size)||r.size<1||off+r.size>f.size||!Number.isFinite(r.len)||![0,1,2,3,4].includes(r.trans)||typeof r.name!='string'||!(/^(video\/[a-z0-9.+-]+|image\/(png|jpeg|webp|avif))$/i.test(r.type)))throw Error()
@@ -841,7 +845,7 @@ let s=initial();if(k<0){for(let r of s.rows)r.cells.fill(0);return s}
 let [title,g,n,b]=levels[k];s.title=title;s.n=n;s.bpm=b
 s.rows.forEach((r,i)=>{r.v=3*(g+1);r.cells.fill(0);if(i==2&&k<2)r.cells.fill(1,0,n);if(k==0&&i==0)r.cells.fill(1,0,2)})
 return s}
-function enter(k){if(k>won||k>5)return;stop();persist();level=k;loadLevel()}
+function enter(k){endDemo();if(k>won||k>5)return;stop();persist();level=k;loadLevel()}
 function loadLevel(){
 song=slots[level]||starter(level);genre=level<0?0:levels[level][1];undo=[];redo=[];pos=0;loop=true;$('filter').value=-1;document.body.classList.toggle('free',level<0);$('bars').disabled=level>=0
 $('modes').innerHTML='<button class="'+(level>=0?'on':'')+'" onclick="enter(Math.min(won,5))">'+icon('Gamepad2')+' Missioni</button><button class="'+(level<0?'on':'')+'" onclick="enter(-1)">'+icon('SlidersHorizontal')+' Studio libero</button>'
@@ -1253,11 +1257,20 @@ return {art:id,el,file:new File([],name,{type:'application/x-musiclab'}),video:f
 function sceneFrame(item,t){
 if(item.art!=null)frameArt(item.el,item.art,Math.min(.99999,t/item.len))
 return item.el}
-let chosen=[],galleryFilter='Tutte',demoId=-1,animationId
+const animatedCount=collection.length
+collection.push(...[["Il fuoco del K\u012blauea", "Paesaggi", "Fai crescere il ritmo insieme alla lava.", 8, "lava", "USGS \u00b7 H. Winslow e M. Patrick", "Public domain", "https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm"], ["Luce negli abissi", "Acqua", "Segui i tentacoli con note lunghe e leggere.", 8, "medusa", "NOAA Ocean Exploration", "Public domain", "https://commons.wikimedia.org/wiki/File:Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm"], ["Orsi nella prateria", "Animali", "Dai un suono grave a ogni passo.", 8, "orsi", "US Fish and Wildlife Service", "Public domain", "https://commons.wikimedia.org/wiki/File:Brown_Bear_(Ursus_arctos).webm"], ["Il treno in arrivo", "In movimento", "Imita le ruote sui binari con un ritmo regolare.", 8, "treno", "Thibaut120094", "CC0", "https://commons.wikimedia.org/wiki/File:Arriv%C3%A9e_en_gare_du_L%C3%A9man_Express_pour_Coppet_(2019-12-16).webm"], ["Sopra il Monte Hood", "Paesaggi", "Accompagna il volo con accordi ampi.", 6, "monte", "Pastelitodepapa", "CC0", "https://commons.wikimedia.org/wiki/File:Mt_Hood_Aerial_View.webm"], ["Nuoto nel lago", "Acqua", "Trova il tempo delle zampe della tartaruga.", 8, "tartaruga", "Beno\u00eet Prieur", "CC0", "https://commons.wikimedia.org/wiki/File:Turtle_swimming_Lake_Eola_(Orlando)_May_2023.webm"], ["Volpi nella notte", "Animali", "Alterna brevi note e pause a ogni movimento.", 8, "volpi", "USFWS \u00b7 Kari Cieszkiewicz", "Public domain", "https://commons.wikimedia.org/wiki/File:Fox_Squad_on_the_National_Elk_Refuge.webm"], ["Decollo di Antares", "In movimento", "Aggiungi il basso quando il razzo si solleva.", 10, "antares", "NASA", "Public domain", "https://commons.wikimedia.org/wiki/File:Cygnus_capsule_lifted_off_atop_an_Antares_rocket.webm"], ["Cielo in tempesta", "Paesaggi", "Aumenta la tensione con suoni sempre pi\u00f9 fitti.", 8, "nuvole", "Rubbish computer", "Public domain", "https://commons.wikimedia.org/wiki/File:Arcus_passing_overhead_28_July_2021_Galley_Common.webm"], ["Danza subacquea", "Acqua", "Disegna una melodia circolare sopra un basso lento.", 8, "corolla", "NOAA", "Public domain", "https://commons.wikimedia.org/wiki/File:Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm"], ["Un riposo tra i ghiacci", "Animali", "Crea una ninna nanna con pochi strumenti.", 6, "polare", "Syced", "CC0", "https://commons.wikimedia.org/wiki/File:Polar_bear_at_Asahiyama_Zoo.webm"], ["Lancio nella notte", "In movimento", "Passa dal silenzio al pieno ritmo al decollo.", 10, "glenn", "US Space Force \u00b7 Robert Mason", "Public domain", "https://commons.wikimedia.org/wiki/File:New_Glenn_launches_from_Space_Launch_Complex_36_(949823).webm"]])
+let realMode=true,chosen=[],galleryFilter='Tutte',demoId=-1,animationId
+const embedded={}
+function pathFor(id,ext){
+let key=collection[id][4]+'.'+ext
+return embedded[key]||'clips/'+key}
 function endDemo(){
 cancelAnimationFrame(animationId)
 let canvas=$('art'+demoId)
-if(canvas){frameArt(canvas,demoId,.28);$('badge'+demoId).innerHTML=icon('Play');$('bar'+demoId).style.width='0%'}
+if(canvas){
+if(demoId>=animatedCount){canvas.pause();canvas.onended=canvas.onerror=canvas.ontimeupdate=null;canvas.removeAttribute('src');canvas.load()}
+else frameArt(canvas,demoId,.28)
+$('badge'+demoId).innerHTML=icon('Play');$('bar'+demoId).style.width='0%'}
 demoId=-1}
 function watchScene(id){
 let old=demoId;endDemo()
@@ -1265,6 +1278,11 @@ if(id===old)return
 if(playing)play();stopPreview()
 demoId=id;let canvas=$('art'+id),start=performance.now(),last=0
 $('badge'+id).innerHTML=icon('Pause')
+if(id>=animatedCount){
+canvas.muted=true;canvas.onended=endDemo
+canvas.ontimeupdate=()=>{if(demoId===id)$('bar'+id).style.width=100*canvas.currentTime/collection[id][3]+'%'}
+function fail(){if(demoId===id){endDemo();toast('Anteprima non disponibile. Riprova tra poco.')}}
+canvas.onerror=fail;canvas.src=pathFor(id,'mp4');canvas.play().catch(fail);return}
 function loop(now){
 if(!canvas.isConnected||level>=0||!$('home').hidden||$('gallery').hidden||modal.open)return endDemo()
 let p=(now-start)/(1000*collection[id][3])
@@ -1277,11 +1295,18 @@ endDemo()
 $('gallery').hidden=!show;$('showGallery').setAttribute('aria-expanded',show)
 $('galleryClose').hidden=false;$('galleryClose').textContent=reel.length?'Torna al montaggio':'Vai alla musica'
 if(show){if(playing)play();stopPreview();renderGallery()}}
+function switchShelf(real){realMode=real;galleryFilter='Tutte';renderGallery()}
 function renderGallery(){
 endDemo()
-$('categories').innerHTML=['Tutte','Azione','Natura','Spazio'].map(x=>'<button aria-pressed="'+(x===galleryFilter)+'" class="'+(x===galleryFilter?'on':'')+'" onclick="galleryFilter=this.textContent;renderGallery()">'+x+'</button>').join('')
-$('shelf').innerHTML=collection.map(([name,group,prompt,len],id)=>galleryFilter!='Tutte'&&galleryFilter!=group?'':'<article class="sceneCard" id="card'+id+'"><button class="watchArt" aria-label="Anteprima di '+name+'" onclick="watchScene('+id+')"><canvas id="art'+id+'" width="400" height="160"></canvas><i id="badge'+id+'">'+icon('Play')+'</i><small>'+len+' s</small><b id="bar'+id+'"></b></button><div class="flex cardfoot"><div><strong>'+name+'</strong><p>'+prompt+'</p></div><button class="push" id="pick'+id+'" title="Seleziona '+name+'" aria-label="Seleziona '+name+'" onclick="toggleArt('+id+')"></button></div></article>').join('')
-collection.forEach((v,i)=>{if($('art'+i))frameArt($('art'+i),i,.28)})
+$('realTab').setAttribute('aria-pressed',realMode);$('animTab').setAttribute('aria-pressed',!realMode)
+$('categories').innerHTML=(realMode?['Tutte','Animali','Paesaggi','Acqua','In movimento']:['Tutte','Azione','Natura','Spazio']).map(x=>'<button aria-pressed="'+(x===galleryFilter)+'" class="'+(x===galleryFilter?'on':'')+'" onclick="galleryFilter=this.textContent;renderGallery()">'+x+'</button>').join('')
+$('shelf').innerHTML=collection.map(([name,group,prompt,len,slug,author,license,page],id)=>{
+if(realMode!==(id>=animatedCount)||galleryFilter!='Tutte'&&galleryFilter!=group)return ''
+let art=realMode?'<video id="art'+id+'" playsinline muted preload="none" poster="'+pathFor(id,'jpg')+'"></video>':'<canvas id="art'+id+'" width="400" height="160"></canvas>'
+let credit=realMode?'<a class="source" href="'+page+'" target="_blank" rel="noopener noreferrer" title="Apri la scheda su Wikimedia Commons">'+author+' · '+(license=='CC0'?'CC0':'Pubblico dominio')+' ↗</a>':''
+return '<article class="sceneCard" id="card'+id+'"><button class="watchArt" aria-label="Anteprima di '+name+'" onclick="watchScene('+id+')">'+art+'<i id="badge'+id+'">'+icon('Play')+'</i><small>'+len+' s</small><b id="bar'+id+'"></b></button><div class="flex cardfoot"><div><strong>'+name+'</strong><p>'+prompt+'</p></div><button class="push" id="pick'+id+'" title="Seleziona '+name+'" aria-label="Seleziona '+name+'" onclick="toggleArt('+id+')"></button></div>'+credit+'</article>'
+}).join('')
+if(!realMode)collection.slice(0,animatedCount).forEach((v,i)=>{if($('art'+i))frameArt($('art'+i),i,.28)})
 selection()}
 function toggleArt(id){
 if(chosen.includes(id))chosen=chosen.filter(k=>k!==id);else chosen.push(id)
@@ -1293,15 +1318,34 @@ $('clearGallery').hidden=!chosen.length
 $('commitGallery').disabled=!chosen.length
 $('commitGallery').textContent=chosen.length?'Aggiungi alla timeline ('+chosen.length+')':'Aggiungi alla timeline'
 $('selection').textContent=chosen.length?chosen.length+' clip · '+chosen.reduce((a,i)=>a+collection[i][3],0)+' s':'Premi ▶ per vedere la scena e + per sceglierla.'}
-function addGallery(){
-if(!chosen.length)return
+async function addGallery(){
+if(!chosen.length||loading)return
 endDemo();stop()
+loading=true
+let items=[],complete=false
+box('Preparo le clip','<p id="loadName"></p><progress id="getReal" max="'+chosen.length+'" value="0"></progress><p>Chiudi per annullare.</p>')
+let meter=$('getReal')
+try{
+for(let id of chosen){
+if(!modal.open||!meter.isConnected)return
+let [title,,,,slug]=collection[id]
+$('loadName').textContent=title
+if(id<animatedCount)items.push(galleryItem(id))
+else{
+let res=await fetch(pathFor(id,'mp4'))
+if(!res.ok)throw Error('clip')
+let file=new File([await res.blob()],title+'.mp4',{type:'video/mp4'})
+items.push(await makeScene(file))}
+meter.value++}
+if(!modal.open||!meter.isConnected)return
+modal.close()
 if(reel.length)rememberCut()
 let start=reel.length
-reel.push(...chosen.map(galleryItem));chosen=[];galleryOpen(false)
+reel.push(...items);complete=true;chosen=[];galleryOpen(false)
 choose(start);$('local').scrollIntoView({block:'start'})
-toast('Clip aggiunte. Ora scegli i loop o crea la tua base.')}
-
+toast('Clip aggiunte. Ora scegli i loop o crea la tua base.')
+}catch(e){if(modal.open&&meter.isConnected)box('Clip non caricata','<p>Controlla la connessione o usa la versione offline. La selezione è rimasta disponibile.</p>')}
+finally{loading=false;if(!complete)for(let r of items)if(r.url)URL.revokeObjectURL(r.url)}}
 $('clip').value='';$('file').value='';loadLevel();home();requestAnimationFrame(animate);
 </script><script id="licenses" type="text/plain">Mozilla Public License Version 2.0
 ==================================

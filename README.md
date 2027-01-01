@@ -12,14 +12,14 @@ Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per 
 
 ## Crea videoclip
 
-1. Scegli **Crea videoclip** nella copertina o **Studio libero** nella barra superiore. La galleria contiene 12 clip animate originali con suggerimenti musicali, disponibili anche offline. Filtra per Azione, Natura o Spazio. Premi ▶ per vedere una scena senza musica, poi + per sceglierla. Seleziona le clip nell’ordine desiderato e premi **Aggiungi alla timeline**. Puoi combinare le animazioni con foto e video del dispositivo. Per tornare alla selezione premi **Galleria clip**.
+1. Scegli **Crea videoclip** nella copertina o **Studio libero** nella barra superiore. La galleria contiene 12 filmati reali e 12 animazioni originali. Seleziona Filmati reali per esplorare Animali, Paesaggi, Acqua e In movimento. Seleziona Animazioni per Azione, Natura o Spazio. Puoi unire i due tipi di clip nella stessa sequenza. Premi ▶ per vedere una scena senza musica, poi + per sceglierla. Seleziona le clip nell’ordine desiderato e premi **Aggiungi alla timeline**. Puoi combinare le animazioni con foto e video del dispositivo. Per tornare alla selezione premi **Galleria clip**.
 2. Trascina le miniature per riordinarle oppure usa le frecce. Ogni foto parte da 4 secondi. Imposta i secondi di ogni scena. Le animazioni della galleria si adattano alla durata scelta. Per i video caricati si conserva la parte iniziale fino alla durata indicata.
 3. Seleziona un passaggio tra scene. Scegli taglio netto, dissolvenza, scorrimento, tendina o passaggio al nero. I passaggi usano l’ultimo fotogramma della scena precedente senza accorciare la durata complessiva.
 4. Scegli una base nella libreria o costruiscila nella griglia. Il pulsante ▶ sotto il video avvia l’anteprima. La musica si ripete fino alla fine del montaggio e sostituisce le tracce audio originali.
 5. Con **Progetto** salva e riapri il file .musiclab. Contiene anche i file originali completi e l’audio delle clip. La sequenza non viene salvata automaticamente. La sola base musicale senza montaggio si salva in JSON.
 6. Con **Esporta** scarica il risultato in MP4 o la sola musica in MP3. Per tornare alla copertina premi il logo.
 
-Per lavorare offline scarica index.html e aprilo nel browser. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile. Il rendering avviene nel browser e richiede memoria proporzionale alla dimensione del risultato. Scegli clip brevi di cui hai i diritti di utilizzo.
+Per lavorare offline scarica il repository in formato ZIP ed estrailo. Apri index.html mantenendo la sottocartella clips nella stessa posizione. È disponibile anche una versione autonoma distribuita separatamente. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile. Il rendering avviene nel browser e richiede memoria proporzionale alla dimensione del risultato. Scegli clip brevi di cui hai i diritti di utilizzo.
 
 ## Timeline e ritmo
 
@@ -48,3 +48,23 @@ Le scene, il sequencer e la sintesi degli strumenti sono inclusi in index.html. 
 - MP4 con [Mediabunny 1.47.0](https://registry.npmjs.org/mediabunny/-/mediabunny-1.47.0.tgz) e [@mediabunny/aac-encoder 1.47.0](https://registry.npmjs.org/@mediabunny/aac-encoder/-/aac-encoder-1.47.0.tgz), MPL 2.0. Il modulo AAC opzionale usa FFmpeg. [Sorgenti e istruzioni di compilazione](https://github.com/Vanilagy/mediabunny/tree/v1.47.0/packages/aac-encoder).
 
 Le librerie sono sostituibili nei blocchi lame, muxer e aac di index.html. Gli ultimi due contengono i moduli JavaScript in Base64. I testi di licenza sono nel blocco licenses.
+
+
+## Fonti dei filmati reali
+
+Estratti da Wikimedia Commons, senza audio, ritagliati e ricodificati in H.264 a 768 × 432, 24 fps. Le miniature provengono dai rispettivi estratti. Le indicazioni di licenza sono quelle delle schede originali, raggiungibili dai link qui sotto e dalle schede dell’app.
+
+| Scena | Categoria | Durata | Autore o ente | Licenza |
+|---|---|---|---|---|
+| [Il fuoco del Kīlauea](https://commons.wikimedia.org/wiki/File:April_22,_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm) | Paesaggi | 8 s | USGS · H. Winslow e M. Patrick | Pubblico dominio |
+| [Luce negli abissi](https://commons.wikimedia.org/wiki/File:Jellyfish-_2016_Deepwater_Exploration_of_the_Marianas.webm) | Acqua | 8 s | NOAA Ocean Exploration | Pubblico dominio |
+| [Orsi nella prateria](https://commons.wikimedia.org/wiki/File:Brown_Bear_%28Ursus_arctos%29.webm) | Animali | 8 s | US Fish and Wildlife Service | Pubblico dominio |
+| [Il treno in arrivo](https://commons.wikimedia.org/wiki/File:Arriv%C3%A9e_en_gare_du_L%C3%A9man_Express_pour_Coppet_%282019-12-16%29.webm) | In movimento | 8 s | Thibaut120094 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Sopra il Monte Hood](https://commons.wikimedia.org/wiki/File:Mt_Hood_Aerial_View.webm) | Paesaggi | 6 s | Pastelitodepapa | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Nuoto nel lago](https://commons.wikimedia.org/wiki/File:Turtle_swimming_Lake_Eola_%28Orlando%29_May_2023.webm) | Acqua | 8 s | Benoît Prieur | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Volpi nella notte](https://commons.wikimedia.org/wiki/File:Fox_Squad_on_the_National_Elk_Refuge.webm) | Animali | 8 s | USFWS · Kari Cieszkiewicz | Pubblico dominio |
+| [Decollo di Antares](https://commons.wikimedia.org/wiki/File:Cygnus_capsule_lifted_off_atop_an_Antares_rocket.webm) | In movimento | 10 s | NASA | Pubblico dominio |
+| [Cielo in tempesta](https://commons.wikimedia.org/wiki/File:Arcus_passing_overhead_28_July_2021_Galley_Common.webm) | Paesaggi | 8 s | Rubbish computer | Pubblico dominio |
+| [Danza subacquea](https://commons.wikimedia.org/wiki/File:Okeanos_Explorer_PR_and_USVI_Dive_8-_Psychedelic_Medusa-NOAA-1280x720.webm) | Acqua | 8 s | NOAA | Pubblico dominio |
+| [Un riposo tra i ghiacci](https://commons.wikimedia.org/wiki/File:Polar_bear_at_Asahiyama_Zoo.webm) | Animali | 6 s | Syced | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Lancio nella notte](https://commons.wikimedia.org/wiki/File:New_Glenn_launches_from_Space_Launch_Complex_36_%28949823%29.webm) | In movimento | 10 s | US Space Force · Robert Mason | Pubblico dominio |
