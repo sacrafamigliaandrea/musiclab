@@ -15,7 +15,10 @@ Un’app del Laboratorio di Informatica della Scuola Sacra Famiglia · Animatore
 
 Per aggiungere altre scene, premi **Aggiungi clip**. Puoi mescolare foto, filmati e animazioni. Trascina le miniature per riordinarle. Imposta il passaggio da una scena alla successiva e la durata in battiti.
 
-Per lavorare offline usa la versione HTML autonoma oppure estrai lo ZIP del repository e apri index.html mantenendo la sottocartella clips. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile.
+Per lavorare offline usa la versione HTML autonoma, che contiene tutti i suoni, i video e gli strumenti di esportazione. Per eseguire il sito da uno ZIP, estrai il progetto mantenendo le cartelle `assets` e `clips` accanto a `index.html` e servilo tramite HTTP locale.
+
+La home carica solo la pagina e la copertina. Aprendo la galleria si caricano i campioni audio e le miniature vicine alla parte visibile. Il browser richiede i video al momento dell’anteprima o della selezione e gli strumenti di esportazione quando scegli MP3 o MP4. Per la versione web mantieni la connessione durante il lavoro. [Licenze delle librerie](assets/licenses.txt).
+Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile.
 
 ## Storia e geografia
 
