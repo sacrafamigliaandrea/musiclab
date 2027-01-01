@@ -1,22 +1,27 @@
-# Music Lab Quest
+# MusicLab PRO
 
 [Apri il gioco](https://sacrafamigliaandrea.github.io/musiclab/)
 
 Crea colonne sonore per sei scene animate. Ogni missione propone tre obiettivi musicali. Quando sono tutti verdi, avvia la prova finale e ascolta il brano fino alla fine.
 
-## Uso in classe
+## Inizia a giocare
 
-- Premi ▶ per ascoltare la scena. Tocca una casella per far entrare o uscire uno strumento in quella battuta.
-- Scegli un loop nella libreria per cambiare il suono di una traccia.
-- Usa **Esporta** per scaricare la musica in MP3 o il filmato con la colonna sonora in MP4.
-- In **Studio libero** puoi caricare una clip dal dispositivo. Durante l’esportazione la base si ripete per tutta la durata del video e sostituisce l’audio originale.
-- Usa **Progetto** per salvare la musica, i testi e le impostazioni grafiche in JSON. Video e immagini locali non sono inclusi nel progetto. I progressi delle missioni rimangono nel profilo del browser se lo spazio locale è disponibile.
+Dalla copertina scegli **Inizia a giocare**. Tocca le caselle della griglia per far entrare o uscire uno strumento. Ogni colonna corrisponde a una battuta. Premi ▶ per ascoltare. I progressi delle missioni rimangono nel profilo del browser quando lo spazio locale è disponibile.
 
-Per l’uso offline scarica il file index.html e aprilo in un browser. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile. Il rendering avviene nel browser e richiede memoria proporzionale alla dimensione del risultato. Per lo studio libero scegli clip brevi di cui hai i diritti di utilizzo.
+## Crea videoclip
+
+1. Scegli **Crea videoclip** nella copertina o **Studio libero** nella barra superiore. Aggiungi più foto e video in una volta sola. Puoi usare anche il trascinamento.
+2. Trascina le miniature per riordinarle oppure usa le frecce. Ogni foto parte da 4 secondi. Imposta i secondi di ogni scena. Per le clip video si conserva la parte iniziale fino alla durata scelta.
+3. Seleziona un passaggio tra scene. Scegli taglio netto, dissolvenza, scorrimento, tendina o passaggio al nero. I passaggi usano l’ultimo fotogramma della scena precedente senza accorciare la durata complessiva.
+4. Scegli una base nella libreria o costruiscila nella griglia. Il pulsante ▶ sotto il video avvia l’anteprima. La musica si ripete fino alla fine del montaggio e sostituisce le tracce audio originali.
+5. Con **Progetto** salva e riapri il file .musiclab. Contiene anche i file originali completi e l’audio delle clip. La sequenza non viene salvata automaticamente. La sola base musicale senza montaggio si salva in JSON.
+6. Con **Esporta** scarica il risultato in MP4 o la sola musica in MP3. Per tornare alla copertina premi il logo.
+
+Per lavorare offline scarica index.html e aprilo nel browser. Per MP4 usa preferibilmente Chrome su computer con codifica H.264 disponibile. Il rendering avviene nel browser e richiede memoria proporzionale alla dimensione del risultato. Scegli clip brevi di cui hai i diritti di utilizzo.
 
 ## Effetti e testi
 
-Apri **Effetti e testi** sotto la scena. In **Studio libero** puoi anche scegliere **Video o immagine** e caricare una foto da trasformare in un video musicale. La foto dura quanto la sequenza.
+Apri **Effetti e testi** sotto la scena. Nel montaggio, testi e filtri si applicano alla scena selezionata. Proporzioni e risoluzione riguardano il video intero. Il formato originale segue la prima scena.
 
 1. Scegli proporzioni, inquadratura e dimensioni. Il lato lungo può misurare 854, 1280 o 1920 pixel.
 2. Prova un filtro e un effetto. Aggiungi titolo e sottotitolo, scegliendo carattere, colore, posizione e momento di comparsa.
